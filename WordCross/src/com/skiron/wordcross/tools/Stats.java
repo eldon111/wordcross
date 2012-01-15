@@ -15,7 +15,7 @@ import android.os.Environment;
 
 public class Stats {
 	private static Progress[] progress = new Progress[4];
-	protected static String path = "data" + File.separator + "TestCanvas";
+	protected static String path = "data" + File.separator + "WordCross";
 	protected static String filename = "progress";
 	
 	public static int PUZZLES_PER_LEVEL = 1;

@@ -11,7 +11,7 @@ import java.io.OutputStream;
 import android.os.Environment;
 
 public class Settings {
-	protected static String path = "data" + File.separator + "TestCanvas";
+	protected static String path = "data" + File.separator + "WordCross";
 	protected static String filename = "settings";
 	
 	// currently supported save file version, if the existing

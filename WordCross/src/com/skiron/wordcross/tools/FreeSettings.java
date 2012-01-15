@@ -17,7 +17,7 @@ import android.os.Environment;
  */
 public class FreeSettings {
 	
-	protected static String path = "data" + File.separator + "TestCanvas";
+	protected static String path = "data" + File.separator + "WordCross";
 	protected static String filename = "freesettings";
 	
 	// currently supported save file version, if the existing
