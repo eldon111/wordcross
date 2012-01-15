@@ -1,0 +1,268 @@
+package com.skiron.wordcross.states;
+
+import com.skiron.wordcross.game.Sprite;
+import com.skiron.wordcross.tools.FreeSettings;
+import com.skiron.wordcross.tools.Images;
+import com.skiron.wordcross.tools.Settings;
+import com.skiron.wordcross.tools.Sounds;
+
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.MotionEvent;
+
+public class StateMainMenu implements State, Storable {
+	
+	boolean initialized = false;
+	
+	int width;
+	int height;
+	
+	Sprite btnSoundOn;
+	Sprite btnSoundOff;
+	Sprite arcadeGear;
+	Sprite arcadeText;
+	Sprite freeGear;
+	Sprite freeText;
+	Sprite arcadeProp;
+	Sprite freeProp;
+	Sprite bg;
+	
+	RectF dstRect = new RectF();
+	RectF fullScreen = new RectF();
+	
+	Paint p;
+	
+	private boolean buttonClicked = false;
+	private boolean done = false;
+	private String newState = "";
+	
+	private void init(int width, int height) {		
+		this.width = width;
+		this.height = height;
+		
+		/*
+		 * create sprites
+		 */
+		arcadeGear = new Sprite(Images.arcadeGear);
+		arcadeText = new Sprite(Images.arcadeText);
+		freeGear = new Sprite(Images.freeGear);
+		freeText = new Sprite(Images.freeText);
+		bg = new Sprite(Images.mainMenuBackground);
+		
+		arcadeProp = new Sprite(Images.animArcadeProp);
+		freeProp = new Sprite(Images.animFreeProp);
+		
+		int propSize = Math.max(width, height) / 3;
+		
+		/*
+		 * set sizes for menu buttons and props
+		 */
+		arcadeGear.dstRect.left = 0 - (propSize * 6 / 100);
+		arcadeGear.dstRect.right = arcadeGear.dstRect.left + propSize;
+		arcadeGear.dstRect.bottom = height + (propSize * 6 / 100);
+		arcadeGear.dstRect.top = arcadeGear.dstRect.bottom - propSize;
+		
+		arcadeText.dstRect.left = 0 - (propSize * 6 / 100);
+		arcadeText.dstRect.right = arcadeText.dstRect.left + propSize;
+		arcadeText.dstRect.bottom = height + (propSize * 6 / 100);
+		arcadeText.dstRect.top = arcadeText.dstRect.bottom - propSize;
+		
+		arcadeProp.dstRect.left = 0 - (propSize * 6 / 100);
+		arcadeProp.dstRect.right = arcadeProp.dstRect.left + propSize;
+		arcadeProp.dstRect.bottom = height + (propSize * 6 / 100);
+		arcadeProp.dstRect.top = arcadeProp.dstRect.bottom - propSize;
+		
+		freeGear.dstRect.left = width - (propSize * 94 / 100);
+		freeGear.dstRect.right = freeGear.dstRect.left + propSize;
+		freeGear.dstRect.bottom = height + (propSize * 6 / 100);
+		freeGear.dstRect.top = freeGear.dstRect.bottom - propSize;
+		
+		freeText.dstRect.left = width - (propSize * 94 / 100);
+		freeText.dstRect.right = freeText.dstRect.left + propSize;
+		freeText.dstRect.bottom = height + (propSize * 6 / 100);
+		freeText.dstRect.top = freeText.dstRect.bottom - propSize;
+		
+		freeProp.dstRect.left = width - (propSize * 94 / 100);
+		freeProp.dstRect.right = freeProp.dstRect.left + propSize;
+		freeProp.dstRect.bottom = height + (propSize * 6 / 100);
+		freeProp.dstRect.top = freeProp.dstRect.bottom - propSize;
+		
+		// this will be used exclusively for sound buttons, so setup here
+		btnSoundOn = new Sprite(Images.btnSoundOn);
+		int btnWidth = Math.max(height, width) * 7 / 40;
+		btnSoundOn.dstRect.left = width - (Math.max(height, width) * 24 / 100);
+		btnSoundOn.dstRect.right = btnSoundOn.dstRect.left + btnWidth;
+		btnSoundOn.dstRect.top = height / 16;
+		btnSoundOn.dstRect.bottom = btnSoundOn.dstRect.top + btnWidth;
+		
+		btnSoundOff = new Sprite(Images.btnSoundOff);
+		btnSoundOff.dstRect = btnSoundOn.dstRect;
+		
+		bg.dstRect.left = bg.dstRect.top = 0;
+		bg.dstRect.right = width;
+		bg.dstRect.bottom = height;
+		
+		p = new Paint();
+		p.setFilterBitmap(true);
+		
+		initialized = true;
+	}
+
+	@Override
+	public void draw(Canvas c) {
+		if (!initialized) {
+			init(c.getWidth(), c.getHeight());
+		}
+		
+		c.drawBitmap(bg.getImage(), null, bg.dstRect, p);
+		
+		c.drawBitmap(arcadeProp.getImage(), null, arcadeProp.dstRect, p);
+		c.drawBitmap(arcadeGear.getImage(), null, arcadeGear.dstRect, p);
+		c.drawBitmap(arcadeText.getImage(), null, arcadeText.dstRect, p);
+		c.drawBitmap(freeProp.getImage(), null, freeProp.dstRect, p);
+		c.drawBitmap(freeGear.getImage(), null, freeGear.dstRect, p);
+		c.drawBitmap(freeText.getImage(), null, freeText.dstRect, p);
+		
+		if (Settings.soundOn) {
+			c.drawBitmap(btnSoundOn.getImage(), null, btnSoundOff.dstRect, p);
+		} else {
+			c.drawBitmap(btnSoundOff.getImage(), null, btnSoundOn.dstRect, p);
+		}
+	}
+
+	@Override
+	public void update(long elapsedTime) {
+		if (!initialized) {
+			return;
+		}
+		/*
+		 * update all sprites
+		 */
+		arcadeGear.update(elapsedTime);
+		arcadeText.update(elapsedTime);
+		freeGear.update(elapsedTime);
+		freeText.update(elapsedTime);
+		arcadeProp.update(elapsedTime);
+		freeProp.update(elapsedTime);
+	}
+
+	@Override
+	public void onTouch(MotionEvent event) {
+		if (event.getAction() == MotionEvent.ACTION_DOWN) {
+			// only allow one button to be clicked
+			if (buttonClicked)
+				return;
+			
+			if (btnSoundOn.contains(event.getX(), event.getY())) {
+				Settings.soundOn = !Settings.soundOn;
+				
+				if (Settings.soundOn) {
+					Sounds.startThemeMusic();
+				} else {
+					Sounds.stopLoopingMusic();
+				}
+			}
+			
+			if (arcadeProp.contains(event.getX(), event.getY())) {
+				buttonClicked = true;
+				arcadeProp.animate = !arcadeProp.animate;
+				
+				if (Settings.soundOn) {
+					Sounds.playStartButton();
+				}
+				
+				/*
+				 * separate thread to keep prop turning until after
+				 * state change so user doesn't see it stop
+				 */
+				Thread t = new Thread() {
+					public void run() {
+						try {
+							sleep(1000);
+							newState = "StateGridsizeMenu";
+							done = true;
+							sleep(1000);
+							arcadeProp.animate = false;
+						} catch (InterruptedException e) {
+							e.printStackTrace();
+						}
+					}
+				};
+				t.start();
+				
+				return;
+			}
+			
+			if (freeProp.contains(event.getX(), event.getY())) {
+				buttonClicked = true;
+				freeProp.animate = !freeProp.animate;
+				
+				if (Settings.soundOn) {
+					Sounds.playStartButton();
+				}
+				
+				Settings.puzzleSize = FreeSettings.getPuzzleSize();
+				Settings.removePercent = FreeSettings.getRemovePercent();
+				Settings.symmetric = FreeSettings.getSymmetric();
+				
+				/*
+				 * separate thread to keep prop turning until after
+				 * state change so user doesn't see it stop
+				 */
+				Thread t = new Thread() {
+					public void run() {
+						try {
+							sleep(1000);
+							newState = "StateFree";
+							done = true;
+							sleep(1000);
+							freeProp.animate = false;
+						} catch (InterruptedException e) {
+							e.printStackTrace();
+						}
+					}
+				};
+				t.start();
+				
+				return;
+			}
+		}
+	}
+
+	@Override
+	public String checkForStateChange() {
+		return (done ? newState : null);
+	}
+
+	@Override
+	public void start() {
+		done = false;
+		initialized = false;
+		buttonClicked = false;
+		
+		if (!Sounds.isMusicPlaying() && Settings.soundOn) {
+			Sounds.startThemeMusic();
+		}
+	}
+
+	@Override
+	public void stop() {
+	}
+
+	@Override
+	public String getName() {
+		return "StateMainMenu";
+	}
+
+	@Override
+	public void store(Bundle sis) {
+		// do nothing
+	}
+
+	@Override
+	public void restore(Bundle sis) {
+		// do nothing
+	}
+}

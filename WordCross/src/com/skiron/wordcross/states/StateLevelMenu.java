@@ -1,0 +1,192 @@
+package com.skiron.wordcross.states;
+
+import com.skiron.wordcross.App;
+import com.skiron.wordcross.game.Sprite;
+import com.skiron.wordcross.tools.ArcadeSettings;
+import com.skiron.wordcross.tools.Images;
+import com.skiron.wordcross.tools.Settings;
+import com.skiron.wordcross.tools.Sounds;
+import com.skiron.wordcross.tools.Stats;
+
+import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.view.MotionEvent;
+
+public class StateLevelMenu implements State, Storable {
+	
+	private String nextState = null;
+	
+	private int width = 0;
+	private int height = 0;
+	
+	private Sprite bg;
+	private Sprite title = new Sprite(Images.chooseLevel);
+	private Sprite[] levels;
+	
+	private Paint p;
+	private Paint t;
+	
+	private boolean initialized = false;
+	
+	private boolean buttonPressed = false;
+	
+	private void init(int width, int height) {
+		this.width = width;
+		this.height = height;
+		
+		levels = new Sprite[ArcadeSettings.getCategory(App.getContext(), Settings.puzzleSize).numOfLevels];
+		
+		int numCols = 0;
+		int numRows = 0;
+		float w;
+		float x;
+		float y;
+		
+		if (width > height) {
+			bg = new Sprite(Images.gameBackground);
+			bg.dstRect = new RectF(0, 0, width, height);
+			
+			title.dstRect = new RectF(width * .125f, 0, width * .875f,
+					(float) (height * .48));
+			
+			numCols = (int) Math.ceil(Math.sqrt(levels.length * (width / (height * .48))));
+			numRows = (int) Math.ceil((double) levels.length / (double) numCols);
+			
+			numCols = (numCols > levels.length ? levels.length : numCols);
+			
+			w = Math.min(width / numCols, height * .48f / numRows);
+			x = ((width - (numCols * w)) / 2);
+			y = (height * .48f);
+		} else {
+			bg = new Sprite(Images.gameBackgroundVert);
+			bg.dstRect = new RectF(0, 0, width, height);
+			
+			float ratio = (float) title.getImage().getHeight() / (float) title.getImage().getWidth();
+			float h = width * ratio;
+			title.dstRect = new RectF(0, height * .1f, width, height * .1f + h);
+			
+			numRows = (int) Math.ceil(Math.sqrt(levels.length * ((height * .86f - h) / (width * .95f))));
+			numCols = (int) Math.ceil((double) levels.length / (double) numRows);
+			
+			w = Math.min((width * .95f) / numCols, (height * .86f - h) / numRows);
+			x = ((width - (numCols * w)) / 2);
+			y = (height * .1f + h);
+		}
+		
+		for (int i = 0; i < numRows; i++) {
+			for (int j = 0; j < numCols; j++) {
+				if (i * numCols + j < levels.length) {
+					levels[i * numCols + j] = new Sprite(Images.levelImages[i * numCols + j]);
+					levels[i * numCols + j].dstRect = new RectF(x + (j * w), y + (i * w),
+							x + (j * w + w), y + (i * w + w));
+				}
+			}
+		}
+		
+		p = new Paint();
+		p.setFilterBitmap(true);
+		
+		t = new Paint();
+		t.setFilterBitmap(true);
+		t.setAlpha(200);
+		
+		initialized = true;
+	}
+	
+	@Override
+	public void store(Bundle sis) {
+		// do nothing
+	}
+	
+	@Override
+	public void restore(Bundle sis) {
+		// do nothing
+	}
+	
+	@Override
+	public void draw(Canvas c) {
+		if (!initialized) {
+			init(c.getWidth(), c.getHeight());
+		}
+		
+		c.drawBitmap(bg.getImage(), null, bg.dstRect, null);
+		
+		c.drawBitmap(title.getImage(), null, title.dstRect, null);
+		
+		Stats.Progress stat = Stats.getProgress(Settings.puzzleSize);
+		
+		for (int i = 0; i < levels.length; i++) {
+			if (stat.getLevel(i + 1).isLocked()) {
+				c.drawBitmap(levels[i].getImage(), null, levels[i].dstRect, t);
+			} else {
+				c.drawBitmap(levels[i].getImage(), null, levels[i].dstRect, p);
+			}
+		}
+	}
+	
+	@Override
+	public void update(long elapsedTime) {
+		// do nothing
+	}
+	
+	@Override
+	public void onTouch(MotionEvent event) {
+		if (buttonPressed)
+			return;
+		
+		if (event.getAction() == MotionEvent.ACTION_DOWN) {
+			for (int i = 0; i < levels.length; i++) {
+				if (levels[i].contains(event.getX(), event.getY())) {
+					Stats.Progress stat = Stats.getProgress(Settings.puzzleSize);
+					if (stat.getLevel(i + 1).isLocked()) {
+						return;
+					}
+					
+					ArcadeSettings.Level l = ArcadeSettings.getCategory(App.getContext(), Settings.puzzleSize).getLevel(i + 1);
+					
+					Settings.removePercent = l.removePercent;
+					Settings.symmetric = l.symmetric;
+					Settings.currentLevel = i + 1;
+					
+					nextState = "StateArcade";
+					
+					buttonPressed = true;
+					
+					if (Settings.soundOn) {
+						Sounds.playButton();
+					}
+					
+					return;
+				}
+			}
+		}
+	}
+	
+	@Override
+	public String checkForStateChange() {
+		return nextState;
+	}
+	
+	@Override
+	public String getName() {
+		return "StateLevelMenu";
+	}
+	
+	@Override
+	public void start() {
+		nextState = null;
+		initialized = false;
+		buttonPressed = false;
+		
+		if (!Sounds.isMusicPlaying() && Settings.soundOn) {
+			Sounds.startThemeMusic();
+		}
+	}
+	
+	@Override
+	public void stop() {
+		//do nothing
+	}
+}

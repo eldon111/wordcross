@@ -1,0 +1,135 @@
+package com.skiron.wordcross;
+
+import com.skiron.wordcross.states.Storable;
+import com.skiron.wordcross.tools.ArcadeSettings;
+import com.skiron.wordcross.tools.FreeSettings;
+import com.skiron.wordcross.tools.Images;
+import com.skiron.wordcross.tools.Settings;
+import com.skiron.wordcross.tools.Sounds;
+import com.skiron.wordcross.tools.Stats;
+
+import android.app.Activity;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+
+public class WordCrossActivity extends Activity {
+	
+	WordCrossView view;
+	
+	@Override
+	public void onCreate(Bundle sis) {
+		super.onCreate(sis);
+		
+		Log.d("puzzler", "begin loading");
+		
+		if (!Images.loaded)
+			Images.loadImages();
+		
+		if (!Sounds.loaded) {
+			Sounds.init();
+			Sounds.loadSounds();
+		}
+		
+		Stats.loadProgress();
+		Settings.loadSettings();
+		ArcadeSettings.loadSettings();
+		FreeSettings.loadSettings();
+		
+		Log.d("puzzler", "done loading");
+		
+		view = new WordCrossView(this);
+		
+		setContentView(view);
+	}
+	
+	@Override
+	public boolean onCreateOptionsMenu(Menu menu) {
+		MenuInflater inflater = getMenuInflater();
+	    inflater.inflate(R.menu.menu, menu);
+	    
+	    return true;
+	}
+	
+	@Override
+	public boolean onMenuItemSelected(int featureId, MenuItem item) {
+		
+		switch(item.getItemId()) {
+		case R.id.mSoundOn :
+			Settings.soundOn = true;
+			view.g.startMusic();
+			break;
+		case R.id.mSoundOff :
+			Settings.soundOn = false;
+			Sounds.stopLoopingMusic();
+			break;
+		}
+		
+		return super.onMenuItemSelected(featureId, item);
+	}
+
+	@Override
+	public boolean onPrepareOptionsMenu(Menu menu) {
+	    
+	    if (Settings.soundOn) {
+	    	menu.findItem(R.id.mSoundOn).setVisible(false);
+	    	menu.findItem(R.id.mSoundOff).setVisible(true);
+	    } else {
+	    	menu.findItem(R.id.mSoundOn).setVisible(true);
+	    	menu.findItem(R.id.mSoundOff).setVisible(false);
+	    }
+	    
+	    return true;
+	}
+	
+	@Override
+	protected void onRestoreInstanceState(Bundle sis) {
+		super.onRestoreInstanceState(sis);
+		
+		Storable s = (Storable) view.g;
+		if (s != null)
+			s.restore(sis);
+		/*if (sis != null)
+			view.g = (Game) sis.getSerializable("game");*/
+	}
+
+	@Override
+	protected void onSaveInstanceState(Bundle outState) {
+		super.onSaveInstanceState(outState);
+		
+		Storable s = (Storable) view.g;
+		if (s != null) {
+			s.store(outState);
+		}
+			//outState.putSerializable("game", view.g);
+	}
+	
+	@Override
+	public void onBackPressed() {
+		view.onBackPressed();
+		
+		if (view.g.done)
+			finish();
+	}
+	
+	
+	@Override
+	protected void onResume() {
+		super.onResume();
+		
+		if (Settings.soundOn) {
+			Sounds.restartMusic();
+		}
+	}
+	
+	@Override
+	public void onPause() {
+		super.onPause();
+		
+		Settings.saveSettings();
+		
+		Sounds.pauseMusic();
+	}
+}

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ArcadeSettings>
+	<category size="3">
+		<level num="1">
+			<removepercent>67</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="2">
+			<removepercent>67</removepercent>
+			<symmetric>0</symmetric>
+		</level>
+	</category>
+	<category size="4">
+		<level num="1">
+			<removepercent>50</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="2">
+			<removepercent>57</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="3">
+			<removepercent>63</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="4">
+			<removepercent>69</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="5">
+			<removepercent>75</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="6">
+			<removepercent>50</removepercent>
+			<symmetric>0</symmetric>
+		</level>
+	</category>
+	<category size="5">
+		<level num="1">
+			<removepercent>52</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="2">
+			<removepercent>56</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="3">
+			<removepercent>60</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="4">
+			<removepercent>64</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="5">
+			<removepercent>68</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="6">
+			<removepercent>72</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="7">
+			<removepercent>76</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="8">
+			<removepercent>80</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="9">
+			<removepercent>52</removepercent>
+			<symmetric>0</symmetric>
+		</level>
+	</category>
+	<category size="6">
+		<level num="1">
+			<removepercent>52</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="2">
+			<removepercent>56</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="3">
+			<removepercent>60</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="4">
+			<removepercent>64</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="5">
+			<removepercent>68</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="6">
+			<removepercent>72</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="7">
+			<removepercent>76</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="8">
+			<removepercent>80</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="9">
+			<removepercent>52</removepercent>
+			<symmetric>0</symmetric>
+		</level>
+		<level num="10">
+			<removepercent>72</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="11">
+			<removepercent>76</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="12">
+			<removepercent>80</removepercent>
+			<symmetric>1</symmetric>
+		</level>
+		<level num="13">
+			<removepercent>52</removepercent>
+			<symmetric>0</symmetric>
+		</level>
+	</category>
+</ArcadeSettings>

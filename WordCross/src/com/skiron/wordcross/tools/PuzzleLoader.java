@@ -1,0 +1,145 @@
+package com.skiron.wordcross.tools;
+
+import java.io.BufferedInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+
+import com.skiron.wordcross.App;
+import com.skiron.wordcross.R;
+import com.skiron.wordcross.game.Letter;
+
+import android.util.Log;
+
+public class PuzzleLoader {
+	
+	public static int[][] dictionary;
+	private static int loadedSize = 0;
+	
+	public static void loadDictionary(int size) {
+		if (size == loadedSize)
+			return;
+		
+		InputStream is;
+		switch (size) {
+			case 3 :
+				is = App.getContext().getResources().openRawResource(R.raw.dict3);
+				break;
+			case 4 :
+				is = App.getContext().getResources().openRawResource(R.raw.dict4);
+				break;
+			case 5 : 
+				is = App.getContext().getResources().openRawResource(R.raw.dict5);
+				break;
+			case 6 :
+				is = App.getContext().getResources().openRawResource(R.raw.dict6);
+				break;
+			default :
+				return; // can't find file
+		}
+		BufferedInputStream bis = new BufferedInputStream(is);
+		
+		try {
+			int numOfChars = bis.available();
+			
+			dictionary = new int[numOfChars / size][size];
+			
+			for (int i = 0; i < numOfChars; i++) {
+				dictionary[i / size][i % size] = bis.read();
+			}
+			bis.close();
+			is.close();
+		} catch (IOException e) {
+			Log.d("puzzler","error reading from dictionary file");
+			e.printStackTrace();
+		}
+		
+		loadedSize = size;
+	}
+	
+	public static boolean checkWord(int[] word) {
+		// make sure proper dictionary is loaded
+		if (dictionary == null || dictionary[0].length != word.length)
+			loadDictionary(word.length);
+		
+		for (int i = 0; i < dictionary.length; i++) {
+			for (int j = 0; j < word.length; j++) {
+				// if one letter doesn't match go to next word
+				if (dictionary[i][j] != word[j])
+					break;
+				
+				// all letters have been checked and not invalidated
+				if (j == word.length - 1)
+					return true;
+			}
+		}
+		
+		// all words failed
+		return false;
+	}
+	
+	public static boolean loadPuzzle(Letter[] letters, boolean symmetric) {
+		int size = letters.length;
+		
+		InputStream is;
+		
+		if (symmetric) {
+			switch ((int) Math.sqrt(size)) {
+				case 3 :
+					is = App.getContext().getResources().openRawResource(R.raw.size3);
+					break;
+				case 4 :
+					is = App.getContext().getResources().openRawResource(R.raw.size4);
+					break;
+				case 5 : 
+					is = App.getContext().getResources().openRawResource(R.raw.size5);
+					break;
+				case 6 :
+					is = App.getContext().getResources().openRawResource(R.raw.size6);
+					break;
+				default :
+					return false; // can't find file
+			}
+		} else {
+			switch ((int) Math.sqrt(size)) {
+				case 3 :
+					is = App.getContext().getResources().openRawResource(R.raw.size3asym);
+					break;
+				case 4 :
+					is = App.getContext().getResources().openRawResource(R.raw.size4asym);
+					break;
+				case 5 : 
+					is = App.getContext().getResources().openRawResource(R.raw.size5asym);
+					break;
+				case 6 :
+					is = App.getContext().getResources().openRawResource(R.raw.size6asym);
+					break;
+				default :
+					return false; // can't find file
+			}
+		}
+		
+		BufferedInputStream bis = new BufferedInputStream(is);
+		
+		// this includes all the characters in each puzzle plus a pipe delimiter
+		int bytesPerPuzzle = size + 1;
+		Log.v("puzzler","bytes per: " + bytesPerPuzzle);
+		
+		try {
+			int numOfPuzzles = bis.available() / bytesPerPuzzle;
+			bis.skip((long)(Math.random() * numOfPuzzles) * bytesPerPuzzle);
+			for (int i = 0; i < size; i++) {
+				int l = bis.read();
+				letters[i] = new Letter(Images.letterImages[l]);
+				letters[i].letter = l;
+				Log.v("puzzler","" + letters[i]);
+			}
+			bis.close();
+			is.close();
+		} catch (IOException e) {
+			Log.d("puzzler","error reading from puzzle file");
+			e.printStackTrace();
+		}
+		
+		return true;
+	}
+}
