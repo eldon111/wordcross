@@ -86,7 +86,7 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 	
 	@Override
 	public boolean onTouchEvent(MotionEvent event) {
-		Log.d("testcanvas","surface touched");	
+		Log.v("testcanvas","surface touched");	
 		
 		g.onTouch(event);
 		

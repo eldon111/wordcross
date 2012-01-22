@@ -65,6 +65,15 @@ public class WordCrossActivity extends Activity {
 			Settings.soundOn = false;
 			Sounds.stopLoopingMusic();
 			break;
+		case R.id.mResetPuzzle :
+			view.g.resetPuzzle();
+			break;
+		case R.id.mExit :
+			finish();
+			break;
+		case R.id.mSkip :
+			view.g.skipPuzzle();
+			break;
 		}
 		
 		return super.onMenuItemSelected(featureId, item);
@@ -79,6 +88,12 @@ public class WordCrossActivity extends Activity {
 	    } else {
 	    	menu.findItem(R.id.mSoundOn).setVisible(true);
 	    	menu.findItem(R.id.mSoundOff).setVisible(false);
+	    }
+	    
+	    if (view.g.getstateName().equals("StateFree")) {
+	    	menu.findItem(R.id.mSkip).setVisible(true);
+	    } else {
+	    	menu.findItem(R.id.mSkip).setVisible(false);
 	    }
 	    
 	    return true;

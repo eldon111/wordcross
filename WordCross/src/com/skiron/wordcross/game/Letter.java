@@ -26,8 +26,17 @@ public class Letter extends Sprite {
 	}
 	
 	public void setTarget(float destx, float desty) {
-		dx = (destx - dstRect.left) / speed;
-		dy = (desty - dstRect.top) / speed;
+		float x = (destx - dstRect.left);
+		float y = (desty - dstRect.top);
+		float distance = (float) Math.sqrt(x*x + y*y);
+		
+		if (distance == 0) {
+			return;
+		}
+		
+		speed = distance / 1.8f;
+		dx = x / speed;
+		dy = y / speed;
 		
 		targetX = destx;
 		targetY = desty;
@@ -36,7 +45,7 @@ public class Letter extends Sprite {
 	public void update(long elapsedTime) {
 		//super.update(elapsedTime);
 		
-		if (targetX >= 0) {
+		if (targetY >= 0) {
 			if (Math.abs(targetX - dstRect.left) <= Math.abs(dx * elapsedTime) &&
 					Math.abs(targetY - dstRect.top) <= Math.abs(dy * elapsedTime)) {
 				dstRect.offsetTo(targetX, targetY);

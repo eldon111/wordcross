@@ -19,7 +19,7 @@ public class Sprite implements Serializable {
 	
 	public boolean animate = false;
 	
-	public RectF dstRect;
+	public RectF dstRect = new RectF(0, 0, 0, 0);
 	
 	public Sprite(Bitmap image) {
 		this(new Animation(image));
@@ -33,6 +33,10 @@ public class Sprite implements Serializable {
 		} else {
 			dstRect = new RectF(0, 0, 0, 0);
 		}
+	}
+	
+	public void setAnimationSpeed(float newSpeed) {
+		anim.speed = newSpeed;
 	}
 	
 	public Bitmap getImage() {

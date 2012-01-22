@@ -18,6 +18,8 @@ import com.skiron.wordcross.states.StateMainMenu;
 import com.skiron.wordcross.states.StatePlaying;
 import com.skiron.wordcross.states.StateSplash;
 import com.skiron.wordcross.states.Storable;
+import com.skiron.wordcross.tools.FreeSettings;
+import com.skiron.wordcross.tools.Settings;
 import com.skiron.wordcross.tools.Sounds;
 
 public class Game implements Serializable, Storable {
@@ -46,22 +48,40 @@ public class Game implements Serializable, Storable {
 	}
 	
 	public Game() {
-		
 		this(0, 0);
-		
-		/*states.put("StateSplash", new StateSplash());
-		states.put("StateMainMenu", new StateMainMenu());
-		states.put("StateGridsizeMenu", null);
-		states.put("StatePlaying", new StatePlaying());
-		states.put("StateFree", states.get("StatePlaying"));
-		states.put("StateArcade", states.get("StatePlaying"));
-		
-		//state = new StateMainMenu();
-		setState("StateSplash");*/
 	}
 	
 	public void onBackPressed() {
 		backState();
+	}
+	
+	public String getstateName() {
+		return state.getName();
+	}
+	
+	public void skipPuzzle() {
+		if (state.getName().equals("StateFree")) {
+			StatePlaying sp = (StatePlaying)state;
+			
+			Settings.puzzleSize = FreeSettings.getPuzzleSize();
+			Settings.removePercent = FreeSettings.getRemovePercent();
+			Settings.symmetric = FreeSettings.getSymmetric();
+			
+			sp.start();
+		}
+	}
+	
+	/**
+	 * If the current state is a puzzle state, the puzzle will be
+	 * reset, otherwise nothing happens
+	 */
+	public void resetPuzzle() {
+		if (state.getName().equals("StateFree") ||
+				state.getName().equals("StateArcade") ||
+				state.getName().equals("StatePlaying")) {
+			StatePlaying sp = (StatePlaying)state;
+			sp.resetPuzzle();
+		}
 	}
 	
 	public void update(long elapsedTime) {

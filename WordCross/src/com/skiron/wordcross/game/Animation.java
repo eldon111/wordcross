@@ -12,6 +12,7 @@ public class Animation {
 	private int currFrameIndex;
     private long animTime;
     private long totalDuration;
+    public float speed = 1.0f;
 	
 	public Animation(Bitmap image) {
 		this(new ArrayList<AnimFrame>(), 0);
@@ -47,7 +48,7 @@ public class Animation {
 	 */
 	public synchronized void update(long elapsedTime) {
 		if (frames.size() > 1) {
-			animTime += elapsedTime;
+			animTime += (elapsedTime * speed);
 			
 			if (animTime >= totalDuration) {
 				animTime = animTime % totalDuration;

@@ -107,6 +107,11 @@ public class StateMainMenu implements State, Storable {
 		p = new Paint();
 		p.setFilterBitmap(true);
 		
+		freeProp.animate = true;
+		arcadeProp.animate = true;
+		freeProp.setAnimationSpeed(.4f);
+		arcadeProp.setAnimationSpeed(.4f);
+		
 		initialized = true;
 	}
 
@@ -167,7 +172,8 @@ public class StateMainMenu implements State, Storable {
 			
 			if (arcadeProp.contains(event.getX(), event.getY())) {
 				buttonClicked = true;
-				arcadeProp.animate = !arcadeProp.animate;
+				//arcadeProp.animate = !arcadeProp.animate;
+				arcadeProp.setAnimationSpeed(1f);
 				
 				if (Settings.soundOn) {
 					Sounds.playStartButton();
@@ -184,7 +190,7 @@ public class StateMainMenu implements State, Storable {
 							newState = "StateGridsizeMenu";
 							done = true;
 							sleep(1000);
-							arcadeProp.animate = false;
+							//arcadeProp.animate = false;
 						} catch (InterruptedException e) {
 							e.printStackTrace();
 						}
@@ -197,7 +203,8 @@ public class StateMainMenu implements State, Storable {
 			
 			if (freeProp.contains(event.getX(), event.getY())) {
 				buttonClicked = true;
-				freeProp.animate = !freeProp.animate;
+				//freeProp.animate = !freeProp.animate;
+				freeProp.setAnimationSpeed(1f);
 				
 				if (Settings.soundOn) {
 					Sounds.playStartButton();
@@ -218,7 +225,7 @@ public class StateMainMenu implements State, Storable {
 							newState = "StateFree";
 							done = true;
 							sleep(1000);
-							freeProp.animate = false;
+							//freeProp.animate = false;
 						} catch (InterruptedException e) {
 							e.printStackTrace();
 						}

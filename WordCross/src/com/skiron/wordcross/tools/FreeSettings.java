@@ -24,8 +24,8 @@ public class FreeSettings {
 	// save file is different, then a new file will be created
 	private static int FILE_VERSION = 2;
 	
-	// all sizes enabled by default
-	private static boolean[] puzzleSize = {true, true, true, true};
+	// all sizes but 6 enabled by default
+	private static boolean[] puzzleSize = {true, true, true, false};
 	
 	// difficulty choices are simplified for users but will be
 	// converted to removePercent
@@ -66,9 +66,9 @@ public class FreeSettings {
 					ois.close();
 					is.close();
 				}
-			} 
-			
-			saveSettings();
+			} else {
+				saveSettings();
+			}
 			
 		} catch (Exception e) {
 			e.printStackTrace();

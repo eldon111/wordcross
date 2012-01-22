@@ -135,6 +135,8 @@ public class StatePlaying implements State, Serializable, Storable {
 
 	private String name = "StatePlaying";
 	
+	private boolean skipLetterUpdate = false;
+	
 	public StatePlaying() {
 		this("StatePlaying");
 	}
@@ -571,8 +573,10 @@ public class StatePlaying implements State, Serializable, Storable {
 			timerGear.update(elapsedTime);
 		}
 		
-		for (Letter l : letters) {
-			l.update(elapsedTime);
+		if (!skipLetterUpdate) {
+			for (Letter l : letters) {
+				l.update(elapsedTime);
+			}
 		}
 		
 		seconds = (int) (currentTime / 1000);
@@ -758,7 +762,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		
 		Socket touched = null;
 		
-		Log.d("puzzler","game got touch: ["+x+","+y+"]");
+		Log.v("puzzler","game got touch: ["+x+","+y+"]");
 		
 		if (state == STATE_FINISHING) {
 			if (event.getAction() == MotionEvent.ACTION_DOWN) {
@@ -802,8 +806,8 @@ public class StatePlaying implements State, Serializable, Storable {
 			startX = x;
 			startY = y;
 			
-			Log.d("puzzler", "dx: " + Math.abs(startX - x));
-			Log.d("puzzler", "dy: " + Math.abs(startY - y));
+			Log.v("puzzler", "dx: " + Math.abs(startX - x));
+			Log.v("puzzler", "dy: " + Math.abs(startY - y));
 			
 			touched = findSocketAt(x, y);
 			
@@ -816,7 +820,7 @@ public class StatePlaying implements State, Serializable, Storable {
 				
 				source = null;
 				target = null;
-				Log.d("puzzler","reset touch vars");
+				Log.v("puzzler","reset touch vars");
 				return;
 			}
 			
@@ -826,7 +830,7 @@ public class StatePlaying implements State, Serializable, Storable {
 					source = touched;
 					dragOffsetX = (source.dstRect.left - x);
 					dragOffsetY = (source.dstRect.top - y);
-					Log.d("puzzler","source set");
+					Log.v("puzzler","source set");
 					
 					if (Settings.soundOn)
 						Sounds.playTileSelect();
@@ -850,8 +854,8 @@ public class StatePlaying implements State, Serializable, Storable {
 			if (source == null || source.letter == null)
 				return;
 			
-			Log.d("puzzler", "dx: " + Math.abs(startX - x));
-			Log.d("puzzler", "dy: " + Math.abs(startY - y));
+			Log.v("puzzler", "dx: " + Math.abs(startX - x));
+			Log.v("puzzler", "dy: " + Math.abs(startY - y));
 			
 			if ((startX >= 0 || startY >= 0) &&
 					Math.abs(startX - x) < (minDimension / 9) &&
@@ -910,7 +914,10 @@ public class StatePlaying implements State, Serializable, Storable {
 		source.setLetter(target.letter);
 		target.setLetter(tmp);
 
-		try{Thread.sleep(170);}catch(Exception e){e.printStackTrace();}
+		//try{Thread.sleep(170);}catch(Exception e){e.printStackTrace();}
+		while (target.letter.targetX != -1) {
+			try{Thread.sleep(10);}catch(Exception e){e.printStackTrace();}
+		}
 
 		Stats.addMove();
 		
@@ -1079,6 +1086,8 @@ public class StatePlaying implements State, Serializable, Storable {
 	public void resetPuzzle() {
 		Sounds.stopLoopingMusic();
 		
+		skipLetterUpdate = true;
+		
 		Letter[] l = new Letter[cacheSize];
 		
 		/*
@@ -1127,6 +1136,8 @@ public class StatePlaying implements State, Serializable, Storable {
 		
 		if (Settings.soundOn)
 			Sounds.startGameplayMusic();
+		
+		skipLetterUpdate = false;
 	}
 
 	@Override

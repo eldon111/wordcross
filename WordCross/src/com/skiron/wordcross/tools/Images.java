@@ -144,7 +144,7 @@ public class Images {
 		
 		Bitmap targetBitmap;
 		
-		for (int i = 15; i < 90; i += 15) {
+		for (int i = 20; i < 360; i += 20) {
 			targetBitmap = Bitmap.createBitmap(w, h, Images.prop.getConfig());
 			Canvas canvas = new Canvas(targetBitmap);
 			
@@ -154,8 +154,8 @@ public class Images {
 			canvas.drawBitmap(Images.prop, 0, 0, p);
 			canvas.restore();
 			
-			animArcadeProp.addFrame(targetBitmap, 15);
-			animFreeProp.addFrame(targetBitmap, 15);
+			animArcadeProp.addFrame(targetBitmap, 30);
+			animFreeProp.addFrame(targetBitmap, 30);
 		}
 		
 		btnSoundOff = getAssetImage("btnsoundoff.png");
