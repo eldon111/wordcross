@@ -28,6 +28,7 @@ public class Images {
 	 * main menu images
 	 */
 	public static Bitmap mainMenuBackground;
+	public static Bitmap mainMenuVertBackground;
 	public static Bitmap arcadeGear;
 	public static Bitmap arcadeText;
 	public static Bitmap freeGear;
@@ -126,6 +127,7 @@ public class Images {
 		 * load main menu images
 		 */
 		mainMenuBackground = getAssetImage("mainmenu.jpg");
+		mainMenuVertBackground = getAssetImage("mainmenuvert.jpg");
 		arcadeGear = getAssetImage("arcadegear.png");
 		arcadeText = getAssetImage("arcadetext.png");
 		freeGear = getAssetImage("freegear.png");
