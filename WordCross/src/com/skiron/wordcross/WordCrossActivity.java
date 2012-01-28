@@ -9,6 +9,7 @@ import com.skiron.wordcross.tools.Sounds;
 import com.skiron.wordcross.tools.Stats;
 
 import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Menu;
@@ -69,7 +70,9 @@ public class WordCrossActivity extends Activity {
 			view.g.resetPuzzle();
 			break;
 		case R.id.mFreeSettings :
-			view.g.setState("StateFreeSettings");
+			//view.g.setState("StateFreeSettings");
+			Intent myIntent = new Intent(view.getContext(), FreeSettingsActivity.class);
+            startActivityForResult(myIntent, 0);
 			break;
 		case R.id.mExit :
 			finish();

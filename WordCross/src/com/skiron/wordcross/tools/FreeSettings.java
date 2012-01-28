@@ -25,19 +25,19 @@ public class FreeSettings {
 	private static int FILE_VERSION = 2;
 	
 	// all sizes but 6 enabled by default
-	private static boolean[] puzzleSize = {true, true, true, false};
+	public static boolean[] puzzleSize = {true, true, true, false};
 	
 	// difficulty choices are simplified for users but will be
 	// converted to removePercent
 	public static final int EASY = 0;
 	public static final int MEDIUM = 1;
 	public static final int HARD = 2;
-	private static boolean[] difficulty = {true, true, true};
+	public static boolean[] difficulty = {true, true, true};
 		
 	// users can choose a mixture of puzzle types
 	// symmetric only by default
-	private static boolean symmetric = true;
-	private static boolean asymmetric = false;
+	public static boolean symmetric = true;
+	public static boolean asymmetric = false;
 	
 	public static void loadSettings() {
 		try {
