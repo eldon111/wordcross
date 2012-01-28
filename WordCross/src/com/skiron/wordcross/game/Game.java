@@ -132,7 +132,7 @@ public class Game implements Serializable, Storable {
 		}
 	}
 	
-	private void setState(String nextState) {
+	public void setState(String nextState) {
 		if (state != null) {
 			state.stop(); //cleanup after current state
 			//stateList.push(state.getName());

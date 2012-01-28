@@ -68,6 +68,9 @@ public class WordCrossActivity extends Activity {
 		case R.id.mResetPuzzle :
 			view.g.resetPuzzle();
 			break;
+		case R.id.mFreeSettings :
+			view.g.setState("StateFreeSettings");
+			break;
 		case R.id.mExit :
 			finish();
 			break;
@@ -94,6 +97,14 @@ public class WordCrossActivity extends Activity {
 	    	menu.findItem(R.id.mSkip).setVisible(true);
 	    } else {
 	    	menu.findItem(R.id.mSkip).setVisible(false);
+	    }
+	    
+	    if (view.g.getstateName().equals("StateFree") ||
+	    		view.g.getstateName().equals("StateArcade") ||
+	    		view.g.getstateName().equals("StatePlaying")) {
+	    	menu.findItem(R.id.mResetPuzzle).setVisible(true);
+	    } else {
+	    	menu.findItem(R.id.mResetPuzzle).setVisible(false);
 	    }
 	    
 	    return true;

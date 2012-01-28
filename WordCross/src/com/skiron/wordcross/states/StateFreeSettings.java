@@ -1,9 +1,16 @@
 package com.skiron.wordcross.states;
 
+import com.skiron.wordcross.App;
 import com.skiron.wordcross.game.Sprite;
 
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Color;
+import android.os.Handler;
+import android.os.Looper;
+import android.util.TypedValue;
 import android.view.MotionEvent;
+import android.widget.TextView;
 
 public class StateFreeSettings implements State {
 	
@@ -13,7 +20,20 @@ public class StateFreeSettings implements State {
 	
 	private boolean initialized = false;
 	
-	private void init() {
+	private void init(final int width, final int height) {
+		
+		float correctRatio = 15/9;
+		float ratio;
+		int offsetX, offsetY;
+		int optionHeight;
+		
+		if (width > height) {
+			ratio = width / height;
+			
+		} else {
+			ratio = height / width;
+		}
+		
 		for (int i = 0; i < 5; i++) {
 			//sizes[i] = new Sprite(null);
 		}
@@ -30,7 +50,7 @@ public class StateFreeSettings implements State {
 	@Override
 	public void draw(Canvas c) {
 		if (!initialized) {
-			init();
+			init(c.getWidth(), c.getHeight());
 			initialized = true;
 		}
 	}

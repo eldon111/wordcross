@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:orientation="horizontal" >
+
+    <LinearLayout
+        android:id="@+id/linearLayout1"
+        android:layout_width="0dp"
+        android:layout_height="fill_parent"
+        android:layout_margin="10dip"
+        android:layout_weight=".4"
+        android:orientation="vertical" >
+
+        <TextView
+            android:id="@+id/lblSizes"
+            android:layout_width="fill_parent"
+            android:layout_height="0dp"
+            android:layout_weight=".6"
+            android:text="Puzzle Sizes:" />
+
+        <CheckBox
+            android:id="@+id/chkSize3"
+            android:layout_width="fill_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:text="3 x 3" />
+
+        <CheckBox
+            android:id="@+id/chkSize4"
+            android:layout_width="fill_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:text="4 x 4" />
+
+        <CheckBox
+            android:id="@+id/chksize5"
+            android:layout_width="fill_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:text="5 x 5" />
+
+        <CheckBox
+            android:id="@+id/chkSize6"
+            android:layout_width="fill_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:text="6 x 6" />
+
+        <CheckBox
+            android:id="@+id/chkSizeAll"
+            android:layout_width="fill_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:text="All" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/linearLayout2"
+        android:layout_width="0dp"
+        android:layout_height="fill_parent"
+        android:layout_margin="10dip"
+        android:layout_weight=".7"
+        android:orientation="vertical" >
+
+        <LinearLayout
+            android:id="@+id/linearLayout3"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight=".7"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/lblDifficulty"
+                android:layout_width="fill_parent"
+                android:layout_height="0dp"
+                android:layout_weight=".3"
+                android:text="Puzzle Difficulty:" />
+
+            <TableLayout
+                android:id="@+id/tableLayout1"
+                android:layout_width="fill_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" >
+
+                <TableRow
+                    android:id="@+id/tableRow1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" >
+
+                    <CheckBox
+                        android:id="@+id/chkDiffHard"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Hard" />
+
+                    <CheckBox
+                        android:id="@+id/chkDiffEasy"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Easy" />
+                </TableRow>
+
+                <TableRow
+                    android:id="@+id/tableRow2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" >
+
+                    <CheckBox
+                        android:id="@+id/chkDiffMedium"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Medium" />
+
+                    <CheckBox
+                        android:id="@+id/chkDiffAll"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="All" />
+                </TableRow>
+            </TableLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/linearLayout5"
+            android:layout_width="fill_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight=".5"
+            android:orientation="vertical" >
+
+            <TextView
+                android:id="@+id/lblType"
+                android:layout_width="fill_parent"
+                android:layout_height="0dp"
+                android:layout_gravity="center|center_vertical"
+                android:layout_weight=".6"
+                android:text="Puzzle Type:" />
+
+            <CheckBox
+                android:id="@+id/chkTypeSymmetric"
+                android:layout_width="fill_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:text="Symmetric" />
+
+            <CheckBox
+                android:id="@+id/chkTyptAsymmetric"
+                android:layout_width="fill_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:text="Non-Symmetric" />
+        </LinearLayout>
+    </LinearLayout>
+
+</LinearLayout>
