@@ -30,11 +30,6 @@ public class StatePlaying implements State, Serializable, Storable {
 	
 	private boolean initialized = false;
 	
-	//private int difficulty;
-//	public static final int DIFFICULTY_EASY = 0;
-//	public static final int DIFFICULTY_MEDIUM = 1;
-//	public static final int DIFFICULTY_HARD = 2;
-	
 	private int removePercent;
 	
 	public int state;
@@ -50,7 +45,6 @@ public class StatePlaying implements State, Serializable, Storable {
 	transient Paint maskPaint;
 	transient Paint blackMaskPaint;
 	transient Matrix matrix;
-	//transient RectF dstRect;
 	
 	public Socket[][] puzzle;
 	public Socket[][] cache;
@@ -69,8 +63,8 @@ public class StatePlaying implements State, Serializable, Storable {
 	int startX = -1;
 	int startY = -1;
 	
-	private final int AD_WIDTH = 300;
-	private final int AD_HEIGHT = 50;
+//	private final int AD_WIDTH = 300;
+//	private final int AD_HEIGHT = 50;
 	
 	/*
 	 * variables for puzzle size and position
@@ -108,6 +102,16 @@ public class StatePlaying implements State, Serializable, Storable {
 	private int timerWidth;
 	private int timerHeight;
 	
+	/*
+	 * position for symmetric indicator
+	 */
+	private int symmetricX;
+	private int symmetricY;
+	private int symmetricTextX;
+	private int symmetricTextY;
+	private int symmetricWidth;
+	private int symmetricHeight;
+	
 	// the percentage is based on the bitmap, so we need a hard coded number
 	private static final float puzzlePaddingPercentage = .12f;
 	private int puzzlePadding;
@@ -128,8 +132,10 @@ public class StatePlaying implements State, Serializable, Storable {
 	
 	private Sprite timerGear;
 	private Sprite timerHolder;
+	private Sprite symmetricHolder;
 	
 	private Sprite completeIcon;
+	private Sprite completeContinue;
 	private Sprite completeNext;
 	private Sprite completeMenu;
 
@@ -209,6 +215,10 @@ public class StatePlaying implements State, Serializable, Storable {
 		timerTextSize = timerHeight / 3;
 		whitePaint.setTextSize(timerTextSize);
 		
+		symmetricWidth = smaller * 1 / 3;
+		ratio = (float)symmetricWidth / (float)Images.symmetricHolder.getWidth();
+		symmetricHeight = (int) (Images.symmetricHolder.getHeight() * ratio);
+		
 		puzzleContX = puzzleContY = 0;
 		puzzleContHeight = puzzleContWidth = minDimension;
 		puzzleX = puzzlePadding + offsetX;
@@ -219,7 +229,15 @@ public class StatePlaying implements State, Serializable, Storable {
 		
 		timerHolder = new Sprite(Images.timerHolder);
 		
+		symmetricHolder = new Sprite(Images.symmetricHolder);
+		
+		symmetricX = (puzzleContWidth - symmetricWidth) / 2 + offsetX;
+		symmetricY = puzzleContY + offsetY - (smaller / 60);
+		symmetricTextX = symmetricX + symmetricWidth * 27 / 200;
+		symmetricTextY = symmetricY + symmetricHeight * 37 / 60;
+		
 		completeIcon = new Sprite(Images.completeIcon);
+		completeContinue = new Sprite(Images.completeContinue);
 		completeNext = new Sprite(Images.completeNext);
 		completeMenu = new Sprite(Images.completeMenu);
 		
@@ -294,7 +312,11 @@ public class StatePlaying implements State, Serializable, Storable {
 		timerTextX = timerX + (timerWidth * 23 / 48);
 		timerTextY = timerY + (timerHeight * 15 / 24);
 		
-		int completeIconSize = this.width / 4;
+		symmetricHolder.dstRect = new RectF(symmetricX, symmetricY,
+				symmetricX + symmetricWidth, symmetricY + symmetricHeight);
+		
+		//int completeIconSize = this.width / 4;
+		int completeIconSize = smaller * 2 / 5;
 		completeNext.dstRect = new RectF(this.width + offsetX - completeIconSize,
 				this.height + offsetY - completeIconSize,
 				this.width + offsetX, this.height + offsetY);
@@ -546,22 +568,23 @@ public class StatePlaying implements State, Serializable, Storable {
 		blackPaint.setARGB(255, 0, 0, 0);
 		
 		whitePaint = new Paint();
-		whitePaint.setFilterBitmap(true);
+		//whitePaint.setFilterBitmap(true);
 		whitePaint.setAntiAlias(true);
 		whitePaint.setARGB(255, 255, 255, 255);
 		whitePaint.setTextSize(20);
 
 		maskPaint = new Paint();
 		maskPaint.setARGB(200, 255, 255, 255);
-		//maskPaint.setAntiAlias(true);
 		maskPaint.setMaskFilter(new BlurMaskFilter(10, Blur.NORMAL));
 		
 		blackMaskPaint = new Paint();
-		blackMaskPaint.setARGB(150, 0, 0, 0);
-		//blackMaskPaint.setAntiAlias(true);
+		blackMaskPaint.setARGB(180, 0, 0, 0);
 	}
 	
 	public void update(long elapsedTime) {
+		if (currentTime == 0)
+			timerGear.update(10);
+		
 		currentTime += elapsedTime;
 		
 		// if level is complete, stop updating timer
@@ -570,7 +593,9 @@ public class StatePlaying implements State, Serializable, Storable {
 			return;
 		
 		if (timerGear != null) {
-			timerGear.update(elapsedTime);
+			if ((currentTime / 1000) != ((currentTime - elapsedTime) / 1000))
+				timerGear.update(1000);
+				//timerGear.update(elapsedTime);
 		}
 		
 		if (!skipLetterUpdate) {
@@ -696,11 +721,12 @@ public class StatePlaying implements State, Serializable, Storable {
 		c.drawText(time, timerTextX + offsetX, timerTextY + offsetY, whitePaint);
 		
 		// draw symmetric indicator
-		c.drawRect(puzzleX + 50, 0, puzzleX + 240, 20, blackPaint);
+		//c.drawRect(puzzleX + 50, 0, puzzleX + 240, 20, blackPaint);
+		c.drawBitmap(symmetricHolder.getImage(), null, symmetricHolder.dstRect, letterPaint);
 		if (Settings.symmetric)
-			c.drawText("Symmetric", puzzleX + 55, 15, whitePaint);
+			c.drawText("Symmetric", symmetricTextX, symmetricTextY, whitePaint);
 		else
-			c.drawText("Non-Symmetric", puzzleX + 55, 15, whitePaint);
+			c.drawText("Non-Symmetric", symmetricTextX, symmetricTextY, whitePaint);
 		
 		// draw letters, making sure the moving letters are drawn on top
 		Queue<Letter> movingLetters = new Queue<Letter>();
@@ -722,13 +748,17 @@ public class StatePlaying implements State, Serializable, Storable {
 		}
 		
 		if (state == STATE_FINISHING) {
-			//c.drawRect(offsetX, offsetY, width, height, blackMaskPaint);
 			c.drawPaint(blackMaskPaint);
 			c.drawBitmap(completeIcon.getImage(), null, completeIcon.dstRect, letterPaint);
 			
+			// draw stats
 			c.drawText(""+Stats.gameMoves, 200, 300, whitePaint);
 			
-			c.drawBitmap(completeNext.getImage(), null, completeNext.dstRect, letterPaint);
+			if (name.equals("StateFree")) {
+				c.drawBitmap(completeNext.getImage(), null, completeNext.dstRect, letterPaint);
+			} else {
+				c.drawBitmap(completeContinue.getImage(), null, completeNext.dstRect, letterPaint);
+			}
 			c.drawBitmap(completeMenu.getImage(), null, completeMenu.dstRect, letterPaint);
 		}
 	}

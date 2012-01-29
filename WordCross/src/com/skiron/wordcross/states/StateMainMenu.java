@@ -49,7 +49,12 @@ public class StateMainMenu implements State, Storable {
 		arcadeText = new Sprite(Images.arcadeText);
 		freeGear = new Sprite(Images.freeGear);
 		freeText = new Sprite(Images.freeText);
-		bg = new Sprite(Images.mainMenuBackground);
+		
+		if (width > height) {
+			bg = new Sprite(Images.mainMenuBackground);
+		} else {
+			bg = new Sprite(Images.mainMenuVertBackground);
+		}
 		
 		arcadeProp = new Sprite(Images.animArcadeProp);
 		freeProp = new Sprite(Images.animFreeProp);

@@ -58,6 +58,7 @@ public class Images {
 	public static Bitmap cacheBackgroundVert;
 	public static Bitmap timerHolder;
 	public static Bitmap timerGear;
+	public static Bitmap symmetricHolder;
 	public static Animation animTimer;
 	private static final String[] imgResources = {
 		"a",
@@ -68,6 +69,7 @@ public class Images {
 	 * win screen images
 	 */
 	public static Bitmap completeIcon;
+	public static Bitmap completeContinue;
 	public static Bitmap completeNext;
 	public static Bitmap completeMenu;
 	
@@ -178,6 +180,7 @@ public class Images {
 		cacheBackground = getAssetImage("cache.png");
 		timerHolder = getAssetImage("timerholder.png");
 		timerGear = getAssetImage("timergear.png");
+		symmetricHolder = getAssetImage("symmetricholder.png");
 		
 		animTimer = new Animation();
 		animTimer.addFrame(Images.timerGear, 1000);
@@ -217,6 +220,7 @@ public class Images {
 		 * load win screen images
 		 */
 		completeIcon = getAssetImage("winstuff.png");
+		completeContinue = getAssetImage("wincontinue.png");
 		completeNext = getAssetImage("winnext.png");
 		completeMenu = getAssetImage("winmenu.png");
 		

@@ -4,24 +4,26 @@ import com.skiron.wordcross.tools.FreeSettings;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
 import android.widget.CheckBox;
 
 public class FreeSettingsActivity extends Activity {
 	
-	Boolean[] sizes = new Boolean[5];
-	Boolean[] difficulty = new Boolean[4];
-	Boolean[] symmetric = new Boolean[2];
+	boolean[] size = new boolean[5];
+	boolean[] difficulty = new boolean[4];
+	boolean[] symmetric = new boolean[2];
 	
 	private void readSettings() {
 		int sizeCount = 0;
 		for (int i = 0; i < 4; i++) {
-			sizes[i] = FreeSettings.puzzleSize[i];
-			if (sizes[i]) {
+			size[i] = FreeSettings.puzzleSize[i];
+			if (size[i]) {
 				sizeCount++;
 			}
 		}
 		if (sizeCount == 4) {
-			sizes[4] = true;
+			size[4] = true;
 		}
 		
 		int diffCount = 0;
@@ -37,32 +39,102 @@ public class FreeSettingsActivity extends Activity {
 		
 		symmetric[0] = FreeSettings.symmetric;
 		symmetric[1] = FreeSettings.asymmetric;
+	}
+	
+	private void setCheckBoxes() {
+		if (size[4]) {
+			((CheckBox) findViewById(R.id.chkSize3)).setChecked(size[4]);
+			((CheckBox) findViewById(R.id.chkSize3)).setEnabled(false);
+			((CheckBox) findViewById(R.id.chkSize4)).setChecked(size[4]);
+			((CheckBox) findViewById(R.id.chkSize4)).setEnabled(false);
+			((CheckBox) findViewById(R.id.chkSize5)).setChecked(size[4]);
+			((CheckBox) findViewById(R.id.chkSize5)).setEnabled(false);
+			((CheckBox) findViewById(R.id.chkSize6)).setChecked(size[4]);
+			((CheckBox) findViewById(R.id.chkSize6)).setEnabled(false);
+			((CheckBox) findViewById(R.id.chkSizeAll)).setChecked(size[4]);
+		} else {
+			((CheckBox) findViewById(R.id.chkSize3)).setChecked(size[0]);
+			((CheckBox) findViewById(R.id.chkSize3)).setEnabled(true);
+			((CheckBox) findViewById(R.id.chkSize4)).setChecked(size[1]);
+			((CheckBox) findViewById(R.id.chkSize4)).setEnabled(true);
+			((CheckBox) findViewById(R.id.chkSize5)).setChecked(size[2]);
+			((CheckBox) findViewById(R.id.chkSize5)).setEnabled(true);
+			((CheckBox) findViewById(R.id.chkSize6)).setChecked(size[3]);
+			((CheckBox) findViewById(R.id.chkSize6)).setEnabled(true);
+			((CheckBox) findViewById(R.id.chkSizeAll)).setChecked(size[4]);
+		}
 		
-//		CheckBox cb;
+		if (difficulty[3]) {
+			((CheckBox) findViewById(R.id.chkDiffEasy)).setChecked(difficulty[3]);
+			((CheckBox) findViewById(R.id.chkDiffEasy)).setEnabled(false);
+			((CheckBox) findViewById(R.id.chkDiffMedium)).setChecked(difficulty[3]);
+			((CheckBox) findViewById(R.id.chkDiffMedium)).setEnabled(false);
+			((CheckBox) findViewById(R.id.chkDiffHard)).setChecked(difficulty[3]);
+			((CheckBox) findViewById(R.id.chkDiffHard)).setEnabled(false);
+			((CheckBox) findViewById(R.id.chkDiffAll)).setChecked(difficulty[3]);
+		} else {
+			((CheckBox) findViewById(R.id.chkDiffEasy)).setChecked(difficulty[0]);
+			((CheckBox) findViewById(R.id.chkDiffEasy)).setEnabled(true);
+			((CheckBox) findViewById(R.id.chkDiffMedium)).setChecked(difficulty[1]);
+			((CheckBox) findViewById(R.id.chkDiffMedium)).setEnabled(true);
+			((CheckBox) findViewById(R.id.chkDiffHard)).setChecked(difficulty[2]);
+			((CheckBox) findViewById(R.id.chkDiffHard)).setEnabled(true);
+			((CheckBox) findViewById(R.id.chkDiffAll)).setChecked(difficulty[3]);
+		}
 		
-//		cb = (CheckBox) findViewById(R.id.chkSize3);
-//		cb.setChecked(FreeSettings.puzzleSize[0]);
-//		cb = (CheckBox) findViewById(R.id.chkSize4);
-//		cb.setChecked(FreeSettings.puzzleSize[1]);
-//		cb = (CheckBox) findViewById(R.id.chkSize5);
-//		cb.setChecked(FreeSettings.puzzleSize[2]);
-//		cb = (CheckBox) findViewById(R.id.chkSize6);
-//		cb.setChecked(FreeSettings.puzzleSize[3]);
-//		
-//		cb = (CheckBox) findViewById(R.id.chkDiffEasy);
-//		cb.setChecked(FreeSettings.difficulty[0]);
-//		cb = (CheckBox) findViewById(R.id.chkDiffMedium);
-//		cb.setChecked(FreeSettings.difficulty[1]);
-//		cb = (CheckBox) findViewById(R.id.chkDiffHard);
-//		cb.setChecked(FreeSettings.difficulty[2]);
-//		
-//		cb = (CheckBox) findViewById(R.id.chkTypeSymmetric);
-//		cb.setChecked(FreeSettings.difficulty[0]);
+		((CheckBox) findViewById(R.id.chkTypeSymmetric)).setChecked(symmetric[0]);
+		((CheckBox) findViewById(R.id.chkTypeAsymmetric)).setChecked(symmetric[1]);
+	}
+	
+	public void setOption(View v) {
+		CheckBox cb = (CheckBox)v;
+		
+		switch (v.getId()) {
+		case R.id.chkSize3 :
+			size[0] = cb.isChecked();
+			break;
+		case R.id.chkSize4 :
+			size[1] = cb.isChecked();
+			break;
+		case R.id.chkSize5 :
+			size[2] = cb.isChecked();
+			break;
+		case R.id.chkSize6 :
+			size[3] = cb.isChecked();
+			break;
+		case R.id.chkDiffEasy :
+			difficulty[0] = cb.isChecked();
+			break;
+		case R.id.chkDiffMedium :
+			difficulty[1] = cb.isChecked();
+			break;
+		case R.id.chkDiffHard :
+			difficulty[2] = cb.isChecked();
+			break;
+		case R.id.chkTypeSymmetric :
+			symmetric[0] = cb.isChecked();
+			break;
+		case R.id.chkTypeAsymmetric :
+			symmetric[1] = cb.isChecked();
+			break;
+		case R.id.chkSizeAll :
+			for (int i = 0; i < 5; i++) {
+				size[i] = cb.isChecked();
+			}
+			setCheckBoxes();
+			break;
+		case R.id.chkDiffAll :
+			for (int i = 0; i < 4; i++) {
+				difficulty[i] = cb.isChecked();
+			}
+			setCheckBoxes();
+			break;
+		}
 	}
 	
 	private void saveSettings() {
 		for (int i = 0; i < 4; i++) {
-			if (sizes[i] || sizes[4]) {
+			if (size[i] || size[4]) {
 				FreeSettings.enablePuzzleSize(i + 3);
 			} else {
 				FreeSettings.disablePuzzleSize(i + 3);
@@ -94,6 +166,7 @@ public class FreeSettingsActivity extends Activity {
 	protected void onPause() {
 		super.onPause();
 		
+		Log.d("puzzler", "saving freeplay setings...");
 		saveSettings();
 	}
 
@@ -101,7 +174,9 @@ public class FreeSettingsActivity extends Activity {
 	protected void onResume() {
 		super.onResume();
 		
+		Log.d("puzzler", "reading freeplay setings...");
 		readSettings();
+		setCheckBoxes();
 	}
 
 	@Override
@@ -110,62 +185,4 @@ public class FreeSettingsActivity extends Activity {
 		
 		setContentView(R.layout.freesettings);
 	}
-	
-//	@Override
-//	public boolean onCreateOptionsMenu(Menu menu) {
-//		MenuInflater inflater = getMenuInflater();
-//	    inflater.inflate(R.menu.menu, menu);
-//	    
-//	    return true;
-//	}
-//	
-//	@Override
-//	public boolean onMenuItemSelected(int featureId, MenuItem item) {
-//		
-//		switch(item.getItemId()) {
-//		case R.id.mSoundOn :
-//			Settings.soundOn = true;
-//			view.g.startMusic();
-//			break;
-//		case R.id.mSoundOff :
-//			Settings.soundOn = false;
-//			Sounds.stopLoopingMusic();
-//			break;
-//		case R.id.mResetPuzzle :
-//			view.g.resetPuzzle();
-//			break;
-//		case R.id.mFreeSettings :
-//			//view.g.setState("StateFreeSettings");
-//			Intent myIntent = new Intent(view.getContext(), FreeSettingsActivity.class);
-//            startActivityForResult(myIntent, 0);
-//			break;
-//		case R.id.mExit :
-//			finish();
-//			break;
-//		case R.id.mSkip :
-//			view.g.skipPuzzle();
-//			break;
-//		}
-//		
-//		return super.onMenuItemSelected(featureId, item);
-//	}
-//
-//	@Override
-//	public boolean onPrepareOptionsMenu(Menu menu) {
-//	    
-//	    if (Settings.soundOn) {
-//	    	menu.findItem(R.id.mSoundOn).setVisible(false);
-//	    	menu.findItem(R.id.mSoundOff).setVisible(true);
-//	    } else {
-//	    	menu.findItem(R.id.mSoundOn).setVisible(true);
-//	    	menu.findItem(R.id.mSoundOff).setVisible(false);
-//	    }
-//	    
-//	    menu.findItem(R.id.mSkip).setVisible(false);
-//	    menu.findItem(R.id.mResetPuzzle).setVisible(false);
-//	    menu.findItem(R.id.mFreeSettings).setVisible(false);
-//	    
-//	    return true;
-//	}
-
 }

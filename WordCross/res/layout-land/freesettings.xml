@@ -27,7 +27,8 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:text="3 x 3"
-            android:textSize="20dp" />
+            android:textSize="20dp"
+            android:onClick="setOption" />
 
         <CheckBox
             android:id="@+id/chkSize4"
@@ -35,7 +36,8 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:text="4 x 4"
-            android:textSize="20dp" />
+            android:textSize="20dp"
+            android:onClick="setOption" />
 
         <CheckBox
             android:id="@+id/chkSize5"
@@ -43,7 +45,8 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:text="5 x 5"
-            android:textSize="20dp" />
+            android:textSize="20dp"
+            android:onClick="setOption" />
 
         <CheckBox
             android:id="@+id/chkSize6"
@@ -51,7 +54,8 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:text="6 x 6"
-            android:textSize="20dp" />
+            android:textSize="20dp"
+            android:onClick="setOption" />
 
         <CheckBox
             android:id="@+id/chkSizeAll"
@@ -59,7 +63,8 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:text="All"
-            android:textSize="20dp" />
+            android:textSize="20dp"
+            android:onClick="setOption" />
 
     </LinearLayout>
 
@@ -94,15 +99,17 @@
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:text="Symmetric"
-                android:textSize="20dp" />
+                android:textSize="20dp"
+            	android:onClick="setOption" />
 
             <CheckBox
-                android:id="@+id/chkTyptAsymmetric"
+                android:id="@+id/chkTypeAsymmetric"
                 android:layout_width="fill_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
                 android:text="Non-Symmetric"
-                android:textSize="20dp" />
+                android:textSize="20dp"
+            	android:onClick="setOption" />
 
         </LinearLayout>
 
@@ -141,7 +148,8 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Easy"
-                        android:textSize="20dp" />
+                        android:textSize="20dp"
+            			android:onClick="setOption" />
 
                     <CheckBox
                         android:id="@+id/chkDiffHard"
@@ -149,7 +157,8 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Hard"
-                        android:textSize="20dp" />
+                        android:textSize="20dp"
+            			android:onClick="setOption" />
 
                 </TableRow>
 
@@ -165,7 +174,8 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="Medium"
-                        android:textSize="20dp" />
+                        android:textSize="20dp"
+            			android:onClick="setOption" />
 
                     <CheckBox
                         android:id="@+id/chkDiffAll"
@@ -173,7 +183,8 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="All"
-                        android:textSize="20dp" />
+                        android:textSize="20dp"
+            			android:onClick="setOption" />
 
                 </TableRow>
             </TableLayout>
