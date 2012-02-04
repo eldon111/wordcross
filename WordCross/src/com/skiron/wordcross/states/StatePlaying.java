@@ -1131,7 +1131,6 @@ public class StatePlaying implements State, Serializable, Storable {
 				letters[i].rowComplete = false;
 				letters[i].rowCorrect = false;
 				l[cachePos++] = letters[i];
-				
 			}
 		}
 		

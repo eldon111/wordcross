@@ -141,14 +141,14 @@ public class Images {
 		 */
 		animArcadeProp = new Animation();
 		animFreeProp = new Animation();
-		animArcadeProp.addFrame(Images.prop, 15);
-		animFreeProp.addFrame(Images.prop, 15);
+		animArcadeProp.addFrame(Images.prop, 45);
+		animFreeProp.addFrame(Images.prop, 45);
 		int w = prop.getWidth();
 		int h = prop.getHeight();
 		
 		Bitmap targetBitmap;
 		
-		for (int i = 20; i < 360; i += 20) {
+		for (int i = 30; i < 360; i += 30) {
 			targetBitmap = Bitmap.createBitmap(w, h, Images.prop.getConfig());
 			Canvas canvas = new Canvas(targetBitmap);
 			
@@ -158,8 +158,8 @@ public class Images {
 			canvas.drawBitmap(Images.prop, 0, 0, p);
 			canvas.restore();
 			
-			animArcadeProp.addFrame(targetBitmap, 30);
-			animFreeProp.addFrame(targetBitmap, 30);
+			animArcadeProp.addFrame(targetBitmap, 45);
+			animFreeProp.addFrame(targetBitmap, 45);
 		}
 		
 		btnSoundOff = getAssetImage("btnsoundoff.png");
@@ -187,7 +187,7 @@ public class Images {
 		w = timerGear.getWidth();
 		h = timerGear.getHeight();
 		
-		for (int i = 20; i < 360; i += 20) {
+		for (int i = 30; i < 360; i += 30) {
 			targetBitmap = Bitmap.createBitmap(w, h, timerGear.getConfig());
 			Canvas canvas = new Canvas(targetBitmap);
 			

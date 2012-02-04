@@ -178,7 +178,7 @@ public class StateMainMenu implements State, Storable {
 			if (arcadeProp.contains(event.getX(), event.getY())) {
 				buttonClicked = true;
 				//arcadeProp.animate = !arcadeProp.animate;
-				arcadeProp.setAnimationSpeed(1f);
+				arcadeProp.setAnimationSpeed(.8f);
 				
 				if (Settings.soundOn) {
 					Sounds.playStartButton();
@@ -209,7 +209,7 @@ public class StateMainMenu implements State, Storable {
 			if (freeProp.contains(event.getX(), event.getY())) {
 				buttonClicked = true;
 				//freeProp.animate = !freeProp.animate;
-				freeProp.setAnimationSpeed(1f);
+				freeProp.setAnimationSpeed(.8f);
 				
 				if (Settings.soundOn) {
 					Sounds.playStartButton();
