@@ -2,6 +2,7 @@ package com.skiron.wordcross.states;
 
 import android.app.Activity;
 import android.graphics.Canvas;
+import android.os.Bundle;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
@@ -16,7 +17,7 @@ import com.google.ads.AdView;
 import com.skiron.wordcross.App;
 import com.skiron.wordcross.tools.Images;
 
-public class StateAds implements State, OnClickListener, AdListener {
+public class StateAds implements State, Storable, OnClickListener, AdListener {
 	
 	//AdView adView = new AdView((Activity) App.getContext(), AdSize.BANNER, "ad");
 	AdView adView;
@@ -29,17 +30,15 @@ public class StateAds implements State, OnClickListener, AdListener {
 	}
 	
 	public StateAds(Activity a) {
-		adView = new AdView(a, AdSize.BANNER, "ad");
-		
-		
+			adView = new AdView(a, AdSize.BANNER, "ad");
 	}
 
 	@Override
 	public void draw(Canvas c) {
 		c.drawBitmap(Images.gameBackground, 0, 0, null);
 		
-		if (adView.isReady()) {
-			adView.draw(c);
+		if (adView != null && adView.isReady()) {
+			//adView.draw(c);
 		}
 	}
 
@@ -50,7 +49,8 @@ public class StateAds implements State, OnClickListener, AdListener {
 
 	@Override
 	public void onTouch(MotionEvent event) {
-		adView.performClick();
+		if (adView != null)
+			adView.performClick();
 	}
 
 	@Override
@@ -104,6 +104,18 @@ public class StateAds implements State, OnClickListener, AdListener {
 	@Override
 	public void onReceiveAd(Ad arg0) {
 		Log.d("puzzler", "ad received");
+	}
+
+	@Override
+	public void store(Bundle sis) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void restore(Bundle sis) {
+		// TODO Auto-generated method stub
+		
 	}
 
 }

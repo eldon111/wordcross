@@ -4,14 +4,10 @@ import java.io.BufferedInputStream;
 import java.io.InputStream;
 
 import com.skiron.wordcross.App;
-import com.skiron.wordcross.game.Animation;
-
 import android.content.Context;
 import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Matrix;
 import android.graphics.Paint;
 import android.util.Log;

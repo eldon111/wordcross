@@ -1,13 +1,9 @@
 package com.skiron.wordcross.game;
 
-import java.io.Serializable;
-
 import android.graphics.Bitmap;
 import android.graphics.RectF;
 
-public class Sprite implements Serializable {
-	private static final long serialVersionUID = 3914680361646840884L;
-
+public class Sprite {
 	protected Animation anim;
     	
 	public float x;

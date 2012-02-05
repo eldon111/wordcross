@@ -435,11 +435,14 @@ public class StatePlaying implements State, Serializable, Storable {
 			Stats.addGamePlayed();
 			
 			puzzleCount++;
+			
+			//adDisplayed = false;
+			state = STATE_PLAYING;
 		}
 		
 		Log.d("puzzler","done.");
 		
-		state = STATE_PLAYING;		
+		//state = STATE_PLAYING;		
 		
 		if (Settings.soundOn) {
 			Sounds.playPuzzleStart();
@@ -619,8 +622,6 @@ public class StatePlaying implements State, Serializable, Storable {
 			if ((currentTime / 1000) != ((currentTime - elapsedTime) / 1000)) {
 				timerRotatePercent += timerDegreesPerSecond;
 				timerRotatePercent %= 360;
-				//timerGear.update(1000);
-				//timerGear.update(elapsedTime);
 			}
 		}
 		
@@ -1246,6 +1247,9 @@ public class StatePlaying implements State, Serializable, Storable {
 //		sis.putInt("width", width);
 //		sis.putInt("height", height);
 		
+		sis.putString("name", name);
+		sis.putBoolean("adDisplayed", adDisplayed);
+		sis.putInt("puzzleCount", puzzleCount);
 		sis.putInt("size", puzzleSize);
 		sis.putInt("state", state);
 		sis.putInt("cellSize", cellSize);
@@ -1284,6 +1288,8 @@ public class StatePlaying implements State, Serializable, Storable {
 		//sis.putSerializable("timerGear", timerGear);
 		
 		sis.putLong("currentTime", currentTime);
+		sis.putInt("minutes", minutes);
+		sis.putInt("seconds", seconds);
 		
 		//return m;
 	}
@@ -1296,6 +1302,9 @@ public class StatePlaying implements State, Serializable, Storable {
 		try {
 //			width = sis.getInt("width");
 //			height = sis.getInt("height");
+			name = sis.getString("name");
+			adDisplayed = sis.getBoolean("adDisplayed");
+			puzzleCount = sis.getInt("puzzleCount");
 			state = sis.getInt("state");
 			
 			puzzleSize = sis.getInt("size");
@@ -1352,8 +1361,8 @@ public class StatePlaying implements State, Serializable, Storable {
 			}
 			
 			currentTime = sis.getLong("currentTime");
-			
-			
+			minutes = sis.getInt("minutes");
+			seconds = sis.getInt("seconds");
 			
 			checkPuzzle();
 			
