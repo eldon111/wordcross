@@ -35,8 +35,8 @@ public class Images {
 	public static Bitmap freeText;
 	public static Bitmap prop;
 	
-	public static Animation animArcadeProp;
-	public static Animation animFreeProp;
+//	public static Animation animArcadeProp;
+//	public static Animation animFreeProp;
 	
 	public static Bitmap btnSoundOff;
 	public static Bitmap btnSoundOn;
@@ -59,7 +59,8 @@ public class Images {
 	public static Bitmap timerHolder;
 	public static Bitmap timerGear;
 	public static Bitmap symmetricHolder;
-	public static Animation animTimer;
+	public static Bitmap statsHolder;
+//	public static Animation animTimer;
 	private static final String[] imgResources = {
 		"a",
 		"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
@@ -139,28 +140,28 @@ public class Images {
 		/*
 		 * prepare prop animations
 		 */
-		animArcadeProp = new Animation();
-		animFreeProp = new Animation();
-		animArcadeProp.addFrame(Images.prop, 45);
-		animFreeProp.addFrame(Images.prop, 45);
-		int w = prop.getWidth();
-		int h = prop.getHeight();
-		
-		Bitmap targetBitmap;
-		
-		for (int i = 30; i < 360; i += 30) {
-			targetBitmap = Bitmap.createBitmap(w, h, Images.prop.getConfig());
-			Canvas canvas = new Canvas(targetBitmap);
-			
-			canvas.save();
-			canvas.rotate(i, w / 2 + 1, h / 2 + 1);
-			canvas.drawColor(Color.TRANSPARENT);
-			canvas.drawBitmap(Images.prop, 0, 0, p);
-			canvas.restore();
-			
-			animArcadeProp.addFrame(targetBitmap, 45);
-			animFreeProp.addFrame(targetBitmap, 45);
-		}
+//		animArcadeProp = new Animation();
+//		animFreeProp = new Animation();
+//		animArcadeProp.addFrame(Images.prop, 45);
+//		animFreeProp.addFrame(Images.prop, 45);
+//		int w = prop.getWidth();
+//		int h = prop.getHeight();
+//		
+//		Bitmap targetBitmap;
+//		
+//		for (int i = 30; i < 360; i += 30) {
+//			targetBitmap = Bitmap.createBitmap(w, h, Images.prop.getConfig());
+//			Canvas canvas = new Canvas(targetBitmap);
+//			
+//			canvas.save();
+//			canvas.rotate(i, w / 2 + 1, h / 2 + 1);
+//			canvas.drawColor(Color.TRANSPARENT);
+//			canvas.drawBitmap(Images.prop, 0, 0, p);
+//			canvas.restore();
+//			
+//			animArcadeProp.addFrame(targetBitmap, 45);
+//			animFreeProp.addFrame(targetBitmap, 45);
+//		}
 		
 		btnSoundOff = getAssetImage("btnsoundoff.png");
 		btnSoundOn = getAssetImage("btnsoundon.png");
@@ -181,24 +182,25 @@ public class Images {
 		timerHolder = getAssetImage("timerholder.png");
 		timerGear = getAssetImage("timergear.png");
 		symmetricHolder = getAssetImage("symmetricholder.png");
+		statsHolder = getAssetImage("statsholder.png");
 		
-		animTimer = new Animation();
-		animTimer.addFrame(Images.timerGear, 1000);
-		w = timerGear.getWidth();
-		h = timerGear.getHeight();
-		
-		for (int i = 30; i < 360; i += 30) {
-			targetBitmap = Bitmap.createBitmap(w, h, timerGear.getConfig());
-			Canvas canvas = new Canvas(targetBitmap);
-			
-			canvas.save();
-			canvas.rotate(i, w / 2 + 1, h / 2 + 1);
-			canvas.drawColor(Color.TRANSPARENT);
-			canvas.drawBitmap(timerGear, 0, 0, p);
-			canvas.restore();
-			
-			animTimer.addFrame(targetBitmap, 1000);
-		}
+//		animTimer = new Animation();
+//		animTimer.addFrame(Images.timerGear, 1000);
+//		int w = timerGear.getWidth();
+//		int h = timerGear.getHeight();
+//		
+//		for (int i = 30; i < 360; i += 30) {
+//			Bitmap targetBitmap = Bitmap.createBitmap(w, h, timerGear.getConfig());
+//			Canvas canvas = new Canvas(targetBitmap);
+//			
+//			canvas.save();
+//			canvas.rotate(i, w / 2 + 1, h / 2 + 1);
+//			canvas.drawColor(Color.TRANSPARENT);
+//			canvas.drawBitmap(timerGear, 0, 0, p);
+//			canvas.restore();
+//			
+//			animTimer.addFrame(targetBitmap, 1000);
+//		}
 		
 		for (int i = 0; i < letterImages.length; i++) {
 			letterImages[i] = getAssetImage(imgResources[i] + ".png");

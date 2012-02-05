@@ -11,6 +11,7 @@ import android.view.MotionEvent;
 import com.emathias.data.DataStructure;
 import com.emathias.data.Stack;
 import com.skiron.wordcross.states.State;
+import com.skiron.wordcross.states.StateAds;
 import com.skiron.wordcross.states.StateFreeSettings;
 import com.skiron.wordcross.states.StateGridsizeMenu;
 import com.skiron.wordcross.states.StateLevelMenu;
@@ -42,6 +43,7 @@ public class Game implements Serializable, Storable {
 		states.put("StateFree", new StatePlaying("StateFree"));
 		states.put("StateArcade", new StatePlaying("StateArcade"));
 		states.put("StateFreeSettings", new StateFreeSettings());
+		states.put("StateAds", new StateAds());
 		
 		//state = new StateMainMenu();
 		setState("StateSplash");

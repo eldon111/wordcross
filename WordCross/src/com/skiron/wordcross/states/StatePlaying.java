@@ -63,9 +63,6 @@ public class StatePlaying implements State, Serializable, Storable {
 	int startX = -1;
 	int startY = -1;
 	
-//	private final int AD_WIDTH = 300;
-//	private final int AD_HEIGHT = 50;
-	
 	/*
 	 * variables for puzzle size and position
 	 */
@@ -101,6 +98,8 @@ public class StatePlaying implements State, Serializable, Storable {
 	private int timerTextY;
 	private int timerWidth;
 	private int timerHeight;
+	private float timerRotatePercent = 0;
+	private float timerDegreesPerSecond = 20f;
 	
 	/*
 	 * position for symmetric indicator
@@ -138,6 +137,11 @@ public class StatePlaying implements State, Serializable, Storable {
 	private Sprite completeContinue;
 	private Sprite completeNext;
 	private Sprite completeMenu;
+	private Sprite statsHolder;
+	
+	// count puzzles for ad screen
+	private int puzzleCount;
+	private boolean adDisplayed = false;
 
 	private String name = "StatePlaying";
 	
@@ -224,7 +228,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		puzzleX = puzzlePadding + offsetX;
 		puzzleY = puzzlePadding + offsetY;
 		
-		timerGear = new Sprite(Images.animTimer);
+		timerGear = new Sprite(Images.timerGear);
 		timerGear.animate = true;
 		
 		timerHolder = new Sprite(Images.timerHolder);
@@ -240,6 +244,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		completeContinue = new Sprite(Images.completeContinue);
 		completeNext = new Sprite(Images.completeNext);
 		completeMenu = new Sprite(Images.completeMenu);
+		statsHolder = new Sprite(Images.statsHolder);
 		
 		puzzleBg = new Sprite(Images.puzzleBackground);
 		puzzleBg.dstRect = new RectF(puzzleContX + offsetX, puzzleContY + offsetY,
@@ -270,10 +275,18 @@ public class StatePlaying implements State, Serializable, Storable {
 			
 			completeWidth = this.width * 3 / 4;
 			completeX = (this.width - completeWidth) / 2;
-			completeY = (int) ((this.height - (completeWidth * 31 / 50)) / 3);
+			//completeY = (int) ((this.height - (completeWidth * 31 / 50)) / 3);
+			completeY = offsetY + 10;
 			
 			completeIcon.dstRect = new RectF(completeX, completeY,
 					completeX + completeWidth, completeY + (completeWidth * 31 / 50));
+			
+			int w = this.width / 2;
+			int h = w / 2;
+			statsHolder.dstRect.left = (this.width - w) / 2 + offsetX;
+			statsHolder.dstRect.right = statsHolder.dstRect.left + w;
+			statsHolder.dstRect.top = this.height - h + offsetY;
+			statsHolder.dstRect.bottom = statsHolder.dstRect.top + h;
 		} else {
 			bg = new Sprite(Images.gameBackgroundVert);
 			bg.dstRect = new RectF(offsetX, offsetY, offsetX + this.width, offsetY + this.height);
@@ -294,10 +307,18 @@ public class StatePlaying implements State, Serializable, Storable {
 			
 			completeWidth = this.width * 5 / 4;
 			completeX = (this.width - completeWidth) / 2 + offsetX;
-			completeY = this.height / 10 + offsetY;
+			//completeY = this.height / 10 + offsetY;
+			completeY = offsetY + 10;
 			
 			completeIcon.dstRect = new RectF(completeX, completeY,
 					completeX + completeWidth, completeY + (completeWidth * 31 / 50));
+			
+			int w = this.width * 5 / 6;
+			int h = w / 2;
+			statsHolder.dstRect.left = (this.width - w) / 2 + offsetX;
+			statsHolder.dstRect.right = statsHolder.dstRect.left + w;
+			statsHolder.dstRect.top = completeIcon.dstRect.bottom + 10;
+			statsHolder.dstRect.bottom = statsHolder.dstRect.top + h;
 		}
 		
 		cacheBg.dstRect = new RectF(cacheContX + offsetX, cacheContY + offsetY,
@@ -412,6 +433,8 @@ public class StatePlaying implements State, Serializable, Storable {
 			
 			Stats.resetGameMoves();
 			Stats.addGamePlayed();
+			
+			puzzleCount++;
 		}
 		
 		Log.d("puzzler","done.");
@@ -593,9 +616,12 @@ public class StatePlaying implements State, Serializable, Storable {
 			return;
 		
 		if (timerGear != null) {
-			if ((currentTime / 1000) != ((currentTime - elapsedTime) / 1000))
-				timerGear.update(1000);
+			if ((currentTime / 1000) != ((currentTime - elapsedTime) / 1000)) {
+				timerRotatePercent += timerDegreesPerSecond;
+				timerRotatePercent %= 360;
+				//timerGear.update(1000);
 				//timerGear.update(elapsedTime);
+			}
 		}
 		
 		if (!skipLetterUpdate) {
@@ -638,7 +664,12 @@ public class StatePlaying implements State, Serializable, Storable {
 			c.drawBitmap(bg.getImage(), null, bg.dstRect, null);
 			
 			// want the timer gear to be under the cache
+			c.save();
+			c.rotate(timerRotatePercent,
+					(timerGear.dstRect.left + timerGear.dstRect.right) / 2,
+					(timerGear.dstRect.top + timerGear.dstRect.bottom) / 2);
 			c.drawBitmap(timerGear.getImage(), null, timerGear.dstRect, letterPaint);
+			c.restore();
 						
 			/*dstRect.left = cacheContX;
 			dstRect.top = cacheContY;
@@ -751,8 +782,16 @@ public class StatePlaying implements State, Serializable, Storable {
 			c.drawPaint(blackMaskPaint);
 			c.drawBitmap(completeIcon.getImage(), null, completeIcon.dstRect, letterPaint);
 			
+			c.drawBitmap(statsHolder.getImage(), null, statsHolder.dstRect, letterPaint);
+			
 			// draw stats
-			c.drawText(""+Stats.gameMoves, 200, 300, whitePaint);
+			String s = "" + seconds;
+			if (seconds < 10)
+				s = "0" + s;
+			c.drawText("Time: "+minutes+":"+s, statsHolder.dstRect.left + 40,
+					statsHolder.dstRect.top + 60, whitePaint);
+			c.drawText("Moves: "+Stats.gameMoves, statsHolder.dstRect.left + 40,
+					statsHolder.dstRect.top + 100, whitePaint);
 			
 			if (name.equals("StateFree")) {
 				c.drawBitmap(completeNext.getImage(), null, completeNext.dstRect, letterPaint);
@@ -1171,6 +1210,14 @@ public class StatePlaying implements State, Serializable, Storable {
 
 	@Override
 	public String checkForStateChange() {
+		if (!adDisplayed) {
+			if ((name.equals("StateFree") && puzzleCount > 3) ||
+					name.equals("StateArcade")) {
+				puzzleCount = 0;
+				adDisplayed = true;
+				return "StateAds";
+			}
+		}
 		if (state == STATE_COMPLETE)
 			return "backState";
 		return null;

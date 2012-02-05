@@ -29,12 +29,18 @@ public class StateMainMenu implements State, Storable {
 	Sprite freeProp;
 	Sprite bg;
 	
+	float arcadeRotatePercent = 0;
+	float freeRotatePercent = 0;
+	float degreesPerMs = .3f;
+	float highSpeed = 2.5f; // multiply speed when prop clicked
+	
 	RectF dstRect = new RectF();
 	RectF fullScreen = new RectF();
 	
 	Paint p;
 	
-	private boolean buttonClicked = false;
+	private boolean arcadeClicked = false;
+	private boolean freeClicked = false;
 	private boolean done = false;
 	private String newState = "";
 	
@@ -56,8 +62,8 @@ public class StateMainMenu implements State, Storable {
 			bg = new Sprite(Images.mainMenuVertBackground);
 		}
 		
-		arcadeProp = new Sprite(Images.animArcadeProp);
-		freeProp = new Sprite(Images.animFreeProp);
+		arcadeProp = new Sprite(Images.prop);
+		freeProp = new Sprite(Images.prop);
 		
 		int propSize = Math.max(width, height) / 3;
 		
@@ -112,11 +118,6 @@ public class StateMainMenu implements State, Storable {
 		p = new Paint();
 		p.setFilterBitmap(true);
 		
-		freeProp.animate = true;
-		arcadeProp.animate = true;
-		freeProp.setAnimationSpeed(.4f);
-		arcadeProp.setAnimationSpeed(.4f);
-		
 		initialized = true;
 	}
 
@@ -128,10 +129,29 @@ public class StateMainMenu implements State, Storable {
 		
 		c.drawBitmap(bg.getImage(), null, bg.dstRect, p);
 		
+		c.save();
+		c.rotate(arcadeRotatePercent,
+				(arcadeProp.dstRect.right + arcadeProp.dstRect.left) / 2,
+				(arcadeProp.dstRect.bottom + arcadeProp.dstRect.top) / 2);
+		
 		c.drawBitmap(arcadeProp.getImage(), null, arcadeProp.dstRect, p);
+		
+		c.restore();
+		
+//		c.drawBitmap(arcadeProp.getImage(), null, arcadeProp.dstRect, p);
 		c.drawBitmap(arcadeGear.getImage(), null, arcadeGear.dstRect, p);
 		c.drawBitmap(arcadeText.getImage(), null, arcadeText.dstRect, p);
+		
+		c.save();
+		c.rotate(freeRotatePercent,
+				(freeProp.dstRect.right + freeProp.dstRect.left) / 2,
+				(freeProp.dstRect.bottom + freeProp.dstRect.top) / 2);
+		
 		c.drawBitmap(freeProp.getImage(), null, freeProp.dstRect, p);
+		
+		c.restore();
+		
+//		c.drawBitmap(freeProp.getImage(), null, freeProp.dstRect, p);
 		c.drawBitmap(freeGear.getImage(), null, freeGear.dstRect, p);
 		c.drawBitmap(freeText.getImage(), null, freeText.dstRect, p);
 		
@@ -147,22 +167,37 @@ public class StateMainMenu implements State, Storable {
 		if (!initialized) {
 			return;
 		}
+		
+		if (arcadeClicked) {
+			arcadeRotatePercent += (elapsedTime * degreesPerMs * highSpeed);
+		} else {
+			arcadeRotatePercent += (elapsedTime * degreesPerMs);
+		}
+		arcadeRotatePercent %= 360;
+		
+		if (freeClicked) {
+			freeRotatePercent += (elapsedTime * degreesPerMs * highSpeed);
+		} else {
+			freeRotatePercent += (elapsedTime * degreesPerMs);
+		}
+		freeRotatePercent %= 360;
+		
 		/*
 		 * update all sprites
 		 */
-		arcadeGear.update(elapsedTime);
-		arcadeText.update(elapsedTime);
-		freeGear.update(elapsedTime);
-		freeText.update(elapsedTime);
-		arcadeProp.update(elapsedTime);
-		freeProp.update(elapsedTime);
+//		arcadeGear.update(elapsedTime);
+//		arcadeText.update(elapsedTime);
+//		freeGear.update(elapsedTime);
+//		freeText.update(elapsedTime);
+//		arcadeProp.update(elapsedTime);
+//		freeProp.update(elapsedTime);
 	}
 
 	@Override
 	public void onTouch(MotionEvent event) {
 		if (event.getAction() == MotionEvent.ACTION_DOWN) {
 			// only allow one button to be clicked
-			if (buttonClicked)
+			if (arcadeClicked || freeClicked)
 				return;
 			
 			if (btnSoundOn.contains(event.getX(), event.getY())) {
@@ -176,7 +211,7 @@ public class StateMainMenu implements State, Storable {
 			}
 			
 			if (arcadeProp.contains(event.getX(), event.getY())) {
-				buttonClicked = true;
+				arcadeClicked = true;
 				//arcadeProp.animate = !arcadeProp.animate;
 				arcadeProp.setAnimationSpeed(.8f);
 				
@@ -207,7 +242,7 @@ public class StateMainMenu implements State, Storable {
 			}
 			
 			if (freeProp.contains(event.getX(), event.getY())) {
-				buttonClicked = true;
+				freeClicked = true;
 				//freeProp.animate = !freeProp.animate;
 				freeProp.setAnimationSpeed(.8f);
 				
@@ -252,7 +287,8 @@ public class StateMainMenu implements State, Storable {
 	public void start() {
 		done = false;
 		initialized = false;
-		buttonClicked = false;
+		arcadeClicked = false;
+		freeClicked = false;
 		
 		if (!Sounds.isMusicPlaying() && Settings.soundOn) {
 			Sounds.startThemeMusic();
