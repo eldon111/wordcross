@@ -1,7 +1,10 @@
 package com.skiron.wordcross.states;
 
 import java.io.Serializable;
+
+import com.skiron.wordcross.AdActivity;
 import com.skiron.wordcross.App;
+import com.skiron.wordcross.FreeSettingsActivity;
 import com.skiron.wordcross.game.Letter;
 import com.skiron.wordcross.game.Socket;
 import com.skiron.wordcross.game.Sprite;
@@ -15,6 +18,7 @@ import com.emathias.data.Queue;
 import com.skiron.wordcross.tools.ArcadeSettings;
 import com.skiron.wordcross.tools.Stats;
 
+import android.content.Intent;
 import android.graphics.BlurMaskFilter;
 import android.graphics.BlurMaskFilter.Blur;
 import android.graphics.Canvas;
@@ -434,7 +438,7 @@ public class StatePlaying implements State, Serializable, Storable {
 			Stats.resetGameMoves();
 			Stats.addGamePlayed();
 			
-			puzzleCount++;
+			//puzzleCount++;
 			
 			//adDisplayed = false;
 			state = STATE_PLAYING;
@@ -1211,14 +1215,18 @@ public class StatePlaying implements State, Serializable, Storable {
 
 	@Override
 	public String checkForStateChange() {
-		if (!adDisplayed) {
+		/*if (!adDisplayed) {
 			if ((name.equals("StateFree") && puzzleCount > 3) ||
 					name.equals("StateArcade")) {
 				puzzleCount = 0;
 				adDisplayed = true;
-				return "StateAds";
+				//return "StateAds";
+				Intent myIntent = new Intent(App.getContext(), AdActivity.class);
+				myIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+	            App.getContext().startActivity(myIntent);
+	            return null;
 			}
-		}
+		}*/
 		if (state == STATE_COMPLETE)
 			return "backState";
 		return null;
@@ -1229,6 +1237,18 @@ public class StatePlaying implements State, Serializable, Storable {
 		state = STATE_NEW;
 		initialized = false;
 		loadSettings();
+		
+		/*
+		 * only count for ad display when freeplaying
+		 */
+		if (name.equals("StateFree")) {
+			if (++puzzleCount > 3) {
+				Intent myIntent = new Intent(App.getContext(), AdActivity.class);
+				myIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+				App.getContext().startActivity(myIntent);
+				puzzleCount = 0;
+			}
+		}
 		
 //		if (Settings.soundOn) {
 //			Sounds.startGameplayMusic();

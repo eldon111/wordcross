@@ -75,6 +75,7 @@ public class WordCrossActivity extends Activity {
             startActivityForResult(myIntent, 0);
 			break;
 		case R.id.mExit :
+			Sounds.stopLoopingMusic();
 			finish();
 			break;
 		case R.id.mSkip :

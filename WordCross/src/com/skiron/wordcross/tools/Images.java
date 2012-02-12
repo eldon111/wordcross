@@ -74,7 +74,7 @@ public class Images {
 	 * arcade menu images, probably two separate states
 	 */
 	public static Bitmap[] gridSizeImages = new Bitmap[4];
-	public static Bitmap[] levelImages = new Bitmap[20];
+	public static Bitmap[] levelImages = new Bitmap[15];
 	public static Bitmap chooseGrid;
 	public static Bitmap chooseLevel;
 	
@@ -133,32 +133,6 @@ public class Images {
 		freeText = getAssetImage("freetext.png");
 		prop = getAssetImage("prop.png");
 		
-		/*
-		 * prepare prop animations
-		 */
-//		animArcadeProp = new Animation();
-//		animFreeProp = new Animation();
-//		animArcadeProp.addFrame(Images.prop, 45);
-//		animFreeProp.addFrame(Images.prop, 45);
-//		int w = prop.getWidth();
-//		int h = prop.getHeight();
-//		
-//		Bitmap targetBitmap;
-//		
-//		for (int i = 30; i < 360; i += 30) {
-//			targetBitmap = Bitmap.createBitmap(w, h, Images.prop.getConfig());
-//			Canvas canvas = new Canvas(targetBitmap);
-//			
-//			canvas.save();
-//			canvas.rotate(i, w / 2 + 1, h / 2 + 1);
-//			canvas.drawColor(Color.TRANSPARENT);
-//			canvas.drawBitmap(Images.prop, 0, 0, p);
-//			canvas.restore();
-//			
-//			animArcadeProp.addFrame(targetBitmap, 45);
-//			animFreeProp.addFrame(targetBitmap, 45);
-//		}
-		
 		btnSoundOff = getAssetImage("btnsoundoff.png");
 		btnSoundOn = getAssetImage("btnsoundon.png");
 		
@@ -179,24 +153,6 @@ public class Images {
 		timerGear = getAssetImage("timergear.png");
 		symmetricHolder = getAssetImage("symmetricholder.png");
 		statsHolder = getAssetImage("statsholder.png");
-		
-//		animTimer = new Animation();
-//		animTimer.addFrame(Images.timerGear, 1000);
-//		int w = timerGear.getWidth();
-//		int h = timerGear.getHeight();
-//		
-//		for (int i = 30; i < 360; i += 30) {
-//			Bitmap targetBitmap = Bitmap.createBitmap(w, h, timerGear.getConfig());
-//			Canvas canvas = new Canvas(targetBitmap);
-//			
-//			canvas.save();
-//			canvas.rotate(i, w / 2 + 1, h / 2 + 1);
-//			canvas.drawColor(Color.TRANSPARENT);
-//			canvas.drawBitmap(timerGear, 0, 0, p);
-//			canvas.restore();
-//			
-//			animTimer.addFrame(targetBitmap, 1000);
-//		}
 		
 		for (int i = 0; i < letterImages.length; i++) {
 			letterImages[i] = getAssetImage(imgResources[i] + ".png");
@@ -228,7 +184,7 @@ public class Images {
 		for (int i = 0; i < 4; i++) {
 			gridSizeImages[i] = getAssetImage("grid" + (i + 3) + ".png");
 		}
-		for (int i = 0; i < 20; i++) {
+		for (int i = 0; i < levelImages.length; i++) {
 			levelImages[i] = getAssetImage("level" + (i + 1) + ".png");
 		}
 		chooseGrid = getAssetImage("choosegrid.png");

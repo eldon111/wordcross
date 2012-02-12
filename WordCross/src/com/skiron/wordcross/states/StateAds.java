@@ -1,6 +1,7 @@
 package com.skiron.wordcross.states;
 
 import android.app.Activity;
+import android.content.Context;
 import android.graphics.Canvas;
 import android.os.Bundle;
 import android.util.Log;
@@ -29,6 +30,10 @@ public class StateAds implements State, Storable, OnClickListener, AdListener {
 		//this((Activity) App.getContext());
 	}
 	
+	public StateAds(Context c) {
+		adView = new AdView((Activity) c, AdSize.BANNER, "ad");
+}
+	
 	public StateAds(Activity a) {
 			adView = new AdView(a, AdSize.BANNER, "ad");
 	}
@@ -38,7 +43,7 @@ public class StateAds implements State, Storable, OnClickListener, AdListener {
 		c.drawBitmap(Images.gameBackground, 0, 0, null);
 		
 		if (adView != null && adView.isReady()) {
-			//adView.draw(c);
+			adView.draw(c);
 		}
 	}
 
@@ -68,7 +73,12 @@ public class StateAds implements State, Storable, OnClickListener, AdListener {
 
 	@Override
 	public void start() {
-		adView.loadAd(new AdRequest());
+		AdRequest adRequest = new AdRequest();
+		adRequest.addTestDevice(AdRequest.TEST_EMULATOR);	// Emulator
+		adRequest.addTestDevice("35339B9D2B9800EC");		// Test Android Device
+		
+		//adView.loadAd(new AdRequest());
+		adView.loadAd(adRequest);
 	}
 
 	@Override

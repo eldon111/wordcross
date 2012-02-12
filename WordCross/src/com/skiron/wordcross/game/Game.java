@@ -3,6 +3,7 @@ package com.skiron.wordcross.game;
 import java.io.Serializable;
 import java.util.HashMap;
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.os.Bundle;
 import android.util.Log;
@@ -10,6 +11,7 @@ import android.view.MotionEvent;
 
 import com.emathias.data.DataStructure;
 import com.emathias.data.Stack;
+import com.skiron.wordcross.App;
 import com.skiron.wordcross.states.State;
 import com.skiron.wordcross.states.StateAds;
 import com.skiron.wordcross.states.StateFreeSettings;
@@ -33,7 +35,7 @@ public class Game implements Serializable, Storable {
 	
 	public boolean done = false;
 	
-	public Game(int width, int height) {
+	public Game(int width, int height, Context context) {
 		
 		states.put("StateSplash", new StateSplash());
 		states.put("StateMainMenu", new StateMainMenu());
@@ -43,14 +45,14 @@ public class Game implements Serializable, Storable {
 		states.put("StateFree", new StatePlaying("StateFree"));
 		states.put("StateArcade", new StatePlaying("StateArcade"));
 		states.put("StateFreeSettings", new StateFreeSettings());
-		states.put("StateAds", new StateAds());
+		//states.put("StateAds", new StateAds(context));
 		
 		//state = new StateMainMenu();
 		setState("StateSplash");
 	}
 	
 	public Game() {
-		this(0, 0);
+		this(0, 0, App.getContext());
 	}
 	
 	public void onBackPressed() {

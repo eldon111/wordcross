@@ -25,7 +25,7 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 		super(context);
 		
 		if (g == null)
-			g = new Game(0, 0);
+			g = new Game(0, 0, context);
 		
 		holder = getHolder();
 		holder.addCallback(this);
@@ -35,7 +35,7 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 		super(context, attrs);
 		
 		if (g == null)
-			g = new Game(0, 0);
+			g = new Game(0, 0, context);
 		
 		holder = getHolder();
 		holder.addCallback(this);

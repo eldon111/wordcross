@@ -1,5 +1,6 @@
 package com.skiron.wordcross.states;
 
+import com.skiron.wordcross.AdActivity;
 import com.skiron.wordcross.App;
 import com.skiron.wordcross.game.Sprite;
 import com.skiron.wordcross.tools.ArcadeSettings;
@@ -8,6 +9,7 @@ import com.skiron.wordcross.tools.Settings;
 import com.skiron.wordcross.tools.Sounds;
 import com.skiron.wordcross.tools.Stats;
 
+import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
@@ -140,6 +142,7 @@ public class StateLevelMenu implements State, Storable {
 			for (int i = 0; i < levels.length; i++) {
 				if (levels[i].contains(event.getX(), event.getY())) {
 					Stats.Progress stat = Stats.getProgress(Settings.puzzleSize);
+					
 					if (stat.getLevel(i + 1).isLocked()) {
 						return;
 					}
@@ -157,6 +160,10 @@ public class StateLevelMenu implements State, Storable {
 					if (Settings.soundOn) {
 						Sounds.playButton();
 					}
+					
+					Intent myIntent = new Intent(App.getContext(), AdActivity.class);
+					myIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+		            App.getContext().startActivity(myIntent);
 					
 					return;
 				}
