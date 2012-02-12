@@ -1,16 +1,23 @@
 package com.skiron.wordcross;
 
+import com.google.ads.Ad;
+import com.google.ads.AdListener;
 import com.google.ads.AdRequest;
+import com.google.ads.AdRequest.ErrorCode;
 import com.google.ads.AdSize;
 import com.google.ads.AdView;
 
 import android.app.Activity;
 import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 
-public class AdActivity extends Activity {
+public class AdActivity extends Activity implements AdListener {
 	AdView adView;
 	AdRequest adRequest;
+	ImageView btnContinue;
 	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -18,15 +25,28 @@ public class AdActivity extends Activity {
 		
 		setContentView(R.layout.adview);
 		
-		adView = new AdView(this, AdSize.BANNER, "a14d94fa32d0f2c");
+		//adView = new AdView(this, AdSize.BANNER, getString(R.string.admob_unit_id));
+		adView = (AdView) findViewById(R.id.adView);
+		btnContinue = (ImageView) findViewById(R.id.btnContinue);
+		
+		adView.setAdListener(this);
 		
 		adRequest = new AdRequest();
 		adRequest.addTestDevice(AdRequest.TEST_EMULATOR);				// Emulator
 		adRequest.addTestDevice("C85865134D72E9D6E163CED2C2BBBC2A");	// Test Android Device
 		
-		LinearLayout layout = (LinearLayout)findViewById(R.id.adlayout);
+		//LinearLayout layout = (LinearLayout)findViewById(R.id.adlayout);
 		
-		layout.addView(adView);
+		//layout.addView(adView);
+	}
+	
+	public void onBackPressed() {
+		if (adView.isReady())
+			finish();
+	}
+	
+	public void clickContinue(View v) {
+		finish();
 	}
 
 	@Override
@@ -34,5 +54,35 @@ public class AdActivity extends Activity {
 		super.onResume();
 		
 		adView.loadAd(adRequest);
+	}
+
+	@Override
+	public void onDismissScreen(Ad arg0) {
+		// do nothing
+		Log.d("puzzler", "onDismissScreen");
+	}
+
+	@Override
+	public void onFailedToReceiveAd(Ad arg0, ErrorCode arg1) {
+		Log.d("puzzler", "onFailedToReceiveAd");
+		btnContinue.setVisibility(View.VISIBLE);
+	}
+
+	@Override
+	public void onLeaveApplication(Ad arg0) {
+		// do nothing
+		Log.d("puzzler", "onLeaveApplication");
+	}
+
+	@Override
+	public void onPresentScreen(Ad arg0) {
+		// do nothing
+		Log.d("puzzler", "onPresentScreen");
+	}
+
+	@Override
+	public void onReceiveAd(Ad arg0) {
+		Log.d("puzzler", "onReceiveAd");
+		btnContinue.setVisibility(View.VISIBLE);
 	}
 }

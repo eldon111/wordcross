@@ -1,106 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<!-- GAME VERSION -->
+	<string name="app_name">WordCross</string>
 	<string name="game_version">v0.9</string>
 	
 	<!-- AdMob ID -->
 	<string name="admob_unit_id">a14d94fa32d0f2c</string>
 	
 	<!-- MENU ITEMS -->
-	<string name="menu_quit">Quit Game</string>
-	<string name="menu_exit">Exit App</string>
-	<string name="menu_sound_on">Sound: On</string>
-	<string name="menu_sound_off">Sound: Off</string>
-	<string name="menu_how_to_play">How To Play</string>
-	
-	<!-- APPLICATION NAME -->
     
     <!-- ABOUT SCREEN -->
+    <string name="about_features">
+        Word Cross is a new spin on cross words and word puzzles. The game play is simple, fill the puzzle grid with letter tiles while creating words. The challenge is that to completely fill the puzzle you must create valid words going both across the grid as well as down.
+		\n\nFeatures -
+		\n\n\t- 2 Modes of play. Unlock all the levels in Arcade mode or customize your challenge in Freeplay Mode.
+		\n\n\t- Multiple puzzle sizes and thousands of possible puzzles.
+		\n\n\t- Tons of levels to unlock as the challenge increases.
+		\n\n\t- 2 styles of puzzles - In symmetrical puzzles the same words appear both up and down the grid. For experienced players the non-symmetrical puzzles contain completely different words in either direction.
+		\n\n\t- Time based medals - Challenge yourself to beat your best time or go for the gold medal in every level.
+    </string>
+    
     <string name="developed">Developed by Skiron Studios, LLC</string>
     <string name="rights">All rights Reserved</string>
         
     <string name="link_skiron">www.skironstudios.com</string>
     <string name="link_skiron_facebook">http://www.facebook.com/pages/Skiron-Studios/146219338775141</string>
     
-    <string name="credits_mike_h">Mike Hicks - Lead Programmer/Underqualified and Overworked</string>
-    <string name="credits_david_k">David Khodai - AI/Logic/Naptime Coordinator</string>
-    <string name="credits_don_l">Don Luu - Ninja/Concept</string>
-    <string name="credits_curtis_m">Curtis Moy - Quality Assurance/Father of the Year</string>
-    <string name="credits_matt_n">Matt Noorlun - Layout/Design/Father of the Year (Yes, it was a tie)</string>
-    <string name="credits_ryne_s">Ryne Salzer - Graphic Artist/Like a Rhyne stone cowboy</string>
-    <string name="credits_david_s">David Swallow - Producer/Keeper of the Toys</string>
+    <string name="link_market_bomb13">https://market.android.com/details?id=com.skiron.bomb13</string><string name="link_market_devpage">https://market.android.com/developer?pub=Skiron+Studios+LLC</string><string name="credits_eldon_m">Eldon Mathias - Lead Programmer</string>
+    <string name="credits_david_k">David Khodai - Concept/Design</string>
+    <string name="credits_ryne_s">Ryne Salzer - Art Director/Graphics</string>
+    <string name="credits_curtis_m">Curtis Moy - Quality Control</string>
+    <string name="credits_matt_n">Matt Noorlun - Testing</string>
+    <string name="credits_mike_h" >Mike Hicks - Programming Consultant</string>
+    <string name="credits_david_s">David Swallow - Producer/Sound</string>
 
- <!--  HOW TO PLAY SCREEN --> 
-  <string name="Object_of_Game_Heading"><u>Object of the Game</u></string>
-  <string name="Object_of_Game_Content_1">The object of the game is to be the first to get rid of all 13 cards that are dealt by playing various play types.</string>
-  <string name="Object_of_Game_Content_2">4 players compete to be the first to shed their cards earning points to win a tournament.</string>
-  <string name="Object_of_Game_Content_3">Tournaments are broken down into multiple games and games are played in multiple rounds.</string>
+	<!--  HOW TO PLAY SCREEN -->
   
-  <string name="Card_Ranks_Heading"><u>Card Ranks</u></string>
-  <string name="Card_Ranks_Content_1">The cards are ranked by face value with 3 being the lowest to 2 being the highest:</string> 
-  <string name="Card_Ranks_Content_2"><b>3 4 5 6 7 8 9 10 J Q K A 2</b></string>
-  <string name="Card_Ranks_Content_3">The cards are also ranked by suit with spades being the lowest and hearts the highest:</string>
-  <string name="Card_Ranks_Content_4"><b>Spades♠ Clubs♣ Diamonds♦ Hearts♥</b></string>
-  <string name="Card_Ranks_Content_5">The 2♥ is the highest card in the game since it is the highest face value as well as the highest suit. Therefore the 3♠ would be the lowest card.</string>  
-  <string name="Card_Ranks_Content_7">Face value takes precedence over suit value.</string>
-  <string name="Card_Ranks_Content_8">Examples: A 3♦ beats a 3♣ because its face value is the same but the suit is higher. A 4♣ beats the 3♦ because its face value is higher and so the suit doesn’t matter.</string>  
-  
-  <string name="Commencing_Heading"><u>Commencing the Game</u></string> 
-  <string name="Commencing_Content_1">The person with the 3♠ starts the first game. After the first game the person who won the previous game starts the next game.</string>
-  <string name="Commencing_Content_2">This first play sets the play type type for the round. All other players must play the same play type but of a higher rank.</string>
-  <string name="Commencing_Content_3">A player must pass if they do not have a higher ranking play type or a player can pass voluntarily due to strategy. If a player passes they cannot play again this round.</string>
-  <string name="Commencing_Content_4">If all players pass the person who played the last card has won the round. He or she has control and can continue to play a higher rank of the same play type or start a new round by clearing the table.</string>
-  <string name="Commencing_Content_5">Once the table is cleared a new round is started. That player then chooses a new legal play type to start the round. Rounds continue like this until the first three players have shed all thirteen cards.</string>
-  <string name="Commencing_Content_6">This ends this game and points are awarded as follows:</string>
-  <string name="Commencing_Content_7">The winner of the game receives 4 points.</string>
-  <string name="Commencing_Content_8">Second Place receives 2 points.</string>
-  <string name="Commencing_Content_9">Third Place receives 1 point.</string>
-  <string name="Commencing_Content_10">The player left with cards is Last Place and receives no points.</string>
-  <string name="Commencing_Content_11">The next game begins starting with the winner of the previous round and play continues until any player reaches 13 points.  The winner of the tournament is the player with the most points.  In the event of a tie, the tie breaker is determined by the order those players went out in the last game.</string>
-  
-  <string name="Play_Types_Heading"><u>Play Types</u></string> 
-  <string name="Play_Types_Content_1">Singles: Any single card.</string> 
-  <string name="Play_Types_Content_2">Doubles: Two cards of the same face value.</string>
-  <string name="Play_Types_Content_3">Triples: Three cards of the same face value.</string>
-  <string name="Play_Types_Content_4">Straight: A series of 3 or more cards in sequential order (2\'s cannot be played in any straight)</string>
-  
-  <string name="Playing_Twos_Heading"><u>Playing 2\'s</u></string>
-  <string name="Playing_Twos_Content_1">2\'s are your high cards and can only be beaten by higher valued 2\'s or bombs.</string>
-  <string name="Playing_Twos_Content_2">A single 2 can be played on any single and can be trumped by all bombs.</string>
-  <string name="Playing_Twos_Content_3">Double 2\'s can be played on any double and beaten by certain bombs.</string>
-  <string name="Playing_Twos_Content_4">Triple 2\'s can be played on any triple and cannot be bombed.</string>
-  <string name="Playing_Twos_Content_5">Four 2\'s is considered a rare Auto-Win. See Auto-Wins below for other instant win play types.</string>
-  
-  <string name="Bombs_Heading"><u>Bomb Types</u></string> 
-  <string name="Bombs_Content_1">Bombs are special play types that allow you to trump a player\'s 2. Bombs can also lead the round. Only higher ranking bombs can beat them.</string> 
-  <string name="Bombs_Content_2">There are three types of bombs...</string>
-  <string name="Bombs_Content_3">Small Bomb:</string>
-  <string name="Bombs_Content_4">3 pairs in which the face values are in sequential order.</string>
-  <string name="Bombs_Content_5">Four of a Kind Bomb:</string>
-  <string name="Bombs_Content_6">Four cards of the same face value.</string>
-  <string name="Bombs_Content_7">Big Bomb:</string>
-  <string name="Bombs_Content_8">4 pairs in which the face values are in sequential order.</string>
-  
-  <string name="Playing_Bombs_Heading"><u>Playing Bombs</u></string>
-  <string name="Playing_Bombs_Content_1">Depending on strategy a bomb can either set the rule of a round or be played in the following manner:</string>
-  <string name="Playing_Bombs_Content_2">A single 2 can be bombed with a Small Bomb, Four of a Kind Bomb, or a Big Bomb.</string>
-  <string name="Playing_Bombs_Content_3">A double 2 can be only be beaten by a Four of a Kind Bomb or a Big Bomb.</string>
-  <string name="Playing_Bombs_Content_4">A Small Bomb can be beaten by a Four of a Kind Bomb or a Big Bomb</string>
-  <string name="Playing_Bombs_Content_5">A Four of a Kind Bomb can only be beaten by a Big Bomb.</string>
-  
-  <string name="Autowin_Heading"><u>Auto-Wins</u></string> 
-  <string name="Autowin_Content_1">Auto-wins are special rare play types that give the player an instant win. If a player is dealt an Auto-Win he or she must play it within the first round of play. If the player passes or plays a different play type they lose their chance to use it. Once a player plays the Auto-Win 3 points are given and that game is over without other players receiving points. If no one is at 13, the tournament continues as normal.</string> 
-  <string name="Autowin_Content_2">Here are the Auto-Wins:</string> 
-  <string name="Autowin_Content_3">6 Pairs</string> 
-  <string name="Autowin_Content_4">Four 2\'s</string> 
-  <string name="Autowin_Content_5">Dragon</string> 
-  <string name="Autowin_Content_6">In the event that multiple players have Auto-Wins… Four 2\'s defeat the 6 pairs.</string>
-  <string name="Autowin_Content_7">The elusive dragon defeats all.</string>
-  
-  
-  <string name="Section_End_Padding">80px</string>
-  <string name="app_name">WordCross</string>
-  <color name="about_text_color">#ffffff</color>
- 
-
+	<color name="about_text_color">#ffffff</color>
+	
+	
 </resources>

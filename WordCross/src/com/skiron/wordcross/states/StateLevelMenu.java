@@ -153,8 +153,6 @@ public class StateLevelMenu implements State, Storable {
 					Settings.symmetric = l.symmetric;
 					Settings.currentLevel = i + 1;
 					
-					nextState = "StateArcade";
-					
 					buttonPressed = true;
 					
 					if (Settings.soundOn) {
@@ -164,6 +162,9 @@ public class StateLevelMenu implements State, Storable {
 					Intent myIntent = new Intent(App.getContext(), AdActivity.class);
 					myIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 		            App.getContext().startActivity(myIntent);
+		            //startActivityForResult(myIntent);
+					
+					nextState = "StateArcade";
 					
 					return;
 				}

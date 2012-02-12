@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+	xmlns:android="http://schemas.android.com/apk/res/android"
+	android:id="@+id/about_scrollview"
+	android:layout_width="fill_parent"
+	android:layout_height="fill_parent"
+	android:fillViewport="true">
+	
+	<LinearLayout
+		xmlns:android="http://schemas.android.com/apk/res/android"
+		android:orientation="vertical"
+		android:layout_width="fill_parent"
+		android:layout_height="fill_parent"
+		android:layout_weight="1">
+		
+	<ImageView 
+		android:id="@+id/about_imageview_1" 
+		android:src="@drawable/title" 
+		android:layout_width="fill_parent"
+		android:layout_height="wrap_content">
+	</ImageView>
+	
+	<TextView			
+		android:id="@+id/about_features"
+		android:layout_gravity="left"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/about_features"
+		android:textColor="@color/about_text_color"
+		android:padding="40dp">
+	</TextView>	
+	
+	<TextView			
+		android:id="@+id/about_title"
+		android:layout_gravity="center_horizontal"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/app_name"
+		android:textColor="@color/about_text_color"
+		android:paddingTop="40dp">
+	</TextView>	
+	
+	<TextView				
+		android:id="@+id/about_version"
+		android:layout_gravity="center_horizontal"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/game_version"
+		android:textColor="@color/about_text_color">
+	</TextView>
+	
+	<TextView			
+		android:id="@+id/about_copyright"
+		android:layout_gravity="center_horizontal"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"		
+		android:textColor="@color/about_text_color"
+		android:padding="40dp">
+	</TextView>
+	
+	<TextView			
+		android:id="@+id/about_developed"
+		android:layout_gravity="center_horizontal"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/developed"
+		android:textColor="@color/about_text_color">
+	</TextView>	
+	
+	<TextView				
+		android:id="@+id/about_rights"
+		android:layout_gravity="center_horizontal"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/rights"
+		android:textColor="@color/about_text_color"
+		android:paddingBottom="150dp">
+	</TextView>
+		
+	<ImageView
+		android:id="@+id/about_imageview_2"
+		android:src="@drawable/about_bg"
+		android:layout_width="fill_parent"
+		android:layout_height="wrap_content">	
+	</ImageView>
+	
+	<TextView
+		android:id="@+id/text_link_skiron"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/link_skiron"
+		android:layout_gravity="center_horizontal"
+		android:padding="40dp">
+	</TextView>
+	
+	<TextView		
+		android:id="@+id/text_link_skiron_facebook"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/link_skiron_facebook"
+		android:textColor="@color/about_text_color"
+		android:layout_gravity="center_horizontal"
+		android:padding="40dp">
+	</TextView>
+	
+	<TextView
+		android:id="@+id/credits"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="CREDITS"
+		android:textColor="@color/about_text_color"
+		android:layout_gravity="center_horizontal"
+		android:paddingTop="60dp"
+		android:paddingBottom="20dp">
+	</TextView>
+	
+   	<TextView
+		android:id="@+id/about_credits_eldon_m"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/credits_eldon_m"
+		android:textColor="@color/about_text_color"
+		android:layout_gravity="center_horizontal"
+		android:paddingTop="10dp"
+		android:paddingBottom="10dp">
+	</TextView>
+	
+	<TextView
+		android:id="@+id/about_credits_david_k"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/credits_david_k"
+		android:textColor="@color/about_text_color"
+		android:layout_gravity="center_horizontal"
+		android:paddingTop="10dp"
+		android:paddingBottom="10dp">
+	</TextView>
+	
+	<TextView
+		android:id="@+id/about_credits_ryne_s"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/credits_ryne_s"
+		android:textColor="@color/about_text_color"
+		android:layout_gravity="center_horizontal"
+		android:paddingTop="10dp"
+		android:paddingBottom="10dp">
+	</TextView>
+	
+	<TextView
+		android:id="@+id/about_credits_curtis_m"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/credits_curtis_m"
+		android:textColor="@color/about_text_color"
+		android:layout_gravity="center_horizontal"
+		android:paddingTop="10dp"
+		android:paddingBottom="10dp">
+	</TextView>
+	
+	<TextView
+		android:id="@+id/about_credits_matt_n"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/credits_matt_n"
+		android:textColor="@color/about_text_color"
+		android:layout_gravity="center_horizontal"
+		android:paddingTop="10dp"
+		android:paddingBottom="10dp">
+	</TextView>
+	
+    <TextView
+		android:id="@+id/about_credits_mike_h"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/credits_mike_h"
+		android:textColor="@color/about_text_color"
+		android:layout_gravity="center_horizontal"
+		android:paddingTop="10dp"
+		android:paddingBottom="10dp">
+	</TextView>
+	
+	<TextView
+		android:id="@+id/about_credits_david_s"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="@string/credits_david_s"
+		android:textColor="@color/about_text_color"
+		android:layout_gravity="center_horizontal"
+		android:paddingTop="10dp"
+		android:paddingBottom="10dp">
+	</TextView>
+		
+	</LinearLayout>
+	
+</ScrollView>

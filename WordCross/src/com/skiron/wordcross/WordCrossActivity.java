@@ -72,7 +72,7 @@ public class WordCrossActivity extends Activity {
 		case R.id.mFreeSettings :
 			//view.g.setState("StateFreeSettings");
 			Intent myIntent = new Intent(view.getContext(), FreeSettingsActivity.class);
-            startActivityForResult(myIntent, 0);
+            startActivity(myIntent);
 			break;
 		case R.id.mExit :
 			Sounds.stopLoopingMusic();
@@ -80,6 +80,10 @@ public class WordCrossActivity extends Activity {
 			break;
 		case R.id.mSkip :
 			view.g.skipPuzzle();
+			break;
+		case R.id.mAbout :
+			Intent aboutIntent = new Intent(view.getContext(), AboutActivity.class);
+            startActivity(aboutIntent);
 			break;
 		}
 		
