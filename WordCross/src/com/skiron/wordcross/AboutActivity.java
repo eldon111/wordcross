@@ -57,7 +57,8 @@ public class AboutActivity extends Activity implements OnTouchListener {
 		Pattern skironLinkPattern = Pattern.compile((String)skironLink.getText());
 		Linkify.addLinks(skironLink, skironLinkPattern, "http://");
 		
-		String facebookLink = (String)skironLinkFacebook.getText();
+		//String facebookLink = (String)skironLinkFacebook.getText();
+		String facebookLink = this.getString(R.string.link_skiron_facebook);
 		String html = "<a href=\"" + facebookLink + "\">Facebook</a>";
 		String text = "Visit us on " + html;
 		

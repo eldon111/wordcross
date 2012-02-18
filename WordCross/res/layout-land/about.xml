@@ -21,23 +21,13 @@
 	</ImageView>
 	
 	<TextView			
-		android:id="@+id/about_features"
-		android:layout_gravity="left"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		android:text="@string/about_features"
-		android:textColor="@color/about_text_color"
-		android:padding="40dp">
-	</TextView>	
-	
-	<TextView			
 		android:id="@+id/about_title"
 		android:layout_gravity="center_horizontal"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:text="@string/app_name"
 		android:textColor="@color/about_text_color"
-		android:paddingTop="40dp">
+		android:paddingTop="20dp">
 	</TextView>	
 	
 	<TextView				
@@ -46,16 +36,8 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:text="@string/game_version"
-		android:textColor="@color/about_text_color">
-	</TextView>
-	
-	<TextView			
-		android:id="@+id/about_copyright"
-		android:layout_gravity="center_horizontal"
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"		
 		android:textColor="@color/about_text_color"
-		android:padding="40dp">
+		android:paddingBottom="20dp">
 	</TextView>
 	
 	<TextView			
@@ -64,8 +46,9 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:text="@string/developed"
-		android:textColor="@color/about_text_color">
-	</TextView>	
+		android:textColor="@color/about_text_color"
+		android:paddingBottom="10dp">
+	</TextView>
 	
 	<TextView				
 		android:id="@+id/about_rights"
@@ -74,14 +57,142 @@
 		android:layout_height="wrap_content"
 		android:text="@string/rights"
 		android:textColor="@color/about_text_color"
-		android:paddingBottom="150dp">
+		android:paddingBottom="10dp">
 	</TextView>
+	
+	<TextView			
+		android:id="@+id/about_copyright"
+		android:layout_gravity="center_horizontal"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"		
+		android:textColor="@color/about_text_color"
+		android:paddingBottom="40dp" >
+	</TextView>
+	
+	<!-- <TextView
+	    android:id="@+id/about_features"
+	    android:layout_width="wrap_content"
+	    android:layout_height="wrap_content"
+	    android:layout_gravity="left"
+	    android:paddingRight="40dp"
+	    android:paddingLeft="40dp"
+	    android:text="@string/about_features"
+	    android:textColor="@color/about_text_color" >
+	</TextView>-->
+	
+	<TableLayout
+	    xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="40dp" >
+        
+        <TableRow>
+			<LinearLayout
+				android:paddingLeft="40dp"
+				android:paddingRight="40dp"
+				android:paddingBottom="10dp"
+				android:layout_width="wrap_content"
+				android:layout_height="wrap_content" >
+	
+	            <TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="Word Cross is a new spin on cross words and word puzzles. The game play is simple, fill the puzzle grid with letter tiles while creating words. The challenge is that to completely fill the puzzle you must create valid words going both across the grid as well as down." />
+			</LinearLayout>
+        </TableRow>
+		<TableRow>
+			<LinearLayout
+			    android:paddingLeft="40dp"
+				android:paddingRight="40dp"
+			    android:layout_width="wrap_content"
+				android:layout_height="wrap_content" >
+				<TextView
+				    android:paddingRight="10dp"
+				    android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="•" />
+				<TextView
+					android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="2 modes of play. Unlock all the levels in Arcade mode or customize your challenge in Freeplay Mode." />
+			</LinearLayout>
+		</TableRow>
+		<TableRow>
+		    <LinearLayout
+		        android:paddingLeft="40dp"
+				android:paddingRight="40dp"
+			    android:layout_width="wrap_content"
+				android:layout_height="wrap_content" >
+				<TextView
+				    android:paddingRight="10dp"
+				    android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="•" />
+				<TextView
+				    android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="Multiple puzzle sizes and thousands of possible puzzles." />
+			</LinearLayout>
+		</TableRow>
+		<TableRow>
+		    <LinearLayout
+		        android:paddingLeft="40dp"
+				android:paddingRight="40dp"
+			    android:layout_width="wrap_content"
+				android:layout_height="wrap_content" >
+				<TextView
+				    android:paddingRight="10dp"
+				    android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="•" />
+				<TextView
+				    android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="Tons of levels to unlock as the challenge increases." />
+			</LinearLayout>
+		</TableRow>
+		<TableRow>
+		    <LinearLayout
+		        android:paddingLeft="40dp"
+				android:paddingRight="40dp"
+			    android:layout_width="wrap_content"
+				android:layout_height="wrap_content" >
+				<TextView
+				    android:paddingRight="10dp"
+				    android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="•" />
+				<TextView
+				    android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="2 styles of puzzles - In symmetrical puzzles the same words appear both up and down the grid. For experienced players the non-symmetrical puzzles contain completely different words in either direction." />
+			</LinearLayout>
+		</TableRow>
+		<TableRow>
+		    <LinearLayout
+		        android:paddingLeft="40dp"
+				android:paddingRight="40dp"
+			    android:layout_width="wrap_content"
+				android:layout_height="wrap_content" >
+				<TextView
+				    android:paddingRight="10dp"
+				    android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="•" />
+				<TextView
+				    android:layout_width="wrap_content"
+					android:layout_height="wrap_content"
+					android:text="Time based medals - Challenge yourself to beat your best time or go for the gold medal in every level." />
+			</LinearLayout>
+		</TableRow>
+	</TableLayout>
 		
 	<ImageView
 		android:id="@+id/about_imageview_2"
 		android:src="@drawable/about_bg"
 		android:layout_width="fill_parent"
-		android:layout_height="wrap_content">	
+		android:layout_height="wrap_content"
+		android:paddingBottom="20dp">	
 	</ImageView>
 	
 	<TextView
@@ -90,17 +201,17 @@
 		android:layout_height="wrap_content"
 		android:text="@string/link_skiron"
 		android:layout_gravity="center_horizontal"
-		android:padding="40dp">
+		android:paddingBottom="20dp">
 	</TextView>
 	
 	<TextView		
 		android:id="@+id/text_link_skiron_facebook"
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
-		android:text="@string/link_skiron_facebook"
+		android:text="Visit us on Facebook"
 		android:textColor="@color/about_text_color"
 		android:layout_gravity="center_horizontal"
-		android:padding="40dp">
+		android:paddingBottom="20dp">
 	</TextView>
 	
 	<TextView
@@ -110,7 +221,7 @@
 		android:text="CREDITS"
 		android:textColor="@color/about_text_color"
 		android:layout_gravity="center_horizontal"
-		android:paddingTop="60dp"
+		android:paddingTop="20dp"
 		android:paddingBottom="20dp">
 	</TextView>
 	
