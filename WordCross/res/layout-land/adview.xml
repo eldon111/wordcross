@@ -20,7 +20,26 @@
         android:orientation="vertical"
         android:paddingBottom="20dp"
         android:paddingTop="20dp" >
+        
+        <ImageView
+            android:id="@+id/imageView2"
+            android:layout_width="320dp"
+            android:layout_height="50dp"
+            android:layout_marginBottom="20dp"
+            android:layout_weight="1"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ad_more_puzzles" />
 
+        <ImageView
+            android:id="@+id/imageView1"
+            android:layout_width="320dp"
+            android:layout_height="50dp"
+            android:layout_marginBottom="40dp"
+            android:layout_weight="1"
+            android:adjustViewBounds="true"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ad_more_games" />
+        
         <com.google.ads.AdView
             android:id="@+id/adView"
             android:layout_width="320dp"
@@ -30,31 +49,11 @@
             ads:adUnitId="@string/admob_unit_id"
             android:gravity="center_horizontal"
             android:orientation="horizontal" >
-
         </com.google.ads.AdView>
 
-        <ImageView
-            android:id="@+id/imageView1"
-            android:layout_width="320dp"
-            android:layout_height="70dp"
-            android:layout_marginTop="20dp"
-            android:layout_weight="1"
-            android:adjustViewBounds="true"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ad_more_games" />
-
-        <ImageView
-            android:id="@+id/imageView2"
-            android:layout_width="320dp"
-            android:layout_height="70dp"
-            android:layout_marginTop="20dp"
-            android:layout_weight="1"
-            android:scaleType="fitCenter"
-            android:src="@drawable/ad_more_puzzles" />
-
     </LinearLayout>
-
-    <LinearLayout
+
+    <RelativeLayout
         android:id="@+id/linearLayout1"
         android:layout_width="0dp"
         android:layout_height="match_parent"
@@ -67,18 +66,19 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="#000000"
-            android:text="skjfbsd jhsglkjhlff dkghlkdf sdjgsdlkfhg gpsdhf gpshf pgkjhsdf pkgjh sp"
+            android:text="skjfbsd jhsglk jhlff dkgh lkdf sdj gsdlkf hg"
             android:textAppearance="?android:attr/textAppearanceLarge" />
-
+
         <ImageView
             android:id="@+id/btnContinue"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="right"
+            android:layout_height="100dp"
+            android:layout_alignParentBottom="true"
+            android:layout_alignParentRight="true"
             android:onClick="clickContinue"
             android:src="@drawable/wincontinue"
             android:visibility="invisible" />
 
-    </LinearLayout>
+    </RelativeLayout>
 
 </LinearLayout>

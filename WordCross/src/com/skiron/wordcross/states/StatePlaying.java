@@ -46,6 +46,7 @@ public class StatePlaying implements State, Serializable, Storable {
 	transient Paint blackPaint;
 	transient Paint whitePaint;
 	transient Paint letterPaint;
+	transient Paint finishPaint;
 	transient Paint maskPaint;
 	transient Paint blackMaskPaint;
 	transient Matrix matrix;
@@ -222,6 +223,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		
 		timerTextSize = timerHeight / 3;
 		whitePaint.setTextSize(timerTextSize);
+		finishPaint.setTextSize(timerTextSize * 2);
 		
 		symmetricWidth = smaller * 1 / 3;
 		ratio = (float)symmetricWidth / (float)Images.symmetricHolder.getWidth();
@@ -602,6 +604,10 @@ public class StatePlaying implements State, Serializable, Storable {
 		whitePaint.setAntiAlias(true);
 		whitePaint.setARGB(255, 255, 255, 255);
 		whitePaint.setTextSize(20);
+		
+		finishPaint = new Paint();
+		finishPaint.setARGB(255, 255, 255, 255);
+		finishPaint.setAntiAlias(true);
 
 		maskPaint = new Paint();
 		maskPaint.setARGB(200, 255, 255, 255);
@@ -794,9 +800,9 @@ public class StatePlaying implements State, Serializable, Storable {
 			if (seconds < 10)
 				s = "0" + s;
 			c.drawText("Time: "+minutes+":"+s, statsHolder.dstRect.left + 40,
-					statsHolder.dstRect.top + 60, whitePaint);
+					statsHolder.dstRect.top + 70, finishPaint);
 			c.drawText("Moves: "+Stats.gameMoves, statsHolder.dstRect.left + 40,
-					statsHolder.dstRect.top + 100, whitePaint);
+					statsHolder.dstRect.top + 130, finishPaint);
 			
 			if (name.equals("StateFree")) {
 				c.drawBitmap(completeNext.getImage(), null, completeNext.dstRect, letterPaint);
