@@ -2,8 +2,8 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:ads="http://schemas.android.com/apk/lib/com.google.ads"
     android:id="@+id/adlayout"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
     android:background="@drawable/gamebackgroundvert"
     android:orientation="vertical" >
     
@@ -20,7 +20,7 @@
     <TextView
         android:id="@+id/textViewHeader"
         android:layout_width="wrap_content"
-        android:layout_height="0dp"
+        android:layout_height="wrap_content"
         android:layout_weight=".4"
         android:padding="20dp"
         android:text="Unlock these extra features in the full version!"
@@ -55,7 +55,8 @@
         android:layout_height="70dp"
         android:layout_weight=".1"
         android:scaleType="fitCenter"
-        android:src="@drawable/ad_more_puzzles" />
+        android:src="@drawable/ad_more_puzzles"
+        android:onClick="morePuzzles" />
     
     <ImageView
         android:id="@+id/imageView1"
@@ -64,7 +65,8 @@
         android:layout_weight=".1"
         android:adjustViewBounds="true"
         android:scaleType="fitCenter"
-        android:src="@drawable/ad_more_games" />
+        android:src="@drawable/ad_more_games"
+        android:onClick="moreGames" />
     <ImageView
 		android:id="@+id/btnContinue"
 		android:layout_width="140dp"

@@ -6,8 +6,12 @@ import com.google.ads.AdRequest;
 import com.google.ads.AdRequest.ErrorCode;
 import com.google.ads.AdSize;
 import com.google.ads.AdView;
+import com.skiron.wordcross.tools.Settings;
+import com.skiron.wordcross.tools.Sounds;
 
 import android.app.Activity;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -40,12 +44,29 @@ public class AdActivity extends Activity implements AdListener {
 		//layout.addView(adView);
 	}
 	
+	public void morePuzzles(View v) {
+		if (Settings.soundOn)
+			Sounds.playButton();
+		Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.link_skiron)));
+		startActivity(intent);
+	}
+	
+	public void moreGames(View v) {
+		if (Settings.soundOn)
+			Sounds.playButton();
+		Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.link_market_devpage)));
+		startActivity(intent);
+	}
+	
 	public void onBackPressed() {
 		if (adView.isReady())
 			finish();
 	}
 	
 	public void clickContinue(View v) {
+		if (Settings.soundOn)
+			Sounds.playButton();
+		
 		finish();
 	}
 

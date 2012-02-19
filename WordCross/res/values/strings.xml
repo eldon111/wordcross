@@ -23,10 +23,11 @@
     <string name="developed">Developed by Skiron Studios, LLC</string>
     <string name="rights">All rights Reserved</string>
         
-    <string name="link_skiron">www.skironstudios.com</string>
+    <string name="link_skiron">http://www.skironstudios.com</string>
     <string name="link_skiron_facebook">http://www.facebook.com/pages/Skiron-Studios/146219338775141</string>
+    <string name="link_market_bomb13">https://market.android.com/details?id=com.skiron.bomb13</string>
+    <string name="link_market_devpage">https://market.android.com/developer?pub=Skiron+Studios+LLC</string><string name="credits_eldon_m">Eldon Mathias - Lead Programmer</string>
     
-    <string name="link_market_bomb13">https://market.android.com/details?id=com.skiron.bomb13</string><string name="link_market_devpage">https://market.android.com/developer?pub=Skiron+Studios+LLC</string><string name="credits_eldon_m">Eldon Mathias - Lead Programmer</string>
     <string name="credits_david_k">David Khodai - Concept/Design</string>
     <string name="credits_ryne_s">Ryne Salzer - Art Director/Graphics</string>
     <string name="credits_curtis_m">Curtis Moy - Quality Control</string>
