@@ -44,10 +44,11 @@
         android:scaleType="fitCenter"
         android:src="@drawable/ad_more_games" />
     <ImageView
-        android:id="@+id/btnContinue"
-        android:layout_width="100dp"
-        android:layout_height="100dp"
-        android:layout_gravity="right"
+		android:id="@+id/btnContinue"
+		android:layout_width="140dp"
+		android:layout_height="100dp"
+		android:scaleType="fitEnd"
+		android:layout_gravity="right"
         android:onClick="clickContinue"
 		android:src="@drawable/wincontinue"
         android:visibility="invisible" />

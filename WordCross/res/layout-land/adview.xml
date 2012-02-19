@@ -1,31 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/adlayoutContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gamebackground"
+    android:orientation="vertical"
+    android:paddingTop="10dp"
+    android:paddingBottom="10dp" >
+    
+<TextView
+	android:id="@+id/textViewHeader"
+	android:layout_width="match_parent"
+	android:layout_height="wrap_content"
+	android:textColor="#000000"
+	android:gravity="right"
+	android:paddingRight="15dp"
+	android:text="Unlock these extra features in the full version!"
+	android:textAppearance="?android:attr/textAppearanceLarge" />
+
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:ads="http://schemas.android.com/apk/lib/com.google.ads"
     android:id="@+id/adlayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/gamebackground"
     android:orientation="horizontal" >
-
-    <FrameLayout
-        android:id="@+id/frameLayout1"
-        android:layout_width="20dp"
-        android:layout_height="match_parent" >
-    </FrameLayout>
 
     <LinearLayout
         android:id="@+id/linearLayout2"
         android:layout_width="320dp"
         android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:paddingBottom="20dp"
-        android:paddingTop="20dp" >
+        android:orientation="vertical" >
         
         <ImageView
             android:id="@+id/imageView2"
             android:layout_width="320dp"
             android:layout_height="50dp"
-            android:layout_marginBottom="20dp"
             android:layout_weight="1"
             android:scaleType="fitCenter"
             android:src="@drawable/ad_more_puzzles" />
@@ -34,7 +44,6 @@
             android:id="@+id/imageView1"
             android:layout_width="320dp"
             android:layout_height="50dp"
-            android:layout_marginBottom="40dp"
             android:layout_weight="1"
             android:adjustViewBounds="true"
             android:scaleType="fitCenter"
@@ -47,9 +56,8 @@
             android:layout_weight="1"
             ads:adSize="BANNER"
             ads:adUnitId="@string/admob_unit_id"
-            android:gravity="center_horizontal"
-            android:orientation="horizontal" >
-        </com.google.ads.AdView>
+            android:gravity="center"
+            android:orientation="horizontal" />
 
     </LinearLayout>
 
@@ -58,21 +66,33 @@
         android:layout_width="0dp"
         android:layout_height="match_parent"
         android:layout_weight=".5"
-        android:orientation="vertical"
-        android:padding="20dp" >
+        android:orientation="vertical" >
 
         <TextView
-            android:id="@+id/textView1"
+            android:id="@+id/txtfeat1"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textColor="#000000"
-            android:text="skjfbsd jhsglk jhlff dkgh lkdf sdj gsdlkf hg"
+            android:paddingTop="15dp"
+            android:paddingLeft="5dp"
+            android:text="• 6x6 sized puzzles"
             android:textAppearance="?android:attr/textAppearanceLarge" />
-
+        
+        <TextView
+            android:id="@+id/txtfeat2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/txtfeat1"
+            android:textColor="#000000"
+            android:paddingTop="15dp"
+            android:paddingLeft="5dp"
+            android:text="• Many more non-symmetric puzzles"
+            android:textAppearance="?android:attr/textAppearanceLarge" />
         <ImageView
             android:id="@+id/btnContinue"
-            android:layout_width="wrap_content"
+            android:layout_width="140dp"
             android:layout_height="100dp"
+            android:scaleType="fitEnd"
             android:layout_alignParentBottom="true"
             android:layout_alignParentRight="true"
             android:onClick="clickContinue"
@@ -80,5 +100,7 @@
             android:visibility="invisible" />
 
     </RelativeLayout>
+
+</LinearLayout>
 
 </LinearLayout>
