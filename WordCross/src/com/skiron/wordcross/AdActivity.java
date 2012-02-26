@@ -17,11 +17,14 @@ import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 public class AdActivity extends Activity implements AdListener {
 	AdView adView;
 	AdRequest adRequest;
 	ImageView btnContinue;
+	TextView txtWait;
+	int timeLeft = 0;
 	
 	@Override
 	protected void onCreate(Bundle savedInstanceState) {
@@ -32,16 +35,36 @@ public class AdActivity extends Activity implements AdListener {
 		//adView = new AdView(this, AdSize.BANNER, getString(R.string.admob_unit_id));
 		adView = (AdView) findViewById(R.id.adView);
 		btnContinue = (ImageView) findViewById(R.id.btnContinue);
+		txtWait = (TextView) findViewById(R.id.txtWait);
 		
 		adView.setAdListener(this);
 		
 		adRequest = new AdRequest();
 		adRequest.addTestDevice(AdRequest.TEST_EMULATOR);				// Emulator
-		adRequest.addTestDevice("C85865134D72E9D6E163CED2C2BBBC2A");	// Test Android Device
+		adRequest.addTestDevice("E7C0A8AEFF68EF196E91403C72527681");	// Test Android Device
 		
-		//LinearLayout layout = (LinearLayout)findViewById(R.id.adlayout);
+		/*new Thread(new Runnable() {
+			@Override
+			public void run() {
+				setTimer(3);
+			}
+		}).start();*/
 		
 		//layout.addView(adView);
+	}
+	
+	public void setTimer(int newTime) {
+		if (newTime > 0) {
+			try {
+				Thread.sleep(1000);
+			} catch (InterruptedException e) {
+				e.printStackTrace();
+			}
+			setTimer(newTime - 1);
+			return;
+		} else {
+			btnContinue.setVisibility(View.VISIBLE);
+		}
 	}
 	
 	public void morePuzzles(View v) {
@@ -86,6 +109,7 @@ public class AdActivity extends Activity implements AdListener {
 	@Override
 	public void onFailedToReceiveAd(Ad arg0, ErrorCode arg1) {
 		Log.d("puzzler", "onFailedToReceiveAd");
+		txtWait.setVisibility(View.INVISIBLE);
 		btnContinue.setVisibility(View.VISIBLE);
 	}
 
@@ -104,6 +128,7 @@ public class AdActivity extends Activity implements AdListener {
 	@Override
 	public void onReceiveAd(Ad arg0) {
 		Log.d("puzzler", "onReceiveAd");
+		txtWait.setVisibility(View.INVISIBLE);
 		btnContinue.setVisibility(View.VISIBLE);
 	}
 }

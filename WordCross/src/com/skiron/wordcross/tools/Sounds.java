@@ -186,7 +186,11 @@ public class Sounds {
 	
 	public static void pauseMusic() {
 		if (mp != null) {
-			mp.pause();
+			try {
+				mp.pause();
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
 		}
 	}
 	

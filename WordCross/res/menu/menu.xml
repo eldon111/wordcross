@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android" >
-    <item android:id="@+id/mResetPuzzle" android:visible="true" android:icon="@drawable/ic_restart" android:enabled="true" android:title="Reset Puzzle" android:titleCondensed="Reset"></item>
-    <item android:id="@+id/mSkip" android:title="Skip Puzzle" android:enabled="true" android:visible="true" android:titleCondensed="Skip" android:icon="@drawable/ic_menu_forward"></item><item android:id="@+id/mSoundOn" android:icon="@drawable/ic_sound_on" android:title="Sound On" android:visible="true" android:enabled="true"></item>
+    <item android:id="@+id/mResetPuzzle" android:visible="true" android:icon="@drawable/ic_restart" android:enabled="true" android:title="Reset Puzzle"></item>
+    <item android:id="@+id/mSkip" android:title="Skip Puzzle" android:enabled="true" android:visible="true" android:icon="@drawable/ic_menu_forward"></item>
+    <item android:id="@+id/mSoundOn" android:icon="@drawable/ic_sound_on" android:title="Sound On" android:visible="true" android:enabled="true"></item>
     <item android:id="@+id/mSoundOff" android:visible="true" android:icon="@drawable/ic_sound_off" android:title="Sound Off" android:enabled="true"></item>
-    <item android:id="@+id/mExit" android:title="Exit" android:enabled="true" android:visible="true" android:icon="@drawable/ic_menu_exit"></item>
+    
     <item android:id="@+id/mFreeSettings" android:title="Freeplay Settings" android:visible="true" android:enabled="true" android:icon="@drawable/ic_settings"></item>
     <item android:id="@+id/mAbout" android:title="About/Help" android:enabled="true" android:visible="true" android:icon="@drawable/ic_menu_help"></item>
-    
-
-    
-
+    <item android:id="@+id/mExit" android:title="Exit" android:enabled="true" android:visible="true" android:icon="@drawable/ic_menu_exit"></item>
 </menu>

@@ -122,6 +122,8 @@ public class WordCrossActivity extends Activity {
 	protected void onRestoreInstanceState(Bundle sis) {
 		super.onRestoreInstanceState(sis);
 		
+		Log.d("puzzler", "restore instance state");
+		
 		Storable s = (Storable) view.g;
 		if (s != null)
 			s.restore(sis);
@@ -133,9 +135,14 @@ public class WordCrossActivity extends Activity {
 	protected void onSaveInstanceState(Bundle outState) {
 		super.onSaveInstanceState(outState);
 		
+		Log.d("puzzler", "save instance state");
+		Log.d("puzzler", "  " + view.g);
+		
 		Storable s = (Storable) view.g;
 		if (s != null) {
+			Log.d("puzzler", "  going to store state...");
 			s.store(outState);
+			Log.d("puzzler", "  back from storing state");
 		}
 			//outState.putSerializable("game", view.g);
 	}
@@ -153,6 +160,8 @@ public class WordCrossActivity extends Activity {
 	protected void onResume() {
 		super.onResume();
 		
+		Log.d("puzzler", "onresume");
+		
 		if (Settings.soundOn) {
 			Sounds.restartMusic();
 		}
@@ -161,6 +170,8 @@ public class WordCrossActivity extends Activity {
 	@Override
 	public void onPause() {
 		super.onPause();
+		
+		Log.d("puzzler", "onpause");
 		
 		Settings.saveSettings();
 		

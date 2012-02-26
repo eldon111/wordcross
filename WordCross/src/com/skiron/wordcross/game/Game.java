@@ -137,12 +137,16 @@ public class Game implements Serializable, Storable {
 	}
 	
 	public void setState(String nextState) {
+		Log.d("puzzler", "setting new state...");
 		if (state != null) {
+			Log.d("puzzler", "stopping"+state+"...");
 			state.stop(); //cleanup after current state
 			//stateList.push(state.getName());
 		}
 		
 		state = states.get(nextState);
+		
+		Log.d("puzzler", "starting" + state + "...");
 		
 		if (state != null) {
 			stateList.push(nextState);
@@ -171,6 +175,8 @@ public class Game implements Serializable, Storable {
 	@Override
 	public void store(Bundle sis) {
 		Storable s = (Storable) state;
+		
+		Log.d("puzzler", "  " + state);
 		
 		// first store what's in the current state
 		if (s != null)

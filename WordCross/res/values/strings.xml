@@ -5,7 +5,7 @@
 	<string name="game_version">v0.9</string>
 	
 	<!-- AdMob ID -->
-	<string name="admob_unit_id">a14d94fa32d0f2c</string>
+	<string name="admob_unit_id">a14f31e7c2010fb</string>
 	
 	<!-- MENU ITEMS -->
     
@@ -13,11 +13,11 @@
     <string name="about_features">
         Word Cross is a new spin on cross words and word puzzles. The game play is simple, fill the puzzle grid with letter tiles while creating words. The challenge is that to completely fill the puzzle you must create valid words going both across the grid as well as down.
 		\n\nFeatures -
-		\n\n\t- 2 Modes of play. Unlock all the levels in Arcade mode or customize your challenge in Freeplay Mode.
-		\n\n\t- Multiple puzzle sizes and thousands of possible puzzles.
-		\n\n\t- Tons of levels to unlock as the challenge increases.
-		\n\n\t- 2 styles of puzzles - In symmetrical puzzles the same words appear both up and down the grid. For experienced players the non-symmetrical puzzles contain completely different words in either direction.
-		\n\n\t- Time based medals - Challenge yourself to beat your best time or go for the gold medal in every level.
+		\n\n - 2 Modes of play. Unlock all the levels in Arcade mode or customize your challenge in Freeplay Mode.
+		\n\n - Multiple puzzle sizes and thousands of possible puzzles.
+		\n\n - Tons of levels to unlock as the challenge increases.
+		\n\n - 2 styles of puzzles - In symmetrical puzzles the same words appear both up and down the grid. For experienced players the non-symmetrical puzzles contain completely different words in either direction.
+		\n\n - Time based medals - Challenge yourself to beat your best time or go for the gold medal in every level.
     </string>
     
     <string name="developed">Developed by Skiron Studios, LLC</string>
@@ -26,8 +26,9 @@
     <string name="link_skiron">http://www.skironstudios.com</string>
     <string name="link_skiron_facebook">http://www.facebook.com/pages/Skiron-Studios/146219338775141</string>
     <string name="link_market_bomb13">https://market.android.com/details?id=com.skiron.bomb13</string>
-    <string name="link_market_devpage">https://market.android.com/developer?pub=Skiron+Studios+LLC</string><string name="credits_eldon_m">Eldon Mathias - Lead Programmer</string>
+    <string name="link_market_devpage">market://search?q=Skiron+Studios+LLC</string>
     
+    <string name="credits_eldon_m">Eldon Mathias - Lead Programmer</string>
     <string name="credits_david_k">David Khodai - Concept/Design</string>
     <string name="credits_ryne_s">Ryne Salzer - Art Director/Graphics</string>
     <string name="credits_curtis_m">Curtis Moy - Quality Control</string>

@@ -440,9 +440,15 @@ public class StatePlaying implements State, Serializable, Storable {
 			Stats.resetGameMoves();
 			Stats.addGamePlayed();
 			
-			//puzzleCount++;
-			
-			//adDisplayed = false;
+			if (name.equals("StateArcade") && !adDisplayed) {
+				adDisplayed = true;
+				
+				Intent myIntent = new Intent(App.getContext(), AdActivity.class);
+				myIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+	            App.getContext().startActivity(myIntent);
+	            //startActivityForResult(myIntent);
+			}
+            
 			state = STATE_PLAYING;
 		}
 		
@@ -619,7 +625,8 @@ public class StatePlaying implements State, Serializable, Storable {
 	
 	public void update(long elapsedTime) {
 		if (currentTime == 0)
-			timerGear.update(10);
+			if (timerGear != null)
+				timerGear.update(10);
 		
 		currentTime += elapsedTime;
 		
@@ -647,6 +654,8 @@ public class StatePlaying implements State, Serializable, Storable {
 	}
 	
 	public void draw(Canvas c) {
+		if (c == null)
+			return;
 		if (!initialized) {
 			setScreenSize(c.getWidth(), c.getHeight());
 			if (puzzle == null || state == STATE_NEW) {
@@ -1241,7 +1250,9 @@ public class StatePlaying implements State, Serializable, Storable {
 	@Override
 	public void start() {
 		state = STATE_NEW;
+		
 		initialized = false;
+		adDisplayed = false;
 		loadSettings();
 		
 		/*
@@ -1272,6 +1283,8 @@ public class StatePlaying implements State, Serializable, Storable {
 		
 //		sis.putInt("width", width);
 //		sis.putInt("height", height);
+		
+		Log.d("puzzler", "storing StatePlaying...");
 		
 		sis.putString("name", name);
 		sis.putBoolean("adDisplayed", adDisplayed);
@@ -1324,6 +1337,8 @@ public class StatePlaying implements State, Serializable, Storable {
 	public void restore(Bundle sis) {
 		if (sis == null)
 			return;
+		
+		Log.d("puzzler", "restoring StatePlaying...");
 		
 		try {
 //			width = sis.getInt("width");

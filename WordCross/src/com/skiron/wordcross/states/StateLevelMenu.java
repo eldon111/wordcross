@@ -159,11 +159,6 @@ public class StateLevelMenu implements State, Storable {
 						Sounds.playButton();
 					}
 					
-					Intent myIntent = new Intent(App.getContext(), AdActivity.class);
-					myIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-		            App.getContext().startActivity(myIntent);
-		            //startActivityForResult(myIntent);
-					
 					nextState = "StateArcade";
 					
 					return;
