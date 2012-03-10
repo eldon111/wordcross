@@ -103,10 +103,18 @@ public class StateMainMenu implements State, Storable {
 		// this will be used exclusively for sound buttons, so setup here
 		btnSoundOn = new Sprite(Images.btnSoundOn);
 		int btnWidth = Math.max(height, width) * 7 / 40;
-		btnSoundOn.dstRect.left = width - (Math.max(height, width) * 24 / 100);
-		btnSoundOn.dstRect.right = btnSoundOn.dstRect.left + btnWidth;
-		btnSoundOn.dstRect.top = height / 16;
-		btnSoundOn.dstRect.bottom = btnSoundOn.dstRect.top + btnWidth;
+		
+		if (width > height) {
+			btnSoundOn.dstRect.left = width - (width * 24 / 100);
+			btnSoundOn.dstRect.right = btnSoundOn.dstRect.left + btnWidth;
+			btnSoundOn.dstRect.top = height / 16;
+			btnSoundOn.dstRect.bottom = btnSoundOn.dstRect.top + btnWidth;
+		} else {
+			btnSoundOn.dstRect.right = width * 49 / 50;
+			btnSoundOn.dstRect.left = btnSoundOn.dstRect.right - (btnWidth * 4 / 5);
+			btnSoundOn.dstRect.top = height * 9 / 120;
+			btnSoundOn.dstRect.bottom = btnSoundOn.dstRect.top + (btnWidth * 4 / 5);
+		}
 		
 		btnSoundOff = new Sprite(Images.btnSoundOff);
 		btnSoundOff.dstRect = btnSoundOn.dstRect;

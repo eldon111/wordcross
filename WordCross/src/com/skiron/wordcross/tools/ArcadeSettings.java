@@ -53,6 +53,12 @@ public class ArcadeSettings {
 					boolean symmetric = (sym == 1);
 					
 					categories[i].addLevel(num, size, percent, symmetric);
+					categories[i].getLevel(num).goldTime =
+							Integer.parseInt(level.getChild("goldtime").getText());
+					categories[i].getLevel(num).silverTime =
+							Integer.parseInt(level.getChild("silvertime").getText());
+					categories[i].getLevel(num).bronzeTime =
+							Integer.parseInt(level.getChild("bronzetime").getText());
 				}
 				
 				//getCategory(context, size);
@@ -64,7 +70,7 @@ public class ArcadeSettings {
 		}
 	}
 	
-	public static Category getCategory(Context context, int size) {
+	public static Category getCategory(int size) {
 		if (categories[size - 3] == null)
 			loadSettings();
 		return categories[size - 3];
@@ -92,6 +98,10 @@ public class ArcadeSettings {
 		public int puzzleSize;
 		public int removePercent;
 		public boolean symmetric;
+		
+		public long bronzeTime = 30;
+		public long silverTime = 20;
+		public long goldTime = 10;
 		
 		public Level(int s, int percent, boolean sym) {
 			puzzleSize = s;

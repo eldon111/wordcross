@@ -15,6 +15,8 @@ import android.util.Log;
 public class Images {
 	private static Context context;
 	
+	public static Bitmap blank;
+	
 	/*
 	 * splash image	
 	 */
@@ -71,12 +73,20 @@ public class Images {
 	public static Bitmap completeMenu;
 	
 	/*
+	 * medals
+	 */
+	public static Bitmap medalBronze;
+	public static Bitmap medalSilver;
+	public static Bitmap medalGold;
+	
+	/*
 	 * arcade menu images, probably two separate states
 	 */
 	public static Bitmap[] gridSizeImages = new Bitmap[4];
 	public static Bitmap[] levelImages = new Bitmap[15];
 	public static Bitmap chooseGrid;
 	public static Bitmap chooseLevel;
+	public static Bitmap lock;
 	
 	/*
 	 * ads
@@ -116,6 +126,8 @@ public class Images {
 		
 		p = new Paint();
 		p.setFilterBitmap(true);
+		
+		blank = getAssetImage("blank.png");
 		
 		/*
 		 * load splash image	
@@ -179,6 +191,13 @@ public class Images {
 		completeMenu = getAssetImage("winmenu.png");
 		
 		/*
+		 * load medal images
+		 */
+		medalBronze = getAssetImage("medalbronze.png");
+		medalSilver = getAssetImage("medalsilver.png");
+		medalGold = getAssetImage("medalgold.png");
+		
+		/*
 		 * load arcade menu images
 		 */
 		for (int i = 0; i < 4; i++) {
@@ -189,6 +208,7 @@ public class Images {
 		}
 		chooseGrid = getAssetImage("choosegrid.png");
 		chooseLevel = getAssetImage("chooselevel.png");
+		lock = getAssetImage("lock.png");
 		
 		/*
 		 * load ads

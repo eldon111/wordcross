@@ -26,6 +26,7 @@ public class StateLevelMenu implements State, Storable {
 	private Sprite bg;
 	private Sprite title = new Sprite(Images.chooseLevel);
 	private Sprite[] levels;
+	private Sprite[] timeMedals;
 	
 	private Paint p;
 	private Paint t;
@@ -38,7 +39,8 @@ public class StateLevelMenu implements State, Storable {
 		this.width = width;
 		this.height = height;
 		
-		levels = new Sprite[ArcadeSettings.getCategory(App.getContext(), Settings.puzzleSize).numOfLevels];
+		levels = new Sprite[ArcadeSettings.getCategory(Settings.puzzleSize).numOfLevels];
+		timeMedals = new Sprite[ArcadeSettings.getCategory(Settings.puzzleSize).numOfLevels];
 		
 		int numCols = 0;
 		int numRows = 0;
@@ -58,7 +60,7 @@ public class StateLevelMenu implements State, Storable {
 			
 			numCols = (numCols > levels.length ? levels.length : numCols);
 			
-			w = Math.min(width / numCols, height * .48f / numRows);
+			w = Math.min((width * .95f) / numCols, height * .48f / numRows);
 			x = ((width - (numCols * w)) / 2);
 			y = (height * .48f);
 		} else {
@@ -77,11 +79,30 @@ public class StateLevelMenu implements State, Storable {
 			y = (height * .1f + h);
 		}
 		
+		float mw = w / 3;
 		for (int i = 0; i < numRows; i++) {
 			for (int j = 0; j < numCols; j++) {
-				if (i * numCols + j < levels.length) {
-					levels[i * numCols + j] = new Sprite(Images.levelImages[i * numCols + j]);
-					levels[i * numCols + j].dstRect = new RectF(x + (j * w), y + (i * w),
+				int l = i * numCols + j;
+				
+				if (l < levels.length) {
+					levels[l] = new Sprite(Images.levelImages[l]);
+					levels[l].dstRect = new RectF(x + (j * w), y + (i * w),
+							x + (j * w + w), y + (i * w + w));
+					
+					long t = Stats.getProgress(Settings.puzzleSize).getLevel(l + 1).getBestTime();
+					if (Stats.getProgress(Settings.puzzleSize).getLevel(l + 1).isLocked()) {
+						timeMedals[l] = new Sprite(Images.lock);
+					} else if (t == 0) {
+						timeMedals[l] = new Sprite(Images.blank);
+					} else if (t < ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(l + 1).goldTime) {
+						timeMedals[l] = new Sprite(Images.medalGold);
+					} else if (t < ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(l + 1).silverTime) {
+						timeMedals[l] = new Sprite(Images.medalSilver);
+					} else {
+						timeMedals[l] = new Sprite(Images.medalBronze);
+					}
+					
+					timeMedals[l].dstRect = new RectF(x + (j * w) + (2 * mw), y + (i * w) + (2 * mw),
 							x + (j * w + w), y + (i * w + w));
 				}
 			}
@@ -125,6 +146,10 @@ public class StateLevelMenu implements State, Storable {
 			} else {
 				c.drawBitmap(levels[i].getImage(), null, levels[i].dstRect, p);
 			}
+			
+			if (timeMedals[i].getImage() != null) {
+				c.drawBitmap(timeMedals[i].getImage(), null, timeMedals[i].dstRect, p);
+			}
 		}
 	}
 	
@@ -147,7 +172,7 @@ public class StateLevelMenu implements State, Storable {
 						return;
 					}
 					
-					ArcadeSettings.Level l = ArcadeSettings.getCategory(App.getContext(), Settings.puzzleSize).getLevel(i + 1);
+					ArcadeSettings.Level l = ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(i + 1);
 					
 					Settings.removePercent = l.removePercent;
 					Settings.symmetric = l.symmetric;

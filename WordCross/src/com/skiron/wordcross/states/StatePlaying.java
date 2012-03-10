@@ -143,6 +143,9 @@ public class StatePlaying implements State, Serializable, Storable {
 	private Sprite completeNext;
 	private Sprite completeMenu;
 	private Sprite statsHolder;
+	private Sprite medalBronze;
+	private Sprite medalSilver;
+	private Sprite medalGold;
 	
 	// count puzzles for ad screen
 	private int puzzleCount;
@@ -251,6 +254,9 @@ public class StatePlaying implements State, Serializable, Storable {
 		completeNext = new Sprite(Images.completeNext);
 		completeMenu = new Sprite(Images.completeMenu);
 		statsHolder = new Sprite(Images.statsHolder);
+		medalBronze = new Sprite(Images.medalBronze);
+		medalSilver = new Sprite(Images.medalSilver);
+		medalGold = new Sprite(Images.medalGold);
 		
 		puzzleBg = new Sprite(Images.puzzleBackground);
 		puzzleBg.dstRect = new RectF(puzzleContX + offsetX, puzzleContY + offsetY,
@@ -293,6 +299,20 @@ public class StatePlaying implements State, Serializable, Storable {
 			statsHolder.dstRect.right = statsHolder.dstRect.left + w;
 			statsHolder.dstRect.top = this.height - h + offsetY;
 			statsHolder.dstRect.bottom = statsHolder.dstRect.top + h;
+			
+			w = w  * 1 / 3;
+			medalBronze.dstRect.left = statsHolder.dstRect.right - (w * 5 / 4);
+			medalSilver.dstRect.left = statsHolder.dstRect.right - (w * 5 / 4);
+			medalGold.dstRect.left = statsHolder.dstRect.right - (w * 5 / 4);
+			medalBronze.dstRect.top = statsHolder.dstRect.top + (h * 1 / 6);
+			medalSilver.dstRect.top = statsHolder.dstRect.top + (h * 1 / 6);
+			medalGold.dstRect.top = statsHolder.dstRect.top + (h * 1 / 6);
+			medalBronze.dstRect.right = medalBronze.dstRect.left + w;
+			medalSilver.dstRect.right = medalSilver.dstRect.left + w;
+			medalGold.dstRect.right = medalGold.dstRect.left + w;
+			medalBronze.dstRect.bottom = medalBronze.dstRect.top + w;
+			medalSilver.dstRect.bottom = medalSilver.dstRect.top + w;
+			medalGold.dstRect.bottom = medalGold.dstRect.top + w;
 		} else {
 			bg = new Sprite(Images.gameBackgroundVert);
 			bg.dstRect = new RectF(offsetX, offsetY, offsetX + this.width, offsetY + this.height);
@@ -325,6 +345,20 @@ public class StatePlaying implements State, Serializable, Storable {
 			statsHolder.dstRect.right = statsHolder.dstRect.left + w;
 			statsHolder.dstRect.top = completeIcon.dstRect.bottom + 10;
 			statsHolder.dstRect.bottom = statsHolder.dstRect.top + h;
+			
+			w = w  * 1 / 3;
+			medalBronze.dstRect.left = statsHolder.dstRect.right - (w * 5 / 4);
+			medalSilver.dstRect.left = statsHolder.dstRect.right - (w * 5 / 4);
+			medalGold.dstRect.left = statsHolder.dstRect.right - (w * 5 / 4);
+			medalBronze.dstRect.top = statsHolder.dstRect.top + (h * 1 / 6);
+			medalSilver.dstRect.top = statsHolder.dstRect.top + (h * 1 / 6);
+			medalGold.dstRect.top = statsHolder.dstRect.top + (h * 1 / 6);
+			medalBronze.dstRect.right = medalBronze.dstRect.left + w;
+			medalSilver.dstRect.right = medalSilver.dstRect.left + w;
+			medalGold.dstRect.right = medalGold.dstRect.left + w;
+			medalBronze.dstRect.bottom = medalBronze.dstRect.top + w;
+			medalSilver.dstRect.bottom = medalSilver.dstRect.top + w;
+			medalGold.dstRect.bottom = medalGold.dstRect.top + w;
 		}
 		
 		cacheBg.dstRect = new RectF(cacheContX + offsetX, cacheContY + offsetY,
@@ -626,7 +660,7 @@ public class StatePlaying implements State, Serializable, Storable {
 	public void update(long elapsedTime) {
 		if (currentTime == 0)
 			if (timerGear != null)
-				timerGear.update(10);
+				timerGear.update(10); // offset gear rotation for smoothness
 		
 		currentTime += elapsedTime;
 		
@@ -812,6 +846,16 @@ public class StatePlaying implements State, Serializable, Storable {
 					statsHolder.dstRect.top + 70, finishPaint);
 			c.drawText("Moves: "+Stats.gameMoves, statsHolder.dstRect.left + 40,
 					statsHolder.dstRect.top + 130, finishPaint);
+			
+			if (name.equals("StateArcade")) {
+				if ((seconds + (minutes * 60)) < ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(Settings.currentLevel).goldTime) {
+					c.drawBitmap(medalGold.getImage(), null, medalGold.dstRect, letterPaint);
+				} else if ((seconds + (minutes * 60)) < ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(Settings.currentLevel).silverTime) {
+					c.drawBitmap(medalSilver.getImage(), null, medalSilver.dstRect, letterPaint);
+				} else {
+					c.drawBitmap(medalBronze.getImage(), null, medalBronze.dstRect, letterPaint);
+				}
+			}
 			
 			if (name.equals("StateFree")) {
 				c.drawBitmap(completeNext.getImage(), null, completeNext.dstRect, letterPaint);
@@ -1132,7 +1176,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		}
 		
 		if (complete) {
-			state = STATE_FINISHING;
+			state = STATE_FINISHING; // this stops the clock
 			
 			Stats.addGameFinished();
 			
@@ -1148,10 +1192,16 @@ public class StatePlaying implements State, Serializable, Storable {
 			if (getName().equals("StateArcade")) {
 				int s = Settings.puzzleSize;
 				int l = Settings.currentLevel;
+				long t = minutes * 60 + seconds;
 				Stats.getProgress(s).getLevel(l).completeNewPuzzle();
 				
+				if (t < Stats.getProgress(s).getLevel(l).getBestTime() ||
+						Stats.getProgress(s).getLevel(l).getBestTime() == 0) {
+					Stats.getProgress(s).getLevel(l).setBestTime(t);
+				}
+				
 				if (Stats.getProgress(s).getLevel(l).isLevelComplete()) {
-					if (l < ArcadeSettings.getCategory(App.getContext(), s).numOfLevels) {
+					if (l < ArcadeSettings.getCategory(s).numOfLevels) {
 						Stats.getProgress(s).getLevel(++l).setLocked(false);
 					}
 				}

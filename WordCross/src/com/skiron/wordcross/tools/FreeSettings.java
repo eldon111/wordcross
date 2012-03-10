@@ -137,6 +137,14 @@ public class FreeSettings {
 		
 		puzzleSize[size - 3] = false;
 		
+		int count = 0;
+		for (int i = 0; i < 4; i++) {
+			if (puzzleSize[i] == true)
+				count++;
+		}
+		if (count == 0)
+			puzzleSize[2] = true; // default to size 5 puzzles
+		
 		saveSettings();
 	}
 	
@@ -146,17 +154,31 @@ public class FreeSettings {
 		
 		difficulty[diff] = false;
 		
+		int count = 0;
+		for (int i = EASY; i < HARD; i++) {
+			if (difficulty[i] == true)
+				count++;
+		}
+		if (count == 0)
+			difficulty[MEDIUM] = true; // default to medium difficulty
+		
 		saveSettings();
 	}
 	
 	public static void disableSymmetric() {
 		symmetric = false;
 		
+		if (!symmetric && !asymmetric)
+			symmetric = true;
+		
 		saveSettings();
 	}
 	
 	public static void disableAsymmetric() {
 		asymmetric = false;
+		
+		if (!symmetric && !asymmetric)
+			asymmetric = true;
 		
 		saveSettings();
 	}

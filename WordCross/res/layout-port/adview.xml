@@ -89,7 +89,7 @@
 	    
 	    <TextView
 	            android:id="@+id/txtWait"
-	            android:layout_width="140dp"
+	            android:layout_width="wrap_content"
 	            android:layout_height="100dp"
 	            android:scaleType="fitEnd"
 	            android:layout_alignParentBottom="true"
@@ -98,7 +98,8 @@
 	            android:textColor="#000000"
 	            android:textAppearance="?android:attr/textAppearanceLarge"
 	            android:text="Please wait..."
-	            android:visibility="visible" />
+	            android:visibility="visible"
+	            android:padding="20dp" />
 	</RelativeLayout>
 
 </LinearLayout>

@@ -42,29 +42,6 @@ public class AdActivity extends Activity implements AdListener {
 		adRequest = new AdRequest();
 		adRequest.addTestDevice(AdRequest.TEST_EMULATOR);				// Emulator
 		adRequest.addTestDevice("E7C0A8AEFF68EF196E91403C72527681");	// Test Android Device
-		
-		/*new Thread(new Runnable() {
-			@Override
-			public void run() {
-				setTimer(3);
-			}
-		}).start();*/
-		
-		//layout.addView(adView);
-	}
-	
-	public void setTimer(int newTime) {
-		if (newTime > 0) {
-			try {
-				Thread.sleep(1000);
-			} catch (InterruptedException e) {
-				e.printStackTrace();
-			}
-			setTimer(newTime - 1);
-			return;
-		} else {
-			btnContinue.setVisibility(View.VISIBLE);
-		}
 	}
 	
 	public void morePuzzles(View v) {

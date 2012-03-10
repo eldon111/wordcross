@@ -15,8 +15,8 @@ import android.os.Environment;
 
 public class Stats {
 	private static Progress[] progress = new Progress[4];
-	protected static String path = "data" + File.separator + "WordCross";
-	protected static String filename = "progress";
+	private static String path = "data" + File.separator + "WordCross";
+	private static String filename = "progress";
 	
 	public static int PUZZLES_PER_LEVEL = 1;
 	
@@ -88,7 +88,7 @@ public class Stats {
 				for (int i = 0; i < 4; i++) {
 					progress[i] = new Progress(i + 3);
 					
-					for (int j = 0; j < ArcadeSettings.getCategory(App.getContext(), i + 3).getNumOfLevels(); j++) {
+					for (int j = 0; j < ArcadeSettings.getCategory(i + 3).getNumOfLevels(); j++) {
 						if (j == 0)
 							progress[i].addLevel(j + 1, false, 0);
 						else
@@ -141,7 +141,7 @@ public class Stats {
 		
 		public Progress(int s) {
 			size = s;
-			levels = new Level[ArcadeSettings.getCategory(App.getContext(), size).getNumOfLevels() + 1];
+			levels = new Level[ArcadeSettings.getCategory(size).getNumOfLevels() + 1];
 		}
 		
 		public Level getLevel(int levelNum) {
@@ -165,6 +165,7 @@ public class Stats {
 		private int levelNum;
 		private int puzzlesCompleted = 0;
 		private boolean locked;
+		private long bestTime;
 
 		public Level(int num, boolean lock, int complete) {
 			levelNum = num;
@@ -210,6 +211,15 @@ public class Stats {
 			if (puzzlesCompleted >= PUZZLES_PER_LEVEL)
 				return true;
 			return false;
+		}
+
+		public long getBestTime() {
+			return bestTime;
+		}
+
+		public void setBestTime(long bestTime) {
+			this.bestTime = bestTime;
+			saveProgress();
 		}
 	}
 }
