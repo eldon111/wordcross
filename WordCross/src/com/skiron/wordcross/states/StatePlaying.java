@@ -49,6 +49,7 @@ public class StatePlaying implements State, Serializable, Storable {
 	transient Paint finishPaint;
 	transient Paint maskPaint;
 	transient Paint blackMaskPaint;
+	transient Paint flashMask;
 	transient Matrix matrix;
 	
 	public Socket[][] puzzle;
@@ -154,6 +155,12 @@ public class StatePlaying implements State, Serializable, Storable {
 	private String name = "StatePlaying";
 	
 	private boolean skipLetterUpdate = false;
+	
+	private long showPuzzleTimer;
+	private static final long SHOW_PUZZLE_TIME = 1600;
+	
+	private int flashCount = 0;
+	private static final int FLASH_COUNT = 12;
 	
 	public StatePlaying() {
 		this("StatePlaying");
@@ -653,6 +660,9 @@ public class StatePlaying implements State, Serializable, Storable {
 		maskPaint.setARGB(200, 255, 255, 255);
 		maskPaint.setMaskFilter(new BlurMaskFilter(10, Blur.NORMAL));
 		
+		flashMask = new Paint();
+		flashMask.setARGB(100, 255, 255, 255);
+		
 		blackMaskPaint = new Paint();
 		blackMaskPaint.setARGB(180, 0, 0, 0);
 	}
@@ -664,6 +674,16 @@ public class StatePlaying implements State, Serializable, Storable {
 		
 		currentTime += elapsedTime;
 		
+		if (!skipLetterUpdate) {
+			for (Letter l : letters) {
+				l.update(elapsedTime);
+			}
+		}
+		
+		if (state == STATE_FINISHING || state == STATE_COMPLETE) {
+			showPuzzleTimer += elapsedTime;
+		}
+		
 		// if level is complete, stop updating timer
 		//if (state == STATE_FINISHING || state == STATE_COMPLETE || state == STATE_NEW)
 		if (state != STATE_PLAYING)
@@ -673,12 +693,6 @@ public class StatePlaying implements State, Serializable, Storable {
 			if ((currentTime / 1000) != ((currentTime - elapsedTime) / 1000)) {
 				timerRotatePercent += timerDegreesPerSecond;
 				timerRotatePercent %= 360;
-			}
-		}
-		
-		if (!skipLetterUpdate) {
-			for (Letter l : letters) {
-				l.update(elapsedTime);
 			}
 		}
 		
@@ -715,7 +729,15 @@ public class StatePlaying implements State, Serializable, Storable {
 		// orientation change
 		//if (width > height) {
 			//dstRect.offset(offsetX, offsetY);
-			c.drawBitmap(bg.getImage(), null, bg.dstRect, null);
+		c.drawBitmap(bg.getImage(), null, bg.dstRect, null);
+		
+		if (flashCount > 0 && flashCount % 2 == 1) {
+			c.drawPaint(flashMask);
+			flashCount--;
+		} else {
+			if (flashCount > 0)
+				flashCount--;
+		}
 			
 			// want the timer gear to be under the cache
 			c.save();
@@ -832,7 +854,7 @@ public class StatePlaying implements State, Serializable, Storable {
 			drawLetter(movingLetters.pop(), c);
 		}
 		
-		if (state == STATE_FINISHING) {
+		if (state == STATE_FINISHING && showPuzzleTimer >= SHOW_PUZZLE_TIME) {
 			c.drawPaint(blackMaskPaint);
 			c.drawBitmap(completeIcon.getImage(), null, completeIcon.dstRect, letterPaint);
 			
@@ -1177,6 +1199,9 @@ public class StatePlaying implements State, Serializable, Storable {
 		
 		if (complete) {
 			state = STATE_FINISHING; // this stops the clock
+			
+			showPuzzleTimer = 0;
+			flashCount = FLASH_COUNT;
 			
 			Stats.addGameFinished();
 			

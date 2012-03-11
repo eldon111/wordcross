@@ -9,7 +9,7 @@ import android.view.MotionEvent;
 
 public class StateSplash implements State, Storable {
 	
-	private final int SPLASH_TIME = 1000;
+	private final int SPLASH_TIME = 3000;
 	private int elapsedTime = 0;
 	private boolean done = false;
 	

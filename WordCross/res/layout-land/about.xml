@@ -66,7 +66,7 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"		
 		android:textColor="@color/about_text_color"
-		android:paddingBottom="40dp" >
+		android:paddingBottom="20dp" >
 	</TextView>
 	
 	<!-- <TextView
@@ -79,12 +79,23 @@
 	    android:text="@string/about_features"
 	    android:textColor="@color/about_text_color" >
 	</TextView>-->
+
+	<TextView
+	    android:id="@+id/about_howtoplay"
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:gravity="center_horizontal|fill_horizontal"
+	    android:text="@string/howtoplay"
+	    android:paddingLeft="60dp"
+	    android:paddingRight="60dp"
+	    android:paddingBottom="40dp" />
 	
-	<TableLayout
+	<!-- <TableLayout
 	    xmlns:android="http://schemas.android.com/apk/res/android"
-        android:layout_width="fill_parent"
-        android:layout_height="wrap_content"
-        android:paddingBottom="40dp" >
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:paddingBottom="40dp"
+	    android:paddingTop="20dp" >
         
         <TableRow>
 			<LinearLayout
@@ -185,7 +196,7 @@
 					android:text="Time based medals - Challenge yourself to beat your best time or go for the gold medal in every level." />
 			</LinearLayout>
 		</TableRow>
-	</TableLayout>
+	</TableLayout> -->
 		
 	<ImageView
 		android:id="@+id/about_imageview_2"

@@ -97,7 +97,7 @@
 	            android:gravity="bottom|center"
 	            android:textColor="#000000"
 	            android:textAppearance="?android:attr/textAppearanceLarge"
-	            android:text="Please wait..."
+	            android:text="Loading..."
 	            android:visibility="visible"
 	            android:padding="20dp" />
 	</RelativeLayout>
