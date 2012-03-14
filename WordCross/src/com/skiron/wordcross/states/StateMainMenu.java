@@ -1,11 +1,14 @@
 package com.skiron.wordcross.states;
 
+import com.skiron.wordcross.AboutActivity;
+import com.skiron.wordcross.App;
 import com.skiron.wordcross.game.Sprite;
 import com.skiron.wordcross.tools.FreeSettings;
 import com.skiron.wordcross.tools.Images;
 import com.skiron.wordcross.tools.Settings;
 import com.skiron.wordcross.tools.Sounds;
 
+import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
@@ -21,6 +24,7 @@ public class StateMainMenu implements State, Storable {
 	
 	Sprite btnSoundOn;
 	Sprite btnSoundOff;
+	Sprite btnAbout;
 	Sprite arcadeGear;
 	Sprite arcadeText;
 	Sprite freeGear;
@@ -102,6 +106,7 @@ public class StateMainMenu implements State, Storable {
 		
 		// this will be used exclusively for sound buttons, so setup here
 		btnSoundOn = new Sprite(Images.btnSoundOn);
+		btnAbout = new Sprite(Images.btnAbout);
 		int btnWidth = Math.max(height, width) * 7 / 40;
 		
 		if (width > height) {
@@ -109,15 +114,28 @@ public class StateMainMenu implements State, Storable {
 			btnSoundOn.dstRect.right = btnSoundOn.dstRect.left + btnWidth;
 			btnSoundOn.dstRect.top = height / 16;
 			btnSoundOn.dstRect.bottom = btnSoundOn.dstRect.top + btnWidth;
+			
+			btnAbout.dstRect.right = (width * 22 / 100);
+			btnAbout.dstRect.left = btnAbout.dstRect.right - btnWidth;
+			btnAbout.dstRect.top = height / 16;
+			btnAbout.dstRect.bottom = btnAbout.dstRect.top + btnWidth;
 		} else {
 			btnSoundOn.dstRect.right = width * 49 / 50;
 			btnSoundOn.dstRect.left = btnSoundOn.dstRect.right - (btnWidth * 4 / 5);
-			btnSoundOn.dstRect.top = height * 9 / 120;
+			btnSoundOn.dstRect.top = height * 1 / 40;
 			btnSoundOn.dstRect.bottom = btnSoundOn.dstRect.top + (btnWidth * 4 / 5);
+			
+			btnAbout.dstRect.left = width / 50;
+			btnAbout.dstRect.right = btnAbout.dstRect.left + (btnWidth * 4 / 5);
+			btnAbout.dstRect.top = height * 1 / 40;
+			btnAbout.dstRect.bottom = btnAbout.dstRect.top + (btnWidth * 4 / 5);
 		}
 		
 		btnSoundOff = new Sprite(Images.btnSoundOff);
 		btnSoundOff.dstRect = btnSoundOn.dstRect;
+		
+		
+		
 		
 		bg.dstRect.left = bg.dstRect.top = 0;
 		bg.dstRect.right = width;
@@ -163,6 +181,8 @@ public class StateMainMenu implements State, Storable {
 		c.drawBitmap(freeGear.getImage(), null, freeGear.dstRect, p);
 		c.drawBitmap(freeText.getImage(), null, freeText.dstRect, p);
 		
+		c.drawBitmap(btnAbout.getImage(), null, btnAbout.dstRect, p);
+		
 		if (Settings.soundOn) {
 			c.drawBitmap(btnSoundOn.getImage(), null, btnSoundOff.dstRect, p);
 		} else {
@@ -207,6 +227,12 @@ public class StateMainMenu implements State, Storable {
 			// only allow one button to be clicked
 			if (arcadeClicked || freeClicked)
 				return;
+			
+			if (btnAbout.contains(event.getX(), event.getY())) {
+				Intent aboutIntent = new Intent(App.getContext(), AboutActivity.class);
+				aboutIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+				App.getContext().startActivity(aboutIntent);
+			}
 			
 			if (btnSoundOn.contains(event.getX(), event.getY())) {
 				Settings.soundOn = !Settings.soundOn;

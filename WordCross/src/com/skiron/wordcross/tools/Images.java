@@ -38,6 +38,7 @@ public class Images {
 	
 	public static Bitmap btnSoundOff;
 	public static Bitmap btnSoundOn;
+	public static Bitmap btnAbout;
 	
 	/*
 	 * gameplay images
@@ -147,6 +148,7 @@ public class Images {
 		
 		btnSoundOff = getAssetImage("btnsoundoff.png");
 		btnSoundOn = getAssetImage("btnsoundon.png");
+		btnAbout = getAssetImage("btnabout.png");
 		
 		/*
 		 * load gameplay images
