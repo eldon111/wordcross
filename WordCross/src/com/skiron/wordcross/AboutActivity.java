@@ -12,7 +12,6 @@ import android.text.util.Linkify;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.View.OnTouchListener;
-import android.widget.ImageView;
 import android.widget.ScrollView;
 import android.widget.TextView;
 

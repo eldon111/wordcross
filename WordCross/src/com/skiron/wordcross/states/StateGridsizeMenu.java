@@ -16,9 +16,6 @@ public class StateGridsizeMenu implements State, Storable {
 	
 	String nextState = null;
 	
-	private int width = 0;
-	private int height = 0;
-	
 	private Sprite[] grids = new Sprite[4];
 	private Sprite title = new Sprite(Images.chooseGrid);
 	private Sprite bg;
@@ -28,9 +25,6 @@ public class StateGridsizeMenu implements State, Storable {
 	private boolean initialized = false;
 	
 	private void init(int width, int height) {
-		this.width = width;
-		this.height = height;
-		
 		p = new Paint();
 		p.setFilterBitmap(true);
 		

@@ -15,7 +15,6 @@ import com.google.ads.AdRequest;
 import com.google.ads.AdRequest.ErrorCode;
 import com.google.ads.AdSize;
 import com.google.ads.AdView;
-import com.skiron.wordcross.App;
 import com.skiron.wordcross.tools.Images;
 
 public class StateAds implements State, Storable, OnClickListener, AdListener {

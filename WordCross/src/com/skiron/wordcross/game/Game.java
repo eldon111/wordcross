@@ -13,8 +13,6 @@ import com.emathias.data.DataStructure;
 import com.emathias.data.Stack;
 import com.skiron.wordcross.App;
 import com.skiron.wordcross.states.State;
-import com.skiron.wordcross.states.StateAds;
-import com.skiron.wordcross.states.StateFreeSettings;
 import com.skiron.wordcross.states.StateGridsizeMenu;
 import com.skiron.wordcross.states.StateLevelMenu;
 import com.skiron.wordcross.states.StateMainMenu;
@@ -41,10 +39,10 @@ public class Game implements Serializable, Storable {
 		states.put("StateMainMenu", new StateMainMenu());
 		states.put("StateGridsizeMenu", new StateGridsizeMenu());
 		states.put("StateLevelMenu", new StateLevelMenu());
-		states.put("StatePlaying", new StatePlaying());
+		//states.put("StatePlaying", new StatePlaying());
 		states.put("StateFree", new StatePlaying("StateFree"));
 		states.put("StateArcade", new StatePlaying("StateArcade"));
-		states.put("StateFreeSettings", new StateFreeSettings());
+		//states.put("StateFreeSettings", new StateFreeSettings());
 		//states.put("StateAds", new StateAds(context));
 		
 		//state = new StateMainMenu();

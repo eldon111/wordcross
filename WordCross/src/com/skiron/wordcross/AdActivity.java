@@ -4,7 +4,6 @@ import com.google.ads.Ad;
 import com.google.ads.AdListener;
 import com.google.ads.AdRequest;
 import com.google.ads.AdRequest.ErrorCode;
-import com.google.ads.AdSize;
 import com.google.ads.AdView;
 import com.skiron.wordcross.tools.Settings;
 import com.skiron.wordcross.tools.Sounds;
@@ -16,7 +15,6 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 public class AdActivity extends Activity implements AdListener {

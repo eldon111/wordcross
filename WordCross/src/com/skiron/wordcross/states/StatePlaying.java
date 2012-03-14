@@ -4,7 +4,6 @@ import java.io.Serializable;
 
 import com.skiron.wordcross.AdActivity;
 import com.skiron.wordcross.App;
-import com.skiron.wordcross.FreeSettingsActivity;
 import com.skiron.wordcross.game.Letter;
 import com.skiron.wordcross.game.Socket;
 import com.skiron.wordcross.game.Sprite;
@@ -589,9 +588,9 @@ public class StatePlaying implements State, Serializable, Storable {
 	 */
 	private void removePuzzleLetters() {
 		int r;
-		int cr = 0;
+		/*int cr = 0;
 		int cc = 0;
-		int count = 0;
+		int count = 0;*/
 		
 		// TODO: remove letters more evenly across board
 		

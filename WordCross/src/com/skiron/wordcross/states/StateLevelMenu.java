@@ -1,7 +1,5 @@
 package com.skiron.wordcross.states;
 
-import com.skiron.wordcross.AdActivity;
-import com.skiron.wordcross.App;
 import com.skiron.wordcross.game.Sprite;
 import com.skiron.wordcross.tools.ArcadeSettings;
 import com.skiron.wordcross.tools.Images;
@@ -9,7 +7,6 @@ import com.skiron.wordcross.tools.Settings;
 import com.skiron.wordcross.tools.Sounds;
 import com.skiron.wordcross.tools.Stats;
 
-import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
@@ -19,9 +16,6 @@ import android.view.MotionEvent;
 public class StateLevelMenu implements State, Storable {
 	
 	private String nextState = null;
-	
-	private int width = 0;
-	private int height = 0;
 	
 	private Sprite bg;
 	private Sprite title = new Sprite(Images.chooseLevel);
@@ -36,9 +30,6 @@ public class StateLevelMenu implements State, Storable {
 	private boolean buttonPressed = false;
 	
 	private void init(int width, int height) {
-		this.width = width;
-		this.height = height;
-		
 		levels = new Sprite[ArcadeSettings.getCategory(Settings.puzzleSize).numOfLevels];
 		timeMedals = new Sprite[ArcadeSettings.getCategory(Settings.puzzleSize).numOfLevels];
 		

@@ -9,8 +9,6 @@ import java.io.ObjectOutputStream;
 import java.io.OutputStream;
 import java.io.Serializable;
 
-import com.skiron.wordcross.App;
-
 import android.os.Environment;
 
 public class Stats {
