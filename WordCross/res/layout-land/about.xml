@@ -80,7 +80,183 @@
 	    android:textColor="@color/about_text_color" >
 	</TextView>-->
 
+	<!-- How to play -->
 	<TextView
+		android:id="@+id/about_howtoplay01"
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:gravity="center_horizontal|fill_horizontal"
+	    android:text="@string/howto01"
+	    android:paddingLeft="60dp"
+	    android:paddingRight="60dp"
+	    android:paddingBottom="10dp" />
+	
+	<LinearLayout
+		xmlns:android="http://schemas.android.com/apk/res/android"
+		android:orientation="horizontal"
+		android:layout_width="fill_parent"
+		android:layout_height="wrap_content"
+		android:paddingBottom="20dp" >
+
+		<ImageView
+		    android:id="@+id/about_howtoplay07"
+		    android:layout_width="wrap_content"
+		    android:layout_height="wrap_content"
+		    android:paddingBottom="00dp"
+		    android:paddingLeft="120dp"
+		    android:src="@drawable/howto07" />
+		
+		<ImageView
+			android:id="@+id/about_howtoplay05"
+			android:src="@drawable/howto05"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:paddingLeft="40dp"
+			android:paddingBottom="00dp" />
+	
+	</LinearLayout>
+	
+	<TextView
+		android:id="@+id/about_howtoplay10"
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:gravity="center_horizontal|fill_horizontal"
+	    android:text="@string/howto10"
+	    android:paddingLeft="60dp"
+	    android:paddingRight="60dp"
+	    android:paddingBottom="10dp" />
+	
+	<ImageView
+		android:id="@+id/about_howtoplay15"
+		android:src="@drawable/howto15"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:paddingLeft="120dp"
+		android:paddingBottom="20dp" />
+	
+	<TextView
+		android:id="@+id/about_howtoplay20"
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:gravity="center_horizontal|fill_horizontal"
+	    android:text="@string/howto20"
+	    android:paddingLeft="60dp"
+	    android:paddingRight="60dp"
+	    android:paddingBottom="10dp" />
+	
+	<ImageView
+		android:id="@+id/about_howtoplay25"
+		android:src="@drawable/howto25"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:paddingLeft="120dp"
+		android:paddingBottom="30dp" />
+	
+	<TextView
+		android:id="@+id/about_howtoplay30"
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:gravity="center_horizontal|fill_horizontal"
+	    android:text="@string/howto30"
+	    android:paddingLeft="60dp"
+	    android:paddingRight="60dp"
+	    android:paddingBottom="15dp" />
+	
+	<TextView
+		android:id="@+id/about_howtoplay31"
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:gravity="center_horizontal|fill_horizontal"
+	    android:text="@string/howto31"
+	    android:paddingLeft="60dp"
+	    android:paddingRight="60dp"
+	    android:paddingBottom="10dp" />
+	
+	<ImageView
+		android:id="@+id/about_howtoplay35"
+		android:src="@drawable/howto35"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:paddingLeft="120dp"
+		android:paddingBottom="20dp" />
+	
+	<TextView
+		android:id="@+id/about_howtoplay40"
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:gravity="center_horizontal|fill_horizontal"
+	    android:text="@string/howto40"
+	    android:paddingLeft="60dp"
+	    android:paddingRight="60dp"
+	    android:paddingBottom="10dp" />
+	
+	<ImageView
+		android:id="@+id/about_howtoplay45"
+		android:src="@drawable/howto45"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:paddingLeft="120dp"
+		android:paddingBottom="20dp" />
+	
+	<TextView
+		android:id="@+id/about_howtoplay50"
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:gravity="center_horizontal|fill_horizontal"
+	    android:text="@string/howto50"
+	    android:paddingLeft="60dp"
+	    android:paddingRight="60dp"
+	    android:paddingBottom="10dp" />
+	
+	<ImageView
+		android:id="@+id/about_howtoplay55"
+		android:src="@drawable/howto55"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:paddingLeft="120dp"
+		android:paddingBottom="20dp" />
+	
+	<TextView
+		android:id="@+id/about_howtoplay60"
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:gravity="center_horizontal|fill_horizontal"
+	    android:text="@string/howto60"
+	    android:paddingLeft="60dp"
+	    android:paddingRight="60dp"
+	    android:paddingBottom="15dp" />
+	
+	<TextView
+		android:id="@+id/about_howtoplay61"
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:gravity="center_horizontal|fill_horizontal"
+	    android:text="@string/howto61"
+	    android:paddingLeft="60dp"
+	    android:paddingRight="60dp"
+	    android:paddingBottom="20dp" />
+	
+	<TextView
+		android:id="@+id/about_howtoplay70"
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:gravity="center_horizontal|fill_horizontal"
+	    android:text="@string/howto70"
+	    android:paddingLeft="60dp"
+	    android:paddingRight="60dp"
+	    android:paddingBottom="15dp" />
+	
+	<TextView
+		android:id="@+id/about_howtoplay71"
+	    android:layout_width="fill_parent"
+	    android:layout_height="wrap_content"
+	    android:gravity="center_horizontal|fill_horizontal"
+	    android:text="@string/howto71"
+	    android:paddingLeft="60dp"
+	    android:paddingRight="60dp"
+	    android:paddingBottom="10dp" />
+	
+	<!-- <TextView
 	    android:id="@+id/about_howtoplay"
 	    android:layout_width="fill_parent"
 	    android:layout_height="wrap_content"
@@ -88,7 +264,7 @@
 	    android:text="@string/howtoplay"
 	    android:paddingLeft="60dp"
 	    android:paddingRight="60dp"
-	    android:paddingBottom="40dp" />
+	    android:paddingBottom="40dp" /> -->
 	
 	<!-- <TableLayout
 	    xmlns:android="http://schemas.android.com/apk/res/android"
@@ -203,8 +379,7 @@
 		android:src="@drawable/about_bg"
 		android:layout_width="fill_parent"
 		android:layout_height="wrap_content"
-		android:paddingBottom="20dp">	
-	</ImageView>
+		android:paddingBottom="20dp" />
 	
 	<TextView
 		android:id="@+id/text_link_skiron"
@@ -220,6 +395,16 @@
 		android:layout_width="wrap_content"
 		android:layout_height="wrap_content"
 		android:text="Visit us on Facebook"
+		android:textColor="@color/about_text_color"
+		android:layout_gravity="center_horizontal"
+		android:paddingBottom="20dp">
+	</TextView>
+	
+	<TextView		
+		android:id="@+id/text_link_skiron_market"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:text="More Games"
 		android:textColor="@color/about_text_color"
 		android:layout_gravity="center_horizontal"
 		android:paddingBottom="20dp">

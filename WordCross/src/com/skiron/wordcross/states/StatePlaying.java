@@ -129,6 +129,7 @@ public class StatePlaying implements State, Serializable, Storable {
 	private int seconds;
 	private int minutes;
 	private long currentTime = 0;
+	private int timerTextSize;
 	
 	private Sprite bg;
 	private Sprite puzzleBg;
@@ -210,7 +211,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		minDimension = smaller;
 		
 		// update font size based on screen size
-		int timerTextSize = smaller / 24;
+		timerTextSize = smaller / 24;
 		whitePaint.setTextSize(timerTextSize);
 		
 		/*
@@ -232,7 +233,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		
 		timerTextSize = timerHeight / 3;
 		whitePaint.setTextSize(timerTextSize);
-		finishPaint.setTextSize(timerTextSize * 2);
+		finishPaint.setTextSize(timerTextSize * 7 / 4);
 		
 		symmetricWidth = smaller * 1 / 3;
 		ratio = (float)symmetricWidth / (float)Images.symmetricHolder.getWidth();
@@ -480,14 +481,14 @@ public class StatePlaying implements State, Serializable, Storable {
 			Stats.resetGameMoves();
 			Stats.addGamePlayed();
 			
-			if (name.equals("StateArcade") && !adDisplayed) {
+			/*if (name.equals("StateArcade") && !adDisplayed) {
 				adDisplayed = true;
 				
 				Intent myIntent = new Intent(App.getContext(), AdActivity.class);
 				myIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 	            App.getContext().startActivity(myIntent);
 	            //startActivityForResult(myIntent);
-			}
+			}*/
             
 			state = STATE_PLAYING;
 		}
@@ -863,18 +864,34 @@ public class StatePlaying implements State, Serializable, Storable {
 			String s = "" + seconds;
 			if (seconds < 10)
 				s = "0" + s;
-			c.drawText("Time: "+minutes+":"+s, statsHolder.dstRect.left + 40,
-					statsHolder.dstRect.top + 70, finishPaint);
-			c.drawText("Moves: "+Stats.gameMoves, statsHolder.dstRect.left + 40,
-					statsHolder.dstRect.top + 130, finishPaint);
+			c.drawText("Time: "+minutes+":"+s, statsHolder.dstRect.left + timerTextSize * 2,
+					statsHolder.dstRect.top + timerTextSize * 7 / 2, finishPaint);
+			c.drawText("Moves: "+Stats.gameMoves, statsHolder.dstRect.left + timerTextSize * 2,
+					statsHolder.dstRect.top + timerTextSize * 11 / 2, finishPaint);
 			
 			if (name.equals("StateArcade")) {
-				if ((seconds + (minutes * 60)) < ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(Settings.currentLevel).goldTime) {
+				if ((seconds + (minutes * 60)) <= ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(Settings.currentLevel).goldTime) {
 					c.drawBitmap(medalGold.getImage(), null, medalGold.dstRect, letterPaint);
-				} else if ((seconds + (minutes * 60)) < ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(Settings.currentLevel).silverTime) {
+				} else if ((seconds + (minutes * 60)) <= ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(Settings.currentLevel).silverTime) {
 					c.drawBitmap(medalSilver.getImage(), null, medalSilver.dstRect, letterPaint);
+					long gt = ArcadeSettings.getCategory(puzzleSize).getLevel(Settings.currentLevel).goldTime;
+					String gts = "" + (gt / 60) + ":" + (gt % 60);
+					c.drawText("Time for",
+							statsHolder.dstRect.left + timerTextSize * 2,
+							statsHolder.dstRect.top + timerTextSize * 15 / 2, finishPaint);
+					c.drawText("gold: " + gts,
+							statsHolder.dstRect.left + timerTextSize * 2,
+							statsHolder.dstRect.top + timerTextSize * 18 / 2, finishPaint);
 				} else {
 					c.drawBitmap(medalBronze.getImage(), null, medalBronze.dstRect, letterPaint);
+					long st = ArcadeSettings.getCategory(puzzleSize).getLevel(Settings.currentLevel).silverTime;
+					String sts = "" + (st / 60) + ":" + (st % 60);
+					c.drawText("Time for",
+							statsHolder.dstRect.left + timerTextSize * 2,
+							statsHolder.dstRect.top + timerTextSize * 15 / 2, finishPaint);
+					c.drawText("silver: " + sts,
+							statsHolder.dstRect.left + timerTextSize * 2,
+							statsHolder.dstRect.top + timerTextSize * 18 / 2, finishPaint);
 				}
 			}
 			

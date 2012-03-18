@@ -20,6 +20,7 @@
 		\n\n - Time based medals - Challenge yourself to beat your best time or go for the gold medal in every level.
     </string>
     
+	<!-- How to play -->
     <string name="howtoplay">
         Object
         \n\nThe object of Word Cross is to place all of the letter gears on the board so that words are formed both across and down.  As you place the gears they will change colors to indicate whether or not a valid word has been formed.  (figure of board where there is some letters on the board and one word that is green)  If you form an invalid word the letters will remain red (example of an invalid word)  If you see a orange gear this is to show caution, either vertically or horizontally one word is correct and one word is incorrect. (show image of one correct and one incorrect word)  When every gear is green you have solved the puzzle. (show a complete puzzle)
@@ -30,6 +31,17 @@
 		\n\nFree Play
 		\n\nIf you just want to play puzzle after puzzle and have control over how difficult they will be, you can try free play.  If you hit your menu button on your phone it will bring up a settings option that you can fine tune how big the puzzles will be and how difficult.  In the paid version you have the option of playing non-symmetric puzzles.
     </string>
+    <string name="howto01">The object of Word Cross is to place all of the letter gears on the board so that words are formed both across and down.  If you complete a valid word either across or down, the gears will turn green.</string>
+    <string name="howto10">If you see a orange gear this is to show caution, either vertically or horizontally one word is correct and one word is incorrect.</string>
+    <string name="howto20">When every gear is green you have solved the puzzle!</string>
+    <string name="howto30">Types of Puzzles</string>
+    <string name="howto31">There are two styles of puzzles, symmetric and non-symmetric.  A symmetric board has the same word going down as it does across.</string>
+    <string name="howto40">On these boards, it is helpful to start by mirroring the permanent letters that are on the board at the start of the puzzle.</string>
+    <string name="howto50">Non-symmetric boards will have a different word across than down.</string>
+    <string name="howto60">Arcade Mode</string>
+    <string name="howto61">The arcade mode is set in progressive levels to walk you through puzzles of a given size and having less starting letters.  After you progress through all the symmetric levels you will be given the easiest setting for non-symmetric to try out.  The full version of the game will continue with more progressively difficult non symmetric puzzles.</string>
+    <string name="howto70">Free Play</string>
+    <string name="howto71">If you just want to play puzzle after puzzle and have control over how difficult they will be, you can try free play.  If you hit your menu button on your phone it will bring up a settings option that you can fine tune how big the puzzles will be and how difficult.  In the paid version you have the option of playing non-symmetric puzzles.</string>
     
     <string name="developed">Developed by Skiron Studios, LLC</string>
     <string name="rights">All rights Reserved</string>

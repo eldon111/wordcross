@@ -40,6 +40,7 @@ public class AdActivity extends Activity implements AdListener {
 		adRequest = new AdRequest();
 		adRequest.addTestDevice(AdRequest.TEST_EMULATOR);				// Emulator
 		adRequest.addTestDevice("E7C0A8AEFF68EF196E91403C72527681");	// Test Android Device
+		adRequest.addTestDevice("0FE095DFD644DA9B9E0B2976CD199637");
 	}
 	
 	public void morePuzzles(View v) {

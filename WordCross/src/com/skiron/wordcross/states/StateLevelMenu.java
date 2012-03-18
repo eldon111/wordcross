@@ -1,5 +1,7 @@
 package com.skiron.wordcross.states;
 
+import com.skiron.wordcross.AdActivity;
+import com.skiron.wordcross.App;
 import com.skiron.wordcross.game.Sprite;
 import com.skiron.wordcross.tools.ArcadeSettings;
 import com.skiron.wordcross.tools.Images;
@@ -7,6 +9,7 @@ import com.skiron.wordcross.tools.Settings;
 import com.skiron.wordcross.tools.Sounds;
 import com.skiron.wordcross.tools.Stats;
 
+import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
@@ -85,9 +88,9 @@ public class StateLevelMenu implements State, Storable {
 						timeMedals[l] = new Sprite(Images.lock);
 					} else if (t == 0) {
 						timeMedals[l] = new Sprite(Images.blank);
-					} else if (t < ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(l + 1).goldTime) {
+					} else if (t <= ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(l + 1).goldTime) {
 						timeMedals[l] = new Sprite(Images.medalGold);
-					} else if (t < ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(l + 1).silverTime) {
+					} else if (t <= ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(l + 1).silverTime) {
 						timeMedals[l] = new Sprite(Images.medalSilver);
 					} else {
 						timeMedals[l] = new Sprite(Images.medalBronze);
@@ -175,7 +178,21 @@ public class StateLevelMenu implements State, Storable {
 						Sounds.playButton();
 					}
 					
-					nextState = "StateArcade";
+					Intent myIntent = new Intent(App.getContext(), AdActivity.class);
+					myIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+					App.getContext().startActivity(myIntent);
+					
+					new Thread() {
+						public void run() {
+							try {
+								Thread.sleep(2000);
+							} catch (InterruptedException e) {
+								e.printStackTrace();
+							}
+							
+							nextState = "StateArcade";
+						}
+					}.start();
 					
 					return;
 				}

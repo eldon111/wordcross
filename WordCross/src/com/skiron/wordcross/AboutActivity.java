@@ -50,6 +50,7 @@ public class AboutActivity extends Activity implements OnTouchListener {
 		TextView copyright = (TextView)findViewById(R.id.about_copyright);
 		TextView skironLink = (TextView)findViewById(R.id.text_link_skiron);
 		TextView skironLinkFacebook = (TextView)findViewById(R.id.text_link_skiron_facebook);
+		TextView skironLinkMarket = (TextView)findViewById(R.id.text_link_skiron_market);
 		
 		copyright.setText(Html.fromHtml("Copyright &copy;2012 by Skiron Studios, LLC"));
 		
@@ -66,6 +67,14 @@ public class AboutActivity extends Activity implements OnTouchListener {
 		
 		skironLink.setLinkTextColor(Color.YELLOW);
 		skironLinkFacebook.setLinkTextColor(Color.YELLOW);
+		
+		String marketLink = this.getString(R.string.link_market_devpage);
+		html = "<a href=\"" + marketLink + "\">More Games</a>";
+		//text = "Visit us on " + html;
+		
+		skironLinkMarket.setMovementMethod(LinkMovementMethod.getInstance());
+		skironLinkMarket.setText(Html.fromHtml(html));
+		skironLinkMarket.setLinkTextColor(Color.YELLOW);
 	}
 
 	@Override
