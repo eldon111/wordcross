@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<!-- GAME VERSION -->
-	<string name="app_name">WordCross</string>
+	<string name="app_name">WordCross Lite</string>
 	<string name="game_version">v0.9</string>
 	
 	<!-- AdMob ID -->
