@@ -15,12 +15,41 @@ public class StateSplash implements State, Storable {
 	
 	private boolean initialized = false;
 	
+	private int offsetX = 0;
+	private int offsetY = 0;
+	
 	private Sprite splash = new Sprite(Images.splashImage);
 	
 	private void init(int width, int height) {
-		splash.dstRect.left = splash.dstRect.top = 0;
-		splash.dstRect.right = width;
-		splash.dstRect.bottom = height;
+		int larger = Math.max(width, height);
+		int smaller = Math.min(width, height);
+		int w = 0;
+		int h = 0;
+		
+		float actualRatio = (float)larger / (float)smaller;
+		float correctRatio = (800f / 480f);
+		if (actualRatio > correctRatio) { // longer
+			if (width > height) {
+				w = (int) (height * correctRatio);
+				offsetX = (width - w) / 2;
+			} else {
+				h = (int) (width * correctRatio);
+				offsetY = (height - h) / 2;
+			}
+		} else if (actualRatio < correctRatio) { // shorter
+			if (width > height) {
+				h = (int) (width / correctRatio);
+				offsetY = (height - h) / 2;
+			} else {
+				w = (int) (height / correctRatio);
+				offsetX = (width - w) / 2;
+			}
+		}
+		
+		splash.dstRect.left = offsetX;
+		splash.dstRect.top = offsetY;
+		splash.dstRect.right = offsetX + w;
+		splash.dstRect.bottom = offsetY + h;
 	}
 
 	@Override
