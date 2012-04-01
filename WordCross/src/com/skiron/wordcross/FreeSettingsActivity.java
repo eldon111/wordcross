@@ -136,7 +136,11 @@ public class FreeSettingsActivity extends Activity {
 		for (int i = 0; i < 4; i++) {
 			if (size[i] || size[4]) {
 				FreeSettings.enablePuzzleSize(i + 3);
-			} else {
+			}
+		}
+		
+		for (int i = 0; i < 4; i++) {
+			if (!size[i] && !size[4]) {
 				FreeSettings.disablePuzzleSize(i + 3);
 			}
 		}
@@ -144,20 +148,28 @@ public class FreeSettingsActivity extends Activity {
 		for (int i = 0; i < 3; i++) {
 			if (difficulty[i] || difficulty[3]) {
 				FreeSettings.enableDifficulty(i);
-			} else {
+			}
+		}
+		
+		for (int i = 0; i < 3; i++) {
+			if (!difficulty[i] && !difficulty[3]) {
 				FreeSettings.disableDifficulty(i);
 			}
 		}
 		
 		if (symmetric[0]) {
 			FreeSettings.enableSymmetric();
-		} else {
-			FreeSettings.disableSymmetric();
 		}
 		
 		if (symmetric[1]) {
 			FreeSettings.enableAsymmetric();
-		} else {
+		}
+		
+		if (!symmetric[0]) {
+			FreeSettings.disableSymmetric();
+		}
+		
+		if (!symmetric[1]) {
 			FreeSettings.disableAsymmetric();
 		}
 	}
