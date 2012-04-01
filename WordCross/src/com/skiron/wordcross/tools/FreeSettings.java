@@ -155,7 +155,7 @@ public class FreeSettings {
 		difficulty[diff] = false;
 		
 		int count = 0;
-		for (int i = EASY; i < HARD; i++) {
+		for (int i = EASY; i <= HARD; i++) {
 			if (difficulty[i] == true)
 				count++;
 		}
