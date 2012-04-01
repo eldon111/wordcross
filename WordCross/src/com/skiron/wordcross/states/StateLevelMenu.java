@@ -11,8 +11,10 @@ import com.skiron.wordcross.tools.Stats;
 
 import android.content.Intent;
 import android.graphics.Canvas;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.Paint.Align;
 import android.os.Bundle;
 import android.view.MotionEvent;
 
@@ -25,8 +27,11 @@ public class StateLevelMenu implements State, Storable {
 	private Sprite[] levels;
 	private Sprite[] timeMedals;
 	
+	private float buttonWidth;
+	
 	private Paint p;
 	private Paint t;
+	private Paint text;
 	
 	private boolean initialized = false;
 	
@@ -102,12 +107,20 @@ public class StateLevelMenu implements State, Storable {
 			}
 		}
 		
+		buttonWidth = w;
+		
 		p = new Paint();
 		p.setFilterBitmap(true);
 		
 		t = new Paint();
 		t.setFilterBitmap(true);
 		t.setAlpha(200);
+		
+		text = new Paint();
+		text.setAntiAlias(true);
+		text.setTextSize(w / 9);
+		text.setColor(Color.WHITE);
+		text.setTextAlign(Align.RIGHT);
 		
 		initialized = true;
 	}
@@ -139,6 +152,12 @@ public class StateLevelMenu implements State, Storable {
 				c.drawBitmap(levels[i].getImage(), null, levels[i].dstRect, t);
 			} else {
 				c.drawBitmap(levels[i].getImage(), null, levels[i].dstRect, p);
+				c.drawText("Best Time:", levels[i].dstRect.left + (buttonWidth * 2 / 3),
+						levels[i].dstRect.bottom - (buttonWidth / 4), text);
+				long time = stat.getLevel(i + 1).getBestTime();
+				c.drawText(""+(time / 60) + ":" + (time % 60 < 10 ? "0" + (time % 60) : (time % 60)),
+						levels[i].dstRect.left + (buttonWidth * 2 / 3),
+						levels[i].dstRect.bottom - (buttonWidth / 9), text);
 			}
 			
 			if (timeMedals[i].getImage() != null) {
