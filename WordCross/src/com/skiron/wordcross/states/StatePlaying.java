@@ -959,7 +959,11 @@ public class StatePlaying implements State, Serializable, Storable {
 					if (Settings.soundOn) {
 						Sounds.playButton();
 					}
-					state = STATE_COMPLETE;
+					if (name.equals("StateArcade")) {
+						start();
+					} else {
+						state = STATE_COMPLETE;
+					}
 				}
 				
 				return;
