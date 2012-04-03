@@ -1387,6 +1387,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		sis.putInt("size", puzzleSize);
 		sis.putInt("state", state);
 		sis.putInt("cellSize", cellSize);
+		sis.putInt("cacheSize", cacheSize);
 		
 		//sis.putBoolean("initialized", initialized);
 		//sis.putSerializable("puzzle", puzzle);
@@ -1444,6 +1445,7 @@ public class StatePlaying implements State, Serializable, Storable {
 			state = sis.getInt("state");
 			
 			puzzleSize = sis.getInt("size");
+			cacheSize = sis.getInt("cacheSize");
 			
 			//initialized = sis.getBoolean("initialized");
 //			puzzle = (Socket[][]) sis.get("puzzle");
