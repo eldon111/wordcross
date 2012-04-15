@@ -162,6 +162,8 @@ public class StatePlaying implements State, Serializable, Storable {
 	private int flashCount = 0;
 	private static final int FLASH_COUNT = 12;
 	
+	private long bt; // to store current best time at puzzle start
+	
 	public StatePlaying() {
 		this("StatePlaying");
 	}
@@ -480,6 +482,8 @@ public class StatePlaying implements State, Serializable, Storable {
 			
 			Stats.resetGameMoves();
 			Stats.addGamePlayed();
+			
+			bt = Stats.getProgress(puzzleSize).getLevel(Settings.currentLevel).getBestTime();
 			
 			/*if (name.equals("StateArcade") && !adDisplayed) {
 				adDisplayed = true;
