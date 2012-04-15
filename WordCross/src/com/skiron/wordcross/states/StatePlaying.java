@@ -872,6 +872,20 @@ public class StatePlaying implements State, Serializable, Storable {
 			if (name.equals("StateArcade")) {
 				if ((seconds + (minutes * 60)) <= ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(Settings.currentLevel).goldTime) {
 					c.drawBitmap(medalGold.getImage(), null, medalGold.dstRect, letterPaint);
+					//long bt = Stats.getProgress(puzzleSize).getLevel(Settings.currentLevel).getBestTime();
+					String bts = "" + (bt / 60) + ":" + (bt % 60);
+					if (seconds + (minutes * 60) < bt) {
+						c.drawText("New Record!",
+								statsHolder.dstRect.left + timerTextSize * 2,
+								statsHolder.dstRect.top + timerTextSize * 33 / 4, finishPaint);
+					} else {
+						c.drawText("Best time:",
+								statsHolder.dstRect.left + timerTextSize * 2,
+								statsHolder.dstRect.top + timerTextSize * 15 / 2, finishPaint);
+						c.drawText(bts,
+								statsHolder.dstRect.left + timerTextSize * 2,
+								statsHolder.dstRect.top + timerTextSize * 18 / 2, finishPaint);
+					}
 				} else if ((seconds + (minutes * 60)) <= ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(Settings.currentLevel).silverTime) {
 					c.drawBitmap(medalSilver.getImage(), null, medalSilver.dstRect, letterPaint);
 					long gt = ArcadeSettings.getCategory(puzzleSize).getLevel(Settings.currentLevel).goldTime;
