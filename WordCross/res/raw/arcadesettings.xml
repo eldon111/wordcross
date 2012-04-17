@@ -55,9 +55,37 @@
 		<level num="6">
 			<removepercent>50</removepercent>
 			<symmetric>0</symmetric>
+			<goldtime>17</goldtime>
+			<silvertime>21</silvertime>
+			<bronzetime>26</bronzetime>
+		</level>
+		<level num="7">
+			<removepercent>57</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>18</goldtime>
+			<silvertime>22</silvertime>
+			<bronzetime>28</bronzetime>
+		</level>
+		<level num="8">
+			<removepercent>63</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>24</goldtime>
+			<silvertime>28</silvertime>
+			<bronzetime>32</bronzetime>
+		</level>
+		<level num="9">
+			<removepercent>69</removepercent>
+			<symmetric>0</symmetric>
 			<goldtime>26</goldtime>
 			<silvertime>31</silvertime>
 			<bronzetime>36</bronzetime>
+		</level>
+		<level num="10">
+			<removepercent>75</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>32</goldtime>
+			<silvertime>37</silvertime>
+			<bronzetime>42</bronzetime>
 		</level>
 	</category>
 	<category size="5">
@@ -120,9 +148,58 @@
 		<level num="9">
 			<removepercent>52</removepercent>
 			<symmetric>0</symmetric>
-			<goldtime>85</goldtime>
-			<silvertime>110</silvertime>
-			<bronzetime>135</bronzetime>
+			<goldtime>39</goldtime>
+			<silvertime>44</silvertime>
+			<bronzetime>49</bronzetime>
+		</level>
+		<level num="10">
+			<removepercent>56</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>44</goldtime>
+			<silvertime>50</silvertime>
+			<bronzetime>56</bronzetime>
+		</level>
+		<level num="11">
+			<removepercent>60</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>46</goldtime>
+			<silvertime>52</silvertime>
+			<bronzetime>58</bronzetime>
+		</level>
+		<level num="12">
+			<removepercent>64</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>54</goldtime>
+			<silvertime>60</silvertime>
+			<bronzetime>66</bronzetime>
+		</level>
+		<level num="13">
+			<removepercent>68</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>68</goldtime>
+			<silvertime>79</silvertime>
+			<bronzetime>87</bronzetime>
+		</level>
+		<level num="14">
+			<removepercent>72</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>79</goldtime>
+			<silvertime>90</silvertime>
+			<bronzetime>101</bronzetime>
+		</level>
+		<level num="15">
+			<removepercent>76</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>81</goldtime>
+			<silvertime>101</silvertime>
+			<bronzetime>121</bronzetime>
+		</level>
+		<level num="16">
+			<removepercent>80</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>120</goldtime>
+			<silvertime>136</silvertime>
+			<bronzetime>152</bronzetime>
 		</level>
 	</category>
 	<category size="6">
@@ -213,9 +290,86 @@
 		<level num="13">
 			<removepercent>52</removepercent>
 			<symmetric>0</symmetric>
-			<goldtime>510</goldtime>
-			<silvertime>540</silvertime>
-			<bronzetime>600</bronzetime>
+			<goldtime>60</goldtime>
+			<silvertime>75</silvertime>
+			<bronzetime>90</bronzetime>
+		</level>
+		<level num="14">
+			<removepercent>56</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>65</goldtime>
+			<silvertime>90</silvertime>
+			<bronzetime>95</bronzetime>
+		</level>
+		<level num="15">
+			<removepercent>60</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>70</goldtime>
+			<silvertime>85</silvertime>
+			<bronzetime>100</bronzetime>
+		</level>
+		<level num="16">
+			<removepercent>64</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>75</goldtime>
+			<silvertime>90</silvertime>
+			<bronzetime>105</bronzetime>
+		</level>
+		<level num="17">
+			<removepercent>68</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>150</goldtime>
+			<silvertime>165</silvertime>
+			<bronzetime>180</bronzetime>
+		</level>
+		<level num="18">
+			<removepercent>72</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>165</goldtime>
+			<silvertime>180</silvertime>
+			<bronzetime>195</bronzetime>
+		</level>
+		<level num="19">
+			<removepercent>76</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>180</goldtime>
+			<silvertime>195</silvertime>
+			<bronzetime>210</bronzetime>
+		</level>
+		<level num="20">
+			<removepercent>80</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>240</goldtime>
+			<silvertime>255</silvertime>
+			<bronzetime>270</bronzetime>
+		</level>
+		<level num="21">
+			<removepercent>52</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>270</goldtime>
+			<silvertime>285</silvertime>
+			<bronzetime>300</bronzetime>
+		</level>
+		<level num="22">
+			<removepercent>72</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>300</goldtime>
+			<silvertime>330</silvertime>
+			<bronzetime>360</bronzetime>
+		</level>
+		<level num="23">
+			<removepercent>76</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>360</goldtime>
+			<silvertime>390</silvertime>
+			<bronzetime>420</bronzetime>
+		</level>
+		<level num="24">
+			<removepercent>80</removepercent>
+			<symmetric>0</symmetric>
+			<goldtime>420</goldtime>
+			<silvertime>450</silvertime>
+			<bronzetime>480</bronzetime>
 		</level>
 	</category>
 </ArcadeSettings>
