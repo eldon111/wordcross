@@ -26,8 +26,8 @@ public class Letter extends Sprite {
 	}
 	
 	public void setTarget(float destx, float desty) {
-		float x = (destx - dstRect.left);
-		float y = (desty - dstRect.top);
+		float x = (destx - destRect.left);
+		float y = (desty - destRect.top);
 		float distance = (float) Math.sqrt(x*x + y*y);
 		
 		if (distance == 0) {
@@ -46,12 +46,12 @@ public class Letter extends Sprite {
 		//super.update(elapsedTime);
 		
 		if (targetY >= 0) {
-			if (Math.abs(targetX - dstRect.left) <= Math.abs(dx * elapsedTime) &&
-					Math.abs(targetY - dstRect.top) <= Math.abs(dy * elapsedTime)) {
-				dstRect.offsetTo(targetX, targetY);
+			if (Math.abs(targetX - destRect.left) <= Math.abs(dx * elapsedTime) &&
+					Math.abs(targetY - destRect.top) <= Math.abs(dy * elapsedTime)) {
+				destRect.offsetTo(targetX, targetY);
 				targetX = targetY = -1;
 			} else {
-				dstRect.offset(dx * elapsedTime, dy * elapsedTime);
+				destRect.offset(dx * elapsedTime, dy * elapsedTime);
 			}
 		}
         
@@ -60,16 +60,16 @@ public class Letter extends Sprite {
     }
 
 	public boolean contains(float x, float y) {
-		return this.dstRect.contains(x, y);
+		return this.destRect.contains(x, y);
 	}
 	
 //	private void writeObject(java.io.ObjectOutputStream out)
 //			throws IOException {
 //	public void store(Bundle sis) {
-//		sis.putFloat("dstrectleft"+serialVersionUID, dstRect.left);
-//		sis.putFloat("dstrecttop"+serialVersionUID, dstRect.top);
-//		sis.putFloat("dstrectright"+serialVersionUID, dstRect.right);
-//		sis.putFloat("dstrectleft"+serialVersionUID, dstRect.bottom);
+//		sis.putFloat("dstrectleft"+serialVersionUID, destRect.left);
+//		sis.putFloat("dstrecttop"+serialVersionUID, destRect.top);
+//		sis.putFloat("dstrectright"+serialVersionUID, destRect.right);
+//		sis.putFloat("dstrectleft"+serialVersionUID, destRect.bottom);
 //		out.writeInt(this.letter);
 //		//out.writeObject(this.anim);
 //		out.writeBoolean(this.animate);
@@ -91,10 +91,10 @@ public class Letter extends Sprite {
 //	}
 //	private void readObject(java.io.ObjectInputStream in)
 //			throws IOException, ClassNotFoundException {
-//		dstRect.left = in.readFloat();
-//		dstRect.top = in.readFloat();
-//		dstRect.right = in.readFloat();
-//		dstRect.bottom = in.readFloat();
+//		destRect.left = in.readFloat();
+//		destRect.top = in.readFloat();
+//		destRect.right = in.readFloat();
+//		destRect.bottom = in.readFloat();
 //		this.letter = in.readInt();
 //		//this.anim = (Animation) in.readObject();
 //		this.animate = in.readBoolean();

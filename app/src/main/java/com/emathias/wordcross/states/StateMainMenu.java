@@ -1,5 +1,16 @@
 package com.emathias.wordcross.states;
 
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.RectF;
+import android.os.Bundle;
+import android.os.SystemClock;
+import android.util.Log;
+import android.view.MotionEvent;
+
 import com.emathias.wordcross.AboutActivity;
 import com.emathias.wordcross.App;
 import com.emathias.wordcross.game.Sprite;
@@ -7,13 +18,6 @@ import com.emathias.wordcross.tools.FreeSettings;
 import com.emathias.wordcross.tools.Images;
 import com.emathias.wordcross.tools.Settings;
 import com.emathias.wordcross.tools.Sounds;
-
-import android.content.Intent;
-import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.os.Bundle;
-import android.view.MotionEvent;
 
 public class StateMainMenu implements State, Storable {
 	
@@ -42,6 +46,8 @@ public class StateMainMenu implements State, Storable {
 	RectF fullScreen = new RectF();
 	
 	Paint p;
+
+    Matrix matrix = new Matrix();
 	
 	private boolean arcadeClicked = false;
 	private boolean freeClicked = false;
@@ -55,94 +61,126 @@ public class StateMainMenu implements State, Storable {
 		/*
 		 * create sprites
 		 */
-		arcadeGear = new Sprite(Images.arcadeGear);
-		arcadeText = new Sprite(Images.arcadeText);
-		freeGear = new Sprite(Images.freeGear);
-		freeText = new Sprite(Images.freeText);
+//		arcadeGear = new Sprite(Images.arcadeGear);
+//		arcadeText = new Sprite(Images.arcadeText);
+//		freeGear = new Sprite(Images.freeGear);
+//		freeText = new Sprite(Images.freeText);
+
+        String bgFilename = width > height ? "mainmenu.jpg" : "mainmenuvert.jpg";
+        bg = new Sprite(Images.getAssetImage(bgFilename, width, height), 0, 0);
 		
-		if (width > height) {
-			bg = new Sprite(Images.mainMenuBackground);
-		} else {
-			bg = new Sprite(Images.mainMenuVertBackground);
-		}
+//		if (width > height) {
+////			bg = new Sprite(Images.mainMenuBackground);
+//            bg = new Sprite(Images.getAssetImage("mainmenu.jpg", 1920, 1080));
+//		} else {
+////			bg = new Sprite(Images.mainMenuVertBackground);
+//            bg = new Sprite(Images.getAssetImage("mainmenuvert.jpg", 1080, 1920));
+//		}
 		
-		arcadeProp = new Sprite(Images.prop);
-		freeProp = new Sprite(Images.prop);
+//		arcadeProp = new Sprite(Images.prop);
+//		freeProp = new Sprite(Images.prop);
 		
-		int propSize = Math.max(width, height) / 3;
+		int propSize = Math.max(width, height) / 4;
 		
 		/*
 		 * set sizes for menu buttons and props
 		 */
-		arcadeGear.dstRect.left = 0 - (propSize * 6 / 100);
-		arcadeGear.dstRect.right = arcadeGear.dstRect.left + propSize;
-		arcadeGear.dstRect.bottom = height + (propSize * 6 / 100);
-		arcadeGear.dstRect.top = arcadeGear.dstRect.bottom - propSize;
-		
-		arcadeText.dstRect.left = 0 - (propSize * 6 / 100);
-		arcadeText.dstRect.right = arcadeText.dstRect.left + propSize;
-		arcadeText.dstRect.bottom = height + (propSize * 6 / 100);
-		arcadeText.dstRect.top = arcadeText.dstRect.bottom - propSize;
-		
-		arcadeProp.dstRect.left = 0 - (propSize * 6 / 100);
-		arcadeProp.dstRect.right = arcadeProp.dstRect.left + propSize;
-		arcadeProp.dstRect.bottom = height + (propSize * 6 / 100);
-		arcadeProp.dstRect.top = arcadeProp.dstRect.bottom - propSize;
-		
-		freeGear.dstRect.left = width - (propSize * 94 / 100);
-		freeGear.dstRect.right = freeGear.dstRect.left + propSize;
-		freeGear.dstRect.bottom = height + (propSize * 6 / 100);
-		freeGear.dstRect.top = freeGear.dstRect.bottom - propSize;
-		
-		freeText.dstRect.left = width - (propSize * 94 / 100);
-		freeText.dstRect.right = freeText.dstRect.left + propSize;
-		freeText.dstRect.bottom = height + (propSize * 6 / 100);
-		freeText.dstRect.top = freeText.dstRect.bottom - propSize;
-		
-		freeProp.dstRect.left = width - (propSize * 94 / 100);
-		freeProp.dstRect.right = freeProp.dstRect.left + propSize;
-		freeProp.dstRect.bottom = height + (propSize * 6 / 100);
-		freeProp.dstRect.top = freeProp.dstRect.bottom - propSize;
+        Bitmap propImage = Images.getAssetImage("prop.png", propSize, propSize);
+
+        float arcadeLeft = 0 - (propSize * 6 / 100);
+        float freeLeft = width - (propSize * 94 / 100);
+        float top = height + (propSize * 6 / 100) - propSize;
+
+        arcadeGear = new Sprite(Images.getAssetImage("arcadegear.png", propSize, propSize),
+                arcadeLeft, top);
+//		arcadeGear.destRect.left = 0 - (propSize * 6 / 100);
+//		arcadeGear.destRect.right = arcadeGear.destRect.left + propSize;
+//		arcadeGear.destRect.bottom = height + (propSize * 6 / 100);
+//		arcadeGear.destRect.top = arcadeGear.destRect.bottom - propSize;
+
+        arcadeText = new Sprite(Images.getAssetImage("arcadetext.png", propSize, propSize),
+                arcadeLeft, top);
+//		arcadeText.destRect.left = 0 - (propSize * 6 / 100);
+//		arcadeText.destRect.right = arcadeText.destRect.left + propSize;
+//		arcadeText.destRect.bottom = height + (propSize * 6 / 100);
+//		arcadeText.destRect.top = arcadeText.destRect.bottom - propSize;
+
+        arcadeProp = new Sprite(propImage, arcadeLeft, top);
+//		arcadeProp.destRect.left = 0 - (propSize * 6 / 100);
+//      arcadeProp.destRect.right = arcadeProp.destRect.left + propSize;
+//		arcadeProp.destRect.bottom = height + (propSize * 6 / 100);
+//		arcadeProp.destRect.top = arcadeProp.destRect.bottom - propSize;
+
+        freeGear = new Sprite(Images.getAssetImage("freegear.png", propSize, propSize),
+                freeLeft, top);
+//		freeGear.destRect.left = width - (propSize * 94 / 100);
+//		freeGear.destRect.right = freeGear.destRect.left + propSize;
+//		freeGear.destRect.bottom = height + (propSize * 6 / 100);
+//		freeGear.destRect.top = freeGear.destRect.bottom - propSize;
+
+        freeText = new Sprite(Images.getAssetImage("freetext.png", propSize, propSize),
+                freeLeft, top);
+//		freeText.destRect.left = width - (propSize * 94 / 100);
+//		freeText.destRect.right = freeText.destRect.left + propSize;
+//		freeText.destRect.bottom = height + (propSize * 6 / 100);
+//		freeText.destRect.top = freeText.destRect.bottom - propSize;
+
+        freeProp = new Sprite(propImage, freeLeft, top);
+//		freeProp.destRect.left = width - (propSize * 94 / 100);
+//		freeProp.destRect.right = freeProp.destRect.left + propSize;
+//		freeProp.destRect.bottom = height + (propSize * 6 / 100);
+//		freeProp.destRect.top = freeProp.destRect.bottom - propSize;
 		
 		// this will be used exclusively for sound buttons, so setup here
 		btnSoundOn = new Sprite(Images.btnSoundOn);
 		btnAbout = new Sprite(Images.btnAbout);
-		int btnWidth = Math.max(height, width) * 7 / 40;
-		
+
+        int btnSize = Math.max(height, width) * 7 / 40;
 		if (width > height) {
-			btnSoundOn.dstRect.left = width - (width * 24 / 100);
-			btnSoundOn.dstRect.right = btnSoundOn.dstRect.left + btnWidth;
-			btnSoundOn.dstRect.top = height / 16;
-			btnSoundOn.dstRect.bottom = btnSoundOn.dstRect.top + btnWidth;
-			
-			btnAbout.dstRect.right = (width * 22 / 100);
-			btnAbout.dstRect.left = btnAbout.dstRect.right - btnWidth;
-			btnAbout.dstRect.top = height / 16;
-			btnAbout.dstRect.bottom = btnAbout.dstRect.top + btnWidth;
+            btnSoundOn = new Sprite(Images.getAssetImage("btnsoundon.png", btnSize, btnSize),
+                    width - (width * 24 / 100), height / 16);
+            btnAbout = new Sprite(Images.getAssetImage("btnsoundoff.png", btnSize, btnSize),
+                    (width * 22 / 100) - btnSize, height / 16);
+
+//			btnSoundOn.destRect.left = width - (width * 24 / 100);
+//			btnSoundOn.destRect.right = btnSoundOn.destRect.left + btnSize;
+//			btnSoundOn.destRect.top = height / 16;
+//			btnSoundOn.destRect.bottom = btnSoundOn.destRect.top + btnSize;
+//
+//			btnAbout.destRect.right = (width * 22 / 100);
+//			btnAbout.destRect.left = btnAbout.destRect.right - btnSize;
+//			btnAbout.destRect.top = height / 16;
+//			btnAbout.destRect.bottom = btnAbout.destRect.top + btnSize;
 		} else {
-			btnSoundOn.dstRect.right = width * 49 / 50;
-			btnSoundOn.dstRect.left = btnSoundOn.dstRect.right - (btnWidth * 4 / 5);
-			btnSoundOn.dstRect.top = height * 1 / 40;
-			btnSoundOn.dstRect.bottom = btnSoundOn.dstRect.top + (btnWidth * 4 / 5);
-			
-			btnAbout.dstRect.left = width / 50;
-			btnAbout.dstRect.right = btnAbout.dstRect.left + (btnWidth * 4 / 5);
-			btnAbout.dstRect.top = height * 1 / 40;
-			btnAbout.dstRect.bottom = btnAbout.dstRect.top + (btnWidth * 4 / 5);
+            btnSize = Math.max(height, width) * 7 / 50;
+            btnSoundOn = new Sprite(Images.getAssetImage("btnsoundon.png", btnSize, btnSize),
+                    (width * 49 / 50) - btnSize, height / 40);
+            btnAbout = new Sprite(Images.getAssetImage("btnabout.png", btnSize, btnSize),
+                    width / 50, height / 40);
+
+//			btnSoundOn.destRect.right = width * 49 / 50;
+//			btnSoundOn.destRect.left = btnSoundOn.destRect.right - (btnSize * 4 / 5);
+//			btnSoundOn.destRect.top = height / 40;
+//			btnSoundOn.destRect.bottom = btnSoundOn.destRect.top + (btnSize * 4 / 5);
+//
+//			btnAbout.destRect.left = width / 50;
+//			btnAbout.destRect.right = btnAbout.destRect.left + (btnSize * 4 / 5);
+//			btnAbout.destRect.top = height / 40;
+//			btnAbout.destRect.bottom = btnAbout.destRect.top + (btnSize * 4 / 5);
 		}
 		
-		btnSoundOff = new Sprite(Images.btnSoundOff);
-		btnSoundOff.dstRect = btnSoundOn.dstRect;
-		
-		
-		
-		
-		bg.dstRect.left = bg.dstRect.top = 0;
-		bg.dstRect.right = width;
-		bg.dstRect.bottom = height;
+//		btnSoundOff = new Sprite(Images.btnSoundOff);
+        btnSoundOff = new Sprite(Images.getAssetImage("btnsoundoff.png", btnSize, btnSize),
+                btnSoundOn.destRect.left, btnSoundOn.destRect.top);
+//		btnSoundOff.destRect = btnSoundOn.destRect;
+
+//		bg.destRect.left = bg.destRect.top = 0;
+//		bg.destRect.right = width;
+//		bg.destRect.bottom = height;
 		
 		p = new Paint();
 		p.setFilterBitmap(true);
+        p = null;
 		
 		initialized = true;
 	}
@@ -153,40 +191,53 @@ public class StateMainMenu implements State, Storable {
 			init(c.getWidth(), c.getHeight());
 		}
 		
-		c.drawBitmap(bg.getImage(), null, bg.dstRect, p);
-		
-		c.save();
-		c.rotate(arcadeRotatePercent,
-				(arcadeProp.dstRect.right + arcadeProp.dstRect.left) / 2,
-				(arcadeProp.dstRect.bottom + arcadeProp.dstRect.top) / 2);
-		
-		c.drawBitmap(arcadeProp.getImage(), null, arcadeProp.dstRect, p);
-		
-		c.restore();
-		
-//		c.drawBitmap(arcadeProp.getImage(), null, arcadeProp.dstRect, p);
-		c.drawBitmap(arcadeGear.getImage(), null, arcadeGear.dstRect, p);
-		c.drawBitmap(arcadeText.getImage(), null, arcadeText.dstRect, p);
-		
-		c.save();
-		c.rotate(freeRotatePercent,
-				(freeProp.dstRect.right + freeProp.dstRect.left) / 2,
-				(freeProp.dstRect.bottom + freeProp.dstRect.top) / 2);
-		
-		c.drawBitmap(freeProp.getImage(), null, freeProp.dstRect, p);
-		
-		c.restore();
-		
-//		c.drawBitmap(freeProp.getImage(), null, freeProp.dstRect, p);
-		c.drawBitmap(freeGear.getImage(), null, freeGear.dstRect, p);
-		c.drawBitmap(freeText.getImage(), null, freeText.dstRect, p);
-		
-		c.drawBitmap(btnAbout.getImage(), null, btnAbout.dstRect, p);
+//		c.drawBitmap(bg.getImage(), 0, 0, p);
+        bg.draw(c, p);
+
+//        long t = SystemClock.currentThreadTimeMillis();
+//		c.save();
+//		c.rotate(arcadeRotatePercent, arcadeProp.destRect.centerX(), arcadeProp.destRect.centerY());
+//        arcadeProp.draw(c, p);
+//		c.restore();
+        matrix.reset();
+        arcadeProp.rotateAtCenter(matrix, arcadeRotatePercent);
+//        matrix.postRotate(arcadeRotatePercent);
+        arcadeProp.draw(c, matrix, p);
+//        Log.d("wordcross", "elapsed time: " + (SystemClock.currentThreadTimeMillis() - t));
+
+//		c.drawBitmap(arcadeProp.getImage(), null, arcadeProp.destRect, p);
+//		c.drawBitmap(arcadeGear.getImage(), null, arcadeGear.destRect, p);
+//		c.drawBitmap(arcadeText.getImage(), null, arcadeText.destRect, p);
+//		c.drawBitmap(arcadeGear.getImage(), arcadeGear.destRect.left, arcadeGear.destRect.top, p);
+//		c.drawBitmap(arcadeText.getImage(), arcadeText.destRect.left, arcadeText.destRect.top, p);
+        arcadeGear.draw(c, p);
+        arcadeText.draw(c, p);
+
+//		c.save();
+//		c.rotate(freeRotatePercent, freeProp.destRect.centerX(), freeProp.destRect.centerY());
+//        freeProp.draw(c, p);
+//		c.restore();
+        matrix.reset();
+        freeProp.rotateAtCenter(matrix, freeRotatePercent);
+        freeProp.draw(c, matrix, p);
+
+//		c.drawBitmap(freeProp.getImage(), null, freeProp.destRect, p);
+//		c.drawBitmap(freeGear.getImage(), null, freeGear.destRect, p);
+//		c.drawBitmap(freeText.getImage(), null, freeText.destRect, p);
+//		c.drawBitmap(freeGear.getImage(), freeGear.destRect.left, freeGear.destRect.top, p);
+//		c.drawBitmap(freeText.getImage(), freeText.destRect.left, freeText.destRect.top, p);
+        freeGear.draw(c, p);
+        freeText.draw(c, p);
+
+//		c.drawBitmap(btnAbout.getImage(), null, btnAbout.destRect, p);
+        btnAbout.draw(c, p);
 		
 		if (Settings.soundOn) {
-			c.drawBitmap(btnSoundOn.getImage(), null, btnSoundOff.dstRect, p);
+//			c.drawBitmap(btnSoundOn.getImage(), null, btnSoundOff.destRect, p);
+            btnSoundOn.draw(c, p);
 		} else {
-			c.drawBitmap(btnSoundOff.getImage(), null, btnSoundOn.dstRect, p);
+//			c.drawBitmap(btnSoundOff.getImage(), null, btnSoundOn.destRect, p);
+            btnSoundOff.draw(c, p);
 		}
 	}
 
@@ -201,14 +252,14 @@ public class StateMainMenu implements State, Storable {
 		} else {
 			arcadeRotatePercent += (elapsedTime * degreesPerMs);
 		}
-		arcadeRotatePercent %= 360;
+		arcadeRotatePercent %= 360f;
 		
 		if (freeClicked) {
 			freeRotatePercent += (elapsedTime * degreesPerMs * highSpeed);
 		} else {
 			freeRotatePercent += (elapsedTime * degreesPerMs);
 		}
-		freeRotatePercent %= 360;
+		freeRotatePercent %= 360f;
 		
 		/*
 		 * update all sprites
@@ -306,8 +357,6 @@ public class StateMainMenu implements State, Storable {
 					}
 				};
 				t.start();
-				
-				return;
 			}
 		}
 	}

@@ -1,15 +1,20 @@
 package com.emathias.wordcross.tools;
 
 import java.io.BufferedInputStream;
+import java.io.IOException;
 import java.io.InputStream;
 
 import com.emathias.wordcross.App;
+import com.squareup.picasso.Picasso;
+import com.squareup.picasso.Target;
+
 import android.content.Context;
 import android.content.res.AssetManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
 import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.util.Log;
 
 public class Images {
@@ -118,6 +123,18 @@ public class Images {
 	    
 	    return bitmap;
 	}
+
+    public static Bitmap getAssetImage(String filename, int width, int height) {
+        String path = "file:///android_asset/" + filename;
+        try {
+            return Picasso.with(App.getContext()).load(path).resize(width, height).get();
+        } catch (IOException e) {
+            e.printStackTrace();
+            Log.e("wordcross", "error loading image: " + path);
+//            return blank;
+            return null;
+        }
+    }
 	
 	public static void loadImages() {
 		context = App.getContext();
@@ -138,8 +155,34 @@ public class Images {
 		/*
 		 * load main menu images
 		 */
-		mainMenuBackground = getAssetImage("mainmenu.jpg");
-		mainMenuVertBackground = getAssetImage("mainmenuvert.jpg");
+//        try {
+//            mainMenuBackground = Picasso.with(App.getContext()).load("file:///android_asset/mainmenu.jpg").resize(1920, 1080).get();
+//        } catch (IOException e) {
+//            e.printStackTrace();
+            mainMenuBackground = getAssetImage("mainmenu.jpg");
+//        }
+        Picasso.with(App.getContext()).load("file:///android_asset/mainmenuvert.jpg").resize(1080, 1920).into(new Target() {
+            @Override
+            public void onBitmapLoaded(Bitmap bitmap, Picasso.LoadedFrom from) {
+                mainMenuVertBackground = bitmap;
+            }
+
+            @Override
+            public void onBitmapFailed(Drawable errorDrawable) {
+
+            }
+
+            @Override
+            public void onPrepareLoad(Drawable placeHolderDrawable) {
+
+            }
+        });
+//        try {
+//            mainMenuVertBackground = Picasso.with(App.getContext()).load("file:///android_asset/mainmenuvert.jpg").resize(1080, 1920).get();
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//            mainMenuVertBackground = getAssetImage("mainmenuvert.jpg");
+//        }
 		arcadeGear = getAssetImage("arcadegear.png");
 		arcadeText = getAssetImage("arcadetext.png");
 		freeGear = getAssetImage("freegear.png");
@@ -215,9 +258,9 @@ public class Images {
 		/*
 		 * load ads
 		 */
-		adBomb13 = getAssetImage("ad_bomb_13.png");
-		adMoreGames = getAssetImage("ad_more_games.png");
-		adMorePuzzles = getAssetImage("ad_more_puzzles.png");
+//		adBomb13 = getAssetImage("ad_bomb_13.png");
+//		adMoreGames = getAssetImage("ad_more_games.png");
+//		adMorePuzzles = getAssetImage("ad_more_puzzles.png");
 		
 		loaded = true;
 		
@@ -236,4 +279,28 @@ public class Images {
 		
 		Log.d("testcanvas","images cleaned");
 	}
+
+    class ImageTarget implements Target {
+
+        public Bitmap targetBitmap;
+
+        public ImageTarget(Bitmap targetBitmap) {
+            this.targetBitmap = targetBitmap;
+        }
+
+        @Override
+        public void onBitmapLoaded(Bitmap bitmap, Picasso.LoadedFrom from) {
+            targetBitmap = bitmap;
+        }
+
+        @Override
+        public void onBitmapFailed(Drawable errorDrawable) {
+
+        }
+
+        @Override
+        public void onPrepareLoad(Drawable placeHolderDrawable) {
+
+        }
+    }
 }

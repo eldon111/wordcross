@@ -27,9 +27,9 @@ public class Game implements Serializable, Storable {
 	private static final long serialVersionUID = 5221918436429905162L;
 	
 	State state;
-	HashMap<String, State> states = new HashMap<String, State>();
+	HashMap<String, State> states = new HashMap<>();
 	
-	Deque<String> stateList = new ArrayDeque<String>();
+	Deque<String> stateList = new ArrayDeque<>();
 	
 	public boolean done = false;
 	
@@ -86,11 +86,9 @@ public class Game implements Serializable, Storable {
 		}
 	}
 	
-	public void update(long elapsedTime) {
+	public void update(long elapsedTime) throws InterruptedException {
 		if (state == null) {
-			try {
-				Thread.sleep(100);
-			} catch (InterruptedException ex) { }
+            Thread.sleep(100);
 		} else {
 			String nextState = state.checkForStateChange();
 			

@@ -46,10 +46,10 @@ public class StateSplash implements State, Storable {
 			}
 		}
 		
-		splash.dstRect.left = offsetX;
-		splash.dstRect.top = offsetY;
-		splash.dstRect.right = offsetX + w;
-		splash.dstRect.bottom = offsetY + h;
+		splash.destRect.left = offsetX;
+		splash.destRect.top = offsetY;
+		splash.destRect.right = offsetX + w;
+		splash.destRect.bottom = offsetY + h;
 	}
 
 	@Override
@@ -60,7 +60,7 @@ public class StateSplash implements State, Storable {
 		}
 		
 		if (c.getWidth() > c.getHeight()) {
-			c.drawBitmap(splash.getImage(), null, splash.dstRect, null);
+			c.drawBitmap(splash.getImage(), null, splash.destRect, null);
 		} else {
 			c.save();
 			c.rotate(90);

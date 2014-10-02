@@ -1,6 +1,5 @@
 package com.emathias.wordcross.states;
 
-import com.emathias.wordcross.App;
 import com.emathias.wordcross.game.Sprite;
 import com.emathias.wordcross.tools.ArcadeSettings;
 import com.emathias.wordcross.tools.Images;
@@ -8,7 +7,6 @@ import com.emathias.wordcross.tools.Settings;
 import com.emathias.wordcross.tools.Sounds;
 import com.emathias.wordcross.tools.Stats;
 
-import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -48,9 +46,9 @@ public class StateLevelMenu implements State, Storable {
 		
 		if (width > height) {
 			bg = new Sprite(Images.gameBackground);
-			bg.dstRect = new RectF(0, 0, width, height);
+			bg.destRect = new RectF(0, 0, width, height);
 			
-			title.dstRect = new RectF(width * .125f, 0, width * .875f,
+			title.destRect = new RectF(width * .125f, 0, width * .875f,
 					(float) (height * .48));
 			
 			numCols = (int) Math.ceil(Math.sqrt(levels.length * (width / (height * .48))));
@@ -63,11 +61,11 @@ public class StateLevelMenu implements State, Storable {
 			y = (height * .48f);
 		} else {
 			bg = new Sprite(Images.gameBackgroundVert);
-			bg.dstRect = new RectF(0, 0, width, height);
+			bg.destRect = new RectF(0, 0, width, height);
 			
 			float ratio = (float) title.getImage().getHeight() / (float) title.getImage().getWidth();
 			float h = width * ratio;
-			title.dstRect = new RectF(0, height * .1f, width, height * .1f + h);
+			title.destRect = new RectF(0, height * .1f, width, height * .1f + h);
 			
 			numRows = (int) Math.ceil(Math.sqrt(levels.length * ((height * .86f - h) / (width * .95f))));
 			numCols = (int) Math.ceil((double) levels.length / (double) numRows);
@@ -84,7 +82,7 @@ public class StateLevelMenu implements State, Storable {
 				
 				if (l < levels.length) {
 					levels[l] = new Sprite(Images.levelImages[l]);
-					levels[l].dstRect = new RectF(x + (j * w), y + (i * w),
+					levels[l].destRect = new RectF(x + (j * w), y + (i * w),
 							x + (j * w + w), y + (i * w + w));
 					
 					long t = Stats.getProgress(Settings.puzzleSize).getLevel(l + 1).getBestTime();
@@ -100,7 +98,7 @@ public class StateLevelMenu implements State, Storable {
 						timeMedals[l] = new Sprite(Images.medalBronze);
 					}
 					
-					timeMedals[l].dstRect = new RectF(x + (j * w) + (2 * mw), y + (i * w) + (2 * mw),
+					timeMedals[l].destRect = new RectF(x + (j * w) + (2 * mw), y + (i * w) + (2 * mw),
 							x + (j * w + w), y + (i * w + w));
 				}
 			}
@@ -140,27 +138,27 @@ public class StateLevelMenu implements State, Storable {
 			init(c.getWidth(), c.getHeight());
 		}
 		
-		c.drawBitmap(bg.getImage(), null, bg.dstRect, null);
+		c.drawBitmap(bg.getImage(), null, bg.destRect, null);
 		
-		c.drawBitmap(title.getImage(), null, title.dstRect, null);
+		c.drawBitmap(title.getImage(), null, title.destRect, null);
 		
 		Stats.Progress stat = Stats.getProgress(Settings.puzzleSize);
 		
 		for (int i = 0; i < levels.length; i++) {
 			if (stat.getLevel(i + 1).isLocked()) {
-				c.drawBitmap(levels[i].getImage(), null, levels[i].dstRect, t);
+				c.drawBitmap(levels[i].getImage(), null, levels[i].destRect, t);
 			} else {
-				c.drawBitmap(levels[i].getImage(), null, levels[i].dstRect, p);
-				c.drawText("Best Time:", levels[i].dstRect.left + (buttonWidth * 2 / 3),
-						levels[i].dstRect.bottom - (buttonWidth / 4), text);
+				c.drawBitmap(levels[i].getImage(), null, levels[i].destRect, p);
+				c.drawText("Best Time:", levels[i].destRect.left + (buttonWidth * 2 / 3),
+						levels[i].destRect.bottom - (buttonWidth / 4), text);
 				long time = stat.getLevel(i + 1).getBestTime();
 				c.drawText(""+(time / 60) + ":" + (time % 60 < 10 ? "0" + (time % 60) : (time % 60)),
-						levels[i].dstRect.left + (buttonWidth * 2 / 3),
-						levels[i].dstRect.bottom - (buttonWidth / 9), text);
+						levels[i].destRect.left + (buttonWidth * 2 / 3),
+						levels[i].destRect.bottom - (buttonWidth / 9), text);
 			}
 			
 			if (timeMedals[i].getImage() != null) {
-				c.drawBitmap(timeMedals[i].getImage(), null, timeMedals[i].dstRect, p);
+				c.drawBitmap(timeMedals[i].getImage(), null, timeMedals[i].destRect, p);
 			}
 		}
 	}

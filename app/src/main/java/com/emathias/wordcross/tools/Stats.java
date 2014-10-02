@@ -206,10 +206,8 @@ public class Stats {
 		}
 		
 		public boolean isLevelComplete() {
-			if (puzzlesCompleted >= PUZZLES_PER_LEVEL)
-				return true;
-			return false;
-		}
+            return puzzlesCompleted >= PUZZLES_PER_LEVEL;
+        }
 
 		public long getBestTime() {
 			return bestTime;

@@ -30,9 +30,9 @@ public class StateGridsizeMenu implements State, Storable {
 		
 		if (width > height) {
 			bg = new Sprite(Images.gameBackground);
-			bg.dstRect = new RectF(0, 0, width, height);
+			bg.destRect = new RectF(0, 0, width, height);
 				
-			title.dstRect = new RectF(width * .125f, 0, width * .875f,
+			title.destRect = new RectF(width * .125f, 0, width * .875f,
 					(float) (height * .48));
 			
 			float w = Math.min(width * .23f, height * .45f);
@@ -40,21 +40,21 @@ public class StateGridsizeMenu implements State, Storable {
 			float y = (height * .55f);
 			for (int i = 0; i < 4; i++) {
 				grids[i] = new Sprite(Images.gridSizeImages[i]);
-				grids[i].dstRect = new RectF(x + (w * i), y, x + (w * (i + 1)), y + w);
+				grids[i].destRect = new RectF(x + (w * i), y, x + (w * (i + 1)), y + w);
 			}
 		} else {
 			bg = new Sprite(Images.gameBackgroundVert);
-			bg.dstRect = new RectF(0, 0, width, height);
+			bg.destRect = new RectF(0, 0, width, height);
 			
 			float ratio = (float) title.getImage().getHeight() / (float) title.getImage().getWidth();
-			title.dstRect = new RectF(0, height * .1f, width, height * .1f + width * ratio);
+			title.destRect = new RectF(0, height * .1f, width, height * .1f + width * ratio);
 			
 			float w = Math.min(height * .28f, width * .40f);
 			float x = ((width - (2 * w)) / 2);
 			float y = (height * .40f);
 			for (int i = 0; i < 4; i++) {
 				grids[i] = new Sprite(Images.gridSizeImages[i]);
-				grids[i].dstRect = new RectF(x + (w * (i % 2)), y + (w * (i / 2)),
+				grids[i].destRect = new RectF(x + (w * (i % 2)), y + (w * (i / 2)),
 						x + (w * (i % 2 + 1)), y + (w * (i / 2 + 1)));
 			}
 		}
@@ -78,12 +78,12 @@ public class StateGridsizeMenu implements State, Storable {
 			init(c.getWidth(), c.getHeight());
 		}
 		
-		c.drawBitmap(bg.getImage(), null, bg.dstRect, p);
+		c.drawBitmap(bg.getImage(), null, bg.destRect, p);
 		
-		c.drawBitmap(title.getImage(), null, title.dstRect, p);
+		c.drawBitmap(title.getImage(), null, title.destRect, p);
 		
 		for (int i = 0; i < 4; i++) {
-			c.drawBitmap(grids[i].getImage(), null, grids[i].dstRect, p);
+			c.drawBitmap(grids[i].getImage(), null, grids[i].destRect, p);
 		}
 	}
 
