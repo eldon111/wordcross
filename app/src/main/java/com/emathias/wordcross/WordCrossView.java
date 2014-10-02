@@ -3,8 +3,6 @@ package com.emathias.wordcross;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.os.Debug;
-import android.os.SystemClock;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
@@ -21,7 +19,10 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 	Game g;
 
     private Bitmap buffer;
-	
+    private int canvasOffsetX;
+    private int canvasOffsetY;
+    private static final float TARGET_RATIO = 16f / 9f;
+
 	boolean running = false;
 	
 	public WordCrossView(Context context) {
@@ -41,32 +42,33 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 
 	public void loop() {
 		Canvas c = new Canvas(buffer);
-		
-		long lastTime = SystemClock.elapsedRealtime();
+		Canvas screen = null;
+
+		long lastTime = System.currentTimeMillis(); //SystemClock.elapsedRealtime();
 		long elapsedTime;
 
     	while (running) {
     		try {
-//                Debug.startMethodTracing("wordcross");
-	            c = holder.lockCanvas();
-	            synchronized (holder) {
-	            	if (g.done) {
-	            		running = false;
-	            	}
+                if (g.done) {
+                    running = false;
+                }
 
-	            	elapsedTime = SystemClock.elapsedRealtime() - lastTime;
-	            	lastTime += elapsedTime;
-//                    Log.d("wordcross", "elapsed time: " + elapsedTime);
+                elapsedTime = System.currentTimeMillis() - lastTime; //SystemClock.elapsedRealtime() - lastTime;
+                lastTime += elapsedTime;
+//                Log.d("wordcross", "elapsed time: " + elapsedTime);
 
-	            	g.update(elapsedTime);
-	            	g.draw(c);
-	            }
-//                Debug.stopMethodTracing();
+                g.update(elapsedTime);
+                g.draw(c);
+
+                screen = holder.lockCanvas();
+                synchronized (holder) {
+                    screen.drawBitmap(buffer, canvasOffsetX, canvasOffsetY, null);
+                }
 	        } catch (Exception e) {
 	        	e.printStackTrace();
 	        } finally {
-	            if (c != null) { 
-	                holder.unlockCanvasAndPost(c); 
+	            if (screen != null) {
+	                holder.unlockCanvasAndPost(screen);
 	            } 
 	        }
     	}
@@ -91,7 +93,26 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 	public void surfaceChanged(SurfaceHolder holder, int format, int width, int height) {
 		Log.d("testcanvas","surface changed");
 
-        buffer = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
+        int larger = Math.max(width, height);
+        int smaller = Math.min(width, height);
+
+        float actualRatio = (float) larger / (float) smaller;
+
+        if (actualRatio > TARGET_RATIO) { // longer
+            larger = (int) (smaller * TARGET_RATIO);
+        } else if (actualRatio < TARGET_RATIO) { // shorter
+            smaller = (int) (larger / TARGET_RATIO);
+        }
+
+        if (width > height) {
+            canvasOffsetX = (width - larger) / 2;
+            canvasOffsetY = (height - smaller) / 2;
+            buffer = Bitmap.createBitmap(larger, smaller, Bitmap.Config.ARGB_8888);
+        } else {
+            canvasOffsetX = (width - smaller) / 2;
+            canvasOffsetY = (height - larger) / 2;
+            buffer = Bitmap.createBitmap(smaller, larger, Bitmap.Config.ARGB_8888);
+        }
 
 		t = new Thread(this);
 		t.start();

@@ -46,6 +46,11 @@ public class Sprite {
 		return anim.getImage();
 	}
 
+    public void draw(Canvas c) {
+//        c.drawBitmap(anim.getImage(), null, destRect, p);
+        c.drawBitmap(anim.getImage(), destRect.left, destRect.top, null);
+    }
+
     public void draw(Canvas c, Paint p) {
 //        c.drawBitmap(anim.getImage(), null, destRect, p);
         c.drawBitmap(anim.getImage(), destRect.left, destRect.top, p);

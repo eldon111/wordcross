@@ -30,17 +30,17 @@ public class StateMainMenu implements State, Storable {
 	Sprite btnSoundOff;
 	Sprite btnAbout;
 	Sprite arcadeGear;
-	Sprite arcadeText;
+//	Sprite arcadeText;
 	Sprite freeGear;
-	Sprite freeText;
+//	Sprite freeText;
 	Sprite arcadeProp;
 	Sprite freeProp;
 	Sprite bg;
 	
 	float arcadeRotatePercent = 0;
 	float freeRotatePercent = 0;
-	float degreesPerMs = .3f;
-	float highSpeed = 2.5f; // multiply speed when prop clicked
+	float degreesPerMs = .2f;
+	float highSpeed = 3.5f; // multiply speed when prop clicked
 	
 	RectF dstRect = new RectF();
 	RectF fullScreen = new RectF();
@@ -98,8 +98,8 @@ public class StateMainMenu implements State, Storable {
 //		arcadeGear.destRect.bottom = height + (propSize * 6 / 100);
 //		arcadeGear.destRect.top = arcadeGear.destRect.bottom - propSize;
 
-        arcadeText = new Sprite(Images.getAssetImage("arcadetext.png", propSize, propSize),
-                arcadeLeft, top);
+//        arcadeText = new Sprite(Images.getAssetImage("arcadetext.png", propSize, propSize),
+//                arcadeLeft, top);
 //		arcadeText.destRect.left = 0 - (propSize * 6 / 100);
 //		arcadeText.destRect.right = arcadeText.destRect.left + propSize;
 //		arcadeText.destRect.bottom = height + (propSize * 6 / 100);
@@ -118,8 +118,8 @@ public class StateMainMenu implements State, Storable {
 //		freeGear.destRect.bottom = height + (propSize * 6 / 100);
 //		freeGear.destRect.top = freeGear.destRect.bottom - propSize;
 
-        freeText = new Sprite(Images.getAssetImage("freetext.png", propSize, propSize),
-                freeLeft, top);
+//        freeText = new Sprite(Images.getAssetImage("freetext.png", propSize, propSize),
+//                freeLeft, top);
 //		freeText.destRect.left = width - (propSize * 94 / 100);
 //		freeText.destRect.right = freeText.destRect.left + propSize;
 //		freeText.destRect.bottom = height + (propSize * 6 / 100);
@@ -211,7 +211,7 @@ public class StateMainMenu implements State, Storable {
 //		c.drawBitmap(arcadeGear.getImage(), arcadeGear.destRect.left, arcadeGear.destRect.top, p);
 //		c.drawBitmap(arcadeText.getImage(), arcadeText.destRect.left, arcadeText.destRect.top, p);
         arcadeGear.draw(c, p);
-        arcadeText.draw(c, p);
+//        arcadeText.draw(c, p);
 
 //		c.save();
 //		c.rotate(freeRotatePercent, freeProp.destRect.centerX(), freeProp.destRect.centerY());
@@ -227,7 +227,7 @@ public class StateMainMenu implements State, Storable {
 //		c.drawBitmap(freeGear.getImage(), freeGear.destRect.left, freeGear.destRect.top, p);
 //		c.drawBitmap(freeText.getImage(), freeText.destRect.left, freeText.destRect.top, p);
         freeGear.draw(c, p);
-        freeText.draw(c, p);
+//        freeText.draw(c, p);
 
 //		c.drawBitmap(btnAbout.getImage(), null, btnAbout.destRect, p);
         btnAbout.draw(c, p);

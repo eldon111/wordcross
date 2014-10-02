@@ -19,6 +19,7 @@ import android.view.MenuItem;
 public class WordCrossActivity extends Activity {
 	
 	WordCrossView view;
+    GLWordCrossView glView;
 	
 	@Override
 	public void onCreate(Bundle sis) {
@@ -42,8 +43,10 @@ public class WordCrossActivity extends Activity {
 		Log.d("puzzler", "done loading");
 		
 		view = new WordCrossView(this);
+//        glView = new GLWordCrossView(this);
 		
 		setContentView(view);
+//		setContentView(glView);
 	}
 	
 	@Override
@@ -124,7 +127,7 @@ public class WordCrossActivity extends Activity {
 		
 		Log.d("puzzler", "restore instance state");
 		
-		Storable s = (Storable) view.g;
+		Storable s = view.g;
 		if (s != null)
 			s.restore(sis);
 		/*if (sis != null)
@@ -138,7 +141,7 @@ public class WordCrossActivity extends Activity {
 		Log.d("puzzler", "save instance state");
 		Log.d("puzzler", "  " + view.g);
 		
-		Storable s = (Storable) view.g;
+		Storable s = view.g;
 		if (s != null) {
 			Log.d("puzzler", "  going to store state...");
 			s.store(outState);
@@ -150,15 +153,16 @@ public class WordCrossActivity extends Activity {
 	@Override
 	public void onBackPressed() {
 		view.onBackPressed();
-		
-		if (view.g.done)
-			finish();
+		if (view.g.done) {
+            finish();
+        }
 	}
 	
 	
 	@Override
 	protected void onResume() {
 		super.onResume();
+//        glView.onResume();
 		
 		Log.d("puzzler", "onresume");
 		
@@ -170,6 +174,7 @@ public class WordCrossActivity extends Activity {
 	@Override
 	public void onPause() {
 		super.onPause();
+//        glView.onPause();
 		
 		Log.d("puzzler", "onpause");
 		
