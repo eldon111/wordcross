@@ -129,9 +129,10 @@ public class PuzzleLoader {
 			bis.skip((long)(Math.random() * numOfPuzzles) * bytesPerPuzzle);
 			for (int i = 0; i < size; i++) {
 				int l = bis.read();
-				letters[i] = new Letter(Images.letterImages[l]);
+//				letters[i] = new Letter(Images.getLetterImage(l, 0, 0), 0, 0);
+				letters[i] = new Letter(l);
 				letters[i].letter = l;
-				Log.v("puzzler","" + letters[i]);
+//				Log.v("puzzler", "" + letters[i]);
 			}
 			bis.close();
 			is.close();

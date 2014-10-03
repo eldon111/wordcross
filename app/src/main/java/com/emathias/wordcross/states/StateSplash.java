@@ -1,55 +1,33 @@
 package com.emathias.wordcross.states;
 
-import com.emathias.wordcross.game.Sprite;
-import com.emathias.wordcross.tools.Images;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.RectF;
+import android.graphics.Matrix;
 import android.os.Bundle;
 import android.view.MotionEvent;
 
+import com.emathias.wordcross.game.Sprite;
+import com.emathias.wordcross.tools.Images;
+
 public class StateSplash implements State, Storable {
 	
-	private final int SPLASH_TIME = 3000;
+	private static final int SPLASH_TIME = 3000;
 	private int elapsedTime = 0;
 	private boolean done = false;
 	
 	private boolean initialized = false;
 	
-	private int offsetX = 0;
-	private int offsetY = 0;
-	
-	private Sprite splash = new Sprite(Images.splashImage);
-	
-	private void init(int width, int height) {
-		int larger = Math.max(width, height);
-		int smaller = Math.min(width, height);
-		int w = 0;
-		int h = 0;
-		
-		float actualRatio = (float)larger / (float)smaller;
-		float correctRatio = (800f / 480f);
-		if (actualRatio > correctRatio) { // longer
-			if (width > height) {
-				w = (int) (height * correctRatio);
-				offsetX = (width - w) / 2;
-			} else {
-				h = (int) (width * correctRatio);
-				offsetY = (height - h) / 2;
-			}
-		} else if (actualRatio < correctRatio) { // shorter
-			if (width > height) {
-				h = (int) (width / correctRatio);
-				offsetY = (height - h) / 2;
-			} else {
-				w = (int) (height / correctRatio);
-				offsetX = (width - w) / 2;
-			}
-		}
-		
-		splash.destRect.left = offsetX;
-		splash.destRect.top = offsetY;
-		splash.destRect.right = offsetX + w;
-		splash.destRect.bottom = offsetY + h;
+	private Sprite splash; // = new Sprite(Images.splashImage);
+
+    private void init(int width, int height) {
+        Bitmap b = Images.getAssetImage("splashbg.jpg", Math.max(width, height));
+        if (width > height) {
+            splash = new Sprite(b, 0, 0);
+        } else {
+            Matrix matrix = new Matrix();
+            matrix.postRotate(90, width / 2f, width / 2f);
+            splash = new Sprite(Bitmap.createBitmap(b, 0, 0, height, width, matrix, false), 0, 0);
+        }
 	}
 
 	@Override
@@ -59,17 +37,7 @@ public class StateSplash implements State, Storable {
 			initialized = true;
 		}
 		
-		if (c.getWidth() > c.getHeight()) {
-			c.drawBitmap(splash.getImage(), null, splash.destRect, null);
-		} else {
-			c.save();
-			c.rotate(90);
-			
-			RectF r = new RectF(0, -c.getWidth(), 0 + c.getHeight(), 0);
-			c.drawBitmap(splash.getImage(), null, r, null);
-			
-			c.restore();
-		}
+        splash.draw(c);
 	}
 
 	@Override

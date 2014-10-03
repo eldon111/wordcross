@@ -93,6 +93,18 @@ public class Images {
 	public static Bitmap chooseGrid;
 	public static Bitmap chooseLevel;
 	public static Bitmap lock;
+
+    public static final String[] IMAGES_GRID_SIZE = new String[4];
+    public static final String[] IMAGES_LEVELS = new String[20];
+
+    static {
+        for (int i = 0; i < IMAGES_GRID_SIZE.length; i++) {
+            IMAGES_GRID_SIZE[i] = "grid" + (i + 3) + ".png";
+        }
+        for (int i = 0; i < IMAGES_LEVELS.length; i++) {
+            IMAGES_LEVELS[i] = "level" + (i + 1) + ".png";
+        }
+    }
 	
 	/*
 	 * ads
@@ -124,6 +136,18 @@ public class Images {
 	    return bitmap;
 	}
 
+    public static Bitmap getAssetImage(String filename, int maxDimension) {
+        String path = "file:///android_asset/" + filename;
+        try {
+            return Picasso.with(App.getContext()).load(path).resize(maxDimension, maxDimension).centerInside().get();
+        } catch (IOException e) {
+            e.printStackTrace();
+            Log.e("wordcross", "error loading image: " + path);
+            return blank;
+//            return null;
+        }
+    }
+
     public static Bitmap getAssetImage(String filename, int width, int height) {
         String path = "file:///android_asset/" + filename;
         try {
@@ -131,9 +155,13 @@ public class Images {
         } catch (IOException e) {
             e.printStackTrace();
             Log.e("wordcross", "error loading image: " + path);
-//            return blank;
-            return null;
+            return blank;
+//            return null;
         }
+    }
+
+    public static Bitmap getLetterImage(int letter, int width, int height) {
+        return getAssetImage(imgResources[letter] + ".png", width, height);
     }
 	
 	public static void loadImages() {

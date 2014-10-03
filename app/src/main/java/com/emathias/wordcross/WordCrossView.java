@@ -3,6 +3,7 @@ package com.emathias.wordcross;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.os.Debug;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
@@ -64,11 +65,12 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
                 synchronized (holder) {
                     screen.drawBitmap(buffer, canvasOffsetX, canvasOffsetY, null);
                 }
-	        } catch (Exception e) {
+	        } catch (InterruptedException e) {
 	        	e.printStackTrace();
 	        } finally {
 	            if (screen != null) {
 	                holder.unlockCanvasAndPost(screen);
+                    screen = null;
 	            } 
 	        }
     	}

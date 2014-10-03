@@ -8,6 +8,7 @@ import com.emathias.wordcross.tools.Sounds;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.media.Image;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MotionEvent;
@@ -17,45 +18,53 @@ public class StateGridsizeMenu implements State, Storable {
 	String nextState = null;
 	
 	private Sprite[] grids = new Sprite[4];
-	private Sprite title = new Sprite(Images.chooseGrid);
+	private Sprite title; // = new Sprite(Images.chooseGrid);
 	private Sprite bg;
 	
-	private Paint p;
+//	private Paint p;
 	
 	private boolean initialized = false;
 	
 	private void init(int width, int height) {
-		p = new Paint();
-		p.setFilterBitmap(true);
+//		p = new Paint();
+//		p.setFilterBitmap(true);
 		
 		if (width > height) {
-			bg = new Sprite(Images.gameBackground);
-			bg.destRect = new RectF(0, 0, width, height);
-				
-			title.destRect = new RectF(width * .125f, 0, width * .875f,
-					(float) (height * .48));
+//			bg = new Sprite(Images.gameBackground);
+            bg = new Sprite(Images.getAssetImage("menubackground.jpg", width), 0, 0);
+//			bg.destRect = new RectF(0, 0, width, height);
+
+            title = new Sprite(Images.getAssetImage("choosegrid.png", width * 3 / 4), width / 8, 0);
+//			title.destRect = new RectF(width * .125f, 0, width * .875f,
+//					(float) (height * .48));
 			
-			float w = Math.min(width * .23f, height * .45f);
+			int w = (int) Math.min(width * .23f, height * .45f);
 			float x = ((width - (4 * w)) / 2);
 			float y = (height * .55f);
 			for (int i = 0; i < 4; i++) {
-				grids[i] = new Sprite(Images.gridSizeImages[i]);
-				grids[i].destRect = new RectF(x + (w * i), y, x + (w * (i + 1)), y + w);
+                grids[i] = new Sprite(Images.getAssetImage(Images.IMAGES_GRID_SIZE[i], w),
+                        x + (w * i), y);
+//				grids[i] = new Sprite(Images.gridSizeImages[i]);
+//				grids[i].destRect = new RectF(x + (w * i), y, x + (w * (i + 1)), y + w);
 			}
 		} else {
-			bg = new Sprite(Images.gameBackgroundVert);
-			bg.destRect = new RectF(0, 0, width, height);
+//			bg = new Sprite(Images.gameBackgroundVert);
+            bg = new Sprite(Images.getAssetImage("menubackgroundvert.jpg", height), 0, 0);
+//			bg.destRect = new RectF(0, 0, width, height);
 			
-			float ratio = (float) title.getImage().getHeight() / (float) title.getImage().getWidth();
-			title.destRect = new RectF(0, height * .1f, width, height * .1f + width * ratio);
+//			float ratio = (float) title.getImage().getHeight() / (float) title.getImage().getWidth();
+//			title.destRect = new RectF(0, height * .1f, width, height * .1f + width * ratio);
+            title = new Sprite(Images.getAssetImage("choosegrid.png", width), 0, height / 10);
 			
-			float w = Math.min(height * .28f, width * .40f);
+			int w = (int) Math.min(height * .28f, width * .40f);
 			float x = ((width - (2 * w)) / 2);
 			float y = (height * .40f);
 			for (int i = 0; i < 4; i++) {
-				grids[i] = new Sprite(Images.gridSizeImages[i]);
-				grids[i].destRect = new RectF(x + (w * (i % 2)), y + (w * (i / 2)),
-						x + (w * (i % 2 + 1)), y + (w * (i / 2 + 1)));
+                grids[i] = new Sprite(Images.getAssetImage(Images.IMAGES_GRID_SIZE[i], w),
+                        x + (w * (i % 2)), y + (w * (i / 2)));
+//				grids[i] = new Sprite(Images.gridSizeImages[i]);
+//				grids[i].destRect = new RectF(x + (w * (i % 2)), y + (w * (i / 2)),
+//						x + (w * (i % 2 + 1)), y + (w * (i / 2 + 1)));
 			}
 		}
 		
@@ -77,13 +86,16 @@ public class StateGridsizeMenu implements State, Storable {
 		if (!initialized) {
 			init(c.getWidth(), c.getHeight());
 		}
-		
-		c.drawBitmap(bg.getImage(), null, bg.destRect, p);
-		
-		c.drawBitmap(title.getImage(), null, title.destRect, p);
+
+        bg.draw(c);
+//		c.drawBitmap(bg.getImage(), null, bg.destRect, p);
+
+        title.draw(c);
+//		c.drawBitmap(title.getImage(), null, title.destRect, p);
 		
 		for (int i = 0; i < 4; i++) {
-			c.drawBitmap(grids[i].getImage(), null, grids[i].destRect, p);
+            grids[i].draw(c);
+//			c.drawBitmap(grids[i].getImage(), null, grids[i].destRect, p);
 		}
 	}
 

@@ -1,0 +1,424 @@
+{
+  "categories": [
+    {
+      "size": 3,
+      "levels": [
+        {
+          "levelNum": 1,
+          "removeCount": 35,
+          "symmetric": true,
+          "goldTime": 12,
+          "silverTime": 16,
+          "bronzeTime": 20
+        },
+        {
+          "levelNum": 2,
+          "removeCount": 67,
+          "symmetric": true,
+          "goldTime": 16,
+          "silverTime": 22,
+          "bronzeTime": 28
+        },
+        {
+          "levelNum": 3,
+          "removeCount": 55,
+          "symmetric": false,
+          "goldTime": 16,
+          "silverTime": 22,
+          "bronzeTime": 28
+        },
+        {
+          "levelNum": 4,
+          "removeCount": 67,
+          "symmetric": false,
+          "goldTime": 16,
+          "silverTime": 22,
+          "bronzeTime": 28
+        }
+      ]
+    },
+    {
+      "size": 4,
+      "levels": [
+        {
+          "levelNum": 1,
+          "removeCount": 50,
+          "symmetric": true,
+          "goldTime": 17,
+          "silverTime": 21,
+          "bronzeTime": 26
+        },
+        {
+          "levelNum": 2,
+          "removeCount": 57,
+          "symmetric": true,
+          "goldTime": 18,
+          "silverTime": 22,
+          "bronzeTime": 28
+        },
+        {
+          "levelNum": 3,
+          "removeCount": 63,
+          "symmetric": true,
+          "goldTime": 24,
+          "silverTime": 28,
+          "bronzeTime": 32
+        },
+        {
+          "levelNum": 4,
+          "removeCount": 69,
+          "symmetric": true,
+          "goldTime": 26,
+          "silverTime": 31,
+          "bronzeTime": 36
+        },
+        {
+          "levelNum": 5,
+          "removeCount": 75,
+          "symmetric": true,
+          "goldTime": 32,
+          "silverTime": 37,
+          "bronzeTime": 42
+        },
+        {
+          "levelNum": 6,
+          "removeCount": 50,
+          "symmetric": false,
+          "goldTime": 17,
+          "silverTime": 21,
+          "bronzeTime": 26
+        },
+        {
+          "levelNum": 7,
+          "removeCount": 57,
+          "symmetric": false,
+          "goldTime": 18,
+          "silverTime": 22,
+          "bronzeTime": 28
+        },
+        {
+          "levelNum": 8,
+          "removeCount": 63,
+          "symmetric": false,
+          "goldTime": 24,
+          "silverTime": 28,
+          "bronzeTime": 32
+        },
+        {
+          "levelNum": 9,
+          "removeCount": 69,
+          "symmetric": false,
+          "goldTime": 26,
+          "silverTime": 31,
+          "bronzeTime": 36
+        },
+        {
+          "levelNum": 10,
+          "removeCount": 75,
+          "symmetric": false,
+          "goldTime": 32,
+          "silverTime": 37,
+          "bronzeTime": 42
+        }
+      ]
+    },
+    {
+      "size": 5,
+      "levels": [
+        {
+          "levelNum": 1,
+          "removeCount": 52,
+          "symmetric": true,
+          "goldTime": 39,
+          "silverTime": 44,
+          "bronzeTime": 49
+        },
+        {
+          "levelNum": 2,
+          "removeCount": 56,
+          "symmetric": true,
+          "goldTime": 44,
+          "silverTime": 50,
+          "bronzeTime": 56
+        },
+        {
+          "levelNum": 3,
+          "removeCount": 60,
+          "symmetric": true,
+          "goldTime": 46,
+          "silverTime": 52,
+          "bronzeTime": 58
+        },
+        {
+          "levelNum": 4,
+          "removeCount": 64,
+          "symmetric": true,
+          "goldTime": 54,
+          "silverTime": 60,
+          "bronzeTime": 66
+        },
+        {
+          "levelNum": 5,
+          "removeCount": 68,
+          "symmetric": true,
+          "goldTime": 68,
+          "silverTime": 79,
+          "bronzeTime": 87
+        },
+        {
+          "levelNum": 6,
+          "removeCount": 72,
+          "symmetric": true,
+          "goldTime": 79,
+          "silverTime": 90,
+          "bronzeTime": 101
+        },
+        {
+          "levelNum": 7,
+          "removeCount": 76,
+          "symmetric": true,
+          "goldTime": 81,
+          "silverTime": 101,
+          "bronzeTime": 121
+        },
+        {
+          "levelNum": 8,
+          "removeCount": 80,
+          "symmetric": true,
+          "goldTime": 120,
+          "silverTime": 136,
+          "bronzeTime": 152
+        },
+        {
+          "levelNum": 9,
+          "removeCount": 52,
+          "symmetric": false,
+          "goldTime": 39,
+          "silverTime": 44,
+          "bronzeTime": 49
+        },
+        {
+          "levelNum": 10,
+          "removeCount": 56,
+          "symmetric": false,
+          "goldTime": 44,
+          "silverTime": 50,
+          "bronzeTime": 56
+        },
+        {
+          "levelNum": 11,
+          "removeCount": 60,
+          "symmetric": false,
+          "goldTime": 46,
+          "silverTime": 52,
+          "bronzeTime": 58
+        },
+        {
+          "levelNum": 12,
+          "removeCount": 64,
+          "symmetric": false,
+          "goldTime": 54,
+          "silverTime": 60,
+          "bronzeTime": 66
+        },
+        {
+          "levelNum": 13,
+          "removeCount": 68,
+          "symmetric": false,
+          "goldTime": 68,
+          "silverTime": 79,
+          "bronzeTime": 87
+        },
+        {
+          "levelNum": 14,
+          "removeCount": 72,
+          "symmetric": false,
+          "goldTime": 79,
+          "silverTime": 90,
+          "bronzeTime": 101
+        },
+        {
+          "levelNum": 15,
+          "removeCount": 76,
+          "symmetric": false,
+          "goldTime": 81,
+          "silverTime": 101,
+          "bronzeTime": 121
+        },
+        {
+          "levelNum": 16,
+          "removeCount": 80,
+          "symmetric": false,
+          "goldTime": 120,
+          "silverTime": 136,
+          "bronzeTime": 152
+        }
+      ]
+    },
+    {
+      "size": 6,
+      "levels": [
+        {
+          "levelNum": 1,
+          "removeCount": 52,
+          "symmetric": true,
+          "goldTime": 60,
+          "silverTime": 75,
+          "bronzeTime": 90
+        },
+        {
+          "levelNum": 2,
+          "removeCount": 56,
+          "symmetric": true,
+          "goldTime": 65,
+          "silverTime": 90,
+          "bronzeTime": 95
+        },
+        {
+          "levelNum": 3,
+          "removeCount": 60,
+          "symmetric": true,
+          "goldTime": 70,
+          "silverTime": 85,
+          "bronzeTime": 100
+        },
+        {
+          "levelNum": 4,
+          "removeCount": 64,
+          "symmetric": true,
+          "goldTime": 75,
+          "silverTime": 90,
+          "bronzeTime": 105
+        },
+        {
+          "levelNum": 5,
+          "removeCount": 68,
+          "symmetric": true,
+          "goldTime": 150,
+          "silverTime": 165,
+          "bronzeTime": 180
+        },
+        {
+          "levelNum": 6,
+          "removeCount": 72,
+          "symmetric": true,
+          "goldTime": 165,
+          "silverTime": 180,
+          "bronzeTime": 195
+        },
+        {
+          "levelNum": 7,
+          "removeCount": 76,
+          "symmetric": true,
+          "goldTime": 180,
+          "silverTime": 195,
+          "bronzeTime": 210
+        },
+        {
+          "levelNum": 8,
+          "removeCount": 80,
+          "symmetric": true,
+          "goldTime": 240,
+          "silverTime": 255,
+          "bronzeTime": 270
+        },
+        {
+          "levelNum": 9,
+          "removeCount": 52,
+          "symmetric": false,
+          "goldTime": 270,
+          "silverTime": 285,
+          "bronzeTime": 300
+        },
+        {
+          "levelNum": 10,
+          "removeCount": 72,
+          "symmetric": true,
+          "goldTime": 300,
+          "silverTime": 330,
+          "bronzeTime": 360
+        },
+        {
+          "levelNum": 11,
+          "removeCount": 76,
+          "symmetric": true,
+          "goldTime": 360,
+          "silverTime": 390,
+          "bronzeTime": 420
+        },
+        {
+          "levelNum": 12,
+          "removeCount": 80,
+          "symmetric": true,
+          "goldTime": 420,
+          "silverTime": 450,
+          "bronzeTime": 480
+        },
+        {
+          "levelNum": 13,
+          "removeCount": 52,
+          "symmetric": false,
+          "goldTime": 60,
+          "silverTime": 75,
+          "bronzeTime": 90
+        },
+        {
+          "levelNum": 14,
+          "removeCount": 56,
+          "symmetric": false,
+          "goldTime": 65,
+          "silverTime": 90,
+          "bronzeTime": 95
+        },
+        {
+          "levelNum": 15,
+          "removeCount": 60,
+          "symmetric": false,
+          "goldTime": 70,
+          "silverTime": 85,
+          "bronzeTime": 100
+        },
+        {
+          "levelNum": 16,
+          "removeCount": 64,
+          "symmetric": false,
+          "goldTime": 75,
+          "silverTime": 90,
+          "bronzeTime": 105
+        },
+        {
+          "levelNum": 17,
+          "removeCount": 68,
+          "symmetric": false,
+          "goldTime": 150,
+          "silverTime": 165,
+          "bronzeTime": 180
+        },
+        {
+          "levelNum": 18,
+          "removeCount": 72,
+          "symmetric": false,
+          "goldTime": 165,
+          "silverTime": 180,
+          "bronzeTime": 195
+        },
+        {
+          "levelNum": 19,
+          "removeCount": 76,
+          "symmetric": false,
+          "goldTime": 180,
+          "silverTime": 195,
+          "bronzeTime": 210
+        },
+        {
+          "levelNum": 20,
+          "removeCount": 80,
+          "symmetric": false,
+          "goldTime": 240,
+          "silverTime": 255,
+          "bronzeTime": 270
+        }
+      ]
+    }
+  ]
+}

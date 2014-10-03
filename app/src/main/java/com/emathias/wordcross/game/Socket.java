@@ -1,13 +1,10 @@
 package com.emathias.wordcross.game;
 
-import android.graphics.RectF;
-
 public class Socket {
 	
-	public RectF dstRect;// = new RectF();
+//	public RectF dstRect;// = new RectF();
+    public Sprite sprite;
 	
-	//public boolean fixed;
-
 	public Letter letter = null;
 	
 	public void setLetter(Letter l) {
@@ -16,10 +13,10 @@ public class Socket {
 		if (letter == null)
 			return;
 		
-		l.setTarget(dstRect.left, dstRect.top);
+		l.setTarget(sprite.destRect.left, sprite.destRect.top);
 	}
 	
 	public boolean contains(float x, float y) {
-		return dstRect.contains(x, y);
+		return sprite.contains(x, y);
 	}
 }

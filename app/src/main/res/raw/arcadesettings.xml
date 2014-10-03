@@ -2,7 +2,7 @@
 <ArcadeSettings>
 	<category size="3">
 		<level num="1">
-			<removepercent>67</removepercent>
+			<removepercent>35</removepercent>
 			<symmetric>1</symmetric>
 			<goldtime>12</goldtime>
 			<silvertime>16</silvertime>
@@ -10,11 +10,25 @@
 		</level>
 		<level num="2">
 			<removepercent>67</removepercent>
-			<symmetric>0</symmetric>
+			<symmetric>1</symmetric>
 			<goldtime>16</goldtime>
 			<silvertime>22</silvertime>
 			<bronzetime>28</bronzetime>
 		</level>
+        <level num="3">
+            <removepercent>55</removepercent>
+            <symmetric>0</symmetric>
+            <goldtime>16</goldtime>
+            <silvertime>22</silvertime>
+            <bronzetime>28</bronzetime>
+        </level>
+        <level num="4">
+            <removepercent>67</removepercent>
+            <symmetric>0</symmetric>
+            <goldtime>16</goldtime>
+            <silvertime>22</silvertime>
+            <bronzetime>28</bronzetime>
+        </level>
 	</category>
 	<category size="4">
 		<level num="1">
@@ -343,33 +357,33 @@
 			<silvertime>255</silvertime>
 			<bronzetime>270</bronzetime>
 		</level>
-		<level num="21">
-			<removepercent>52</removepercent>
-			<symmetric>0</symmetric>
-			<goldtime>270</goldtime>
-			<silvertime>285</silvertime>
-			<bronzetime>300</bronzetime>
-		</level>
-		<level num="22">
-			<removepercent>72</removepercent>
-			<symmetric>0</symmetric>
-			<goldtime>300</goldtime>
-			<silvertime>330</silvertime>
-			<bronzetime>360</bronzetime>
-		</level>
-		<level num="23">
-			<removepercent>76</removepercent>
-			<symmetric>0</symmetric>
-			<goldtime>360</goldtime>
-			<silvertime>390</silvertime>
-			<bronzetime>420</bronzetime>
-		</level>
-		<level num="24">
-			<removepercent>80</removepercent>
-			<symmetric>0</symmetric>
-			<goldtime>420</goldtime>
-			<silvertime>450</silvertime>
-			<bronzetime>480</bronzetime>
-		</level>
+		<!--<level num="21">-->
+			<!--<removepercent>52</removepercent>-->
+			<!--<symmetric>0</symmetric>-->
+			<!--<goldtime>270</goldtime>-->
+			<!--<silvertime>285</silvertime>-->
+			<!--<bronzetime>300</bronzetime>-->
+		<!--</level>-->
+		<!--<level num="22">-->
+			<!--<removepercent>72</removepercent>-->
+			<!--<symmetric>0</symmetric>-->
+			<!--<goldtime>300</goldtime>-->
+			<!--<silvertime>330</silvertime>-->
+			<!--<bronzetime>360</bronzetime>-->
+		<!--</level>-->
+		<!--<level num="23">-->
+			<!--<removepercent>76</removepercent>-->
+			<!--<symmetric>0</symmetric>-->
+			<!--<goldtime>360</goldtime>-->
+			<!--<silvertime>390</silvertime>-->
+			<!--<bronzetime>420</bronzetime>-->
+		<!--</level>-->
+		<!--<level num="24">-->
+			<!--<removepercent>80</removepercent>-->
+			<!--<symmetric>0</symmetric>-->
+			<!--<goldtime>420</goldtime>-->
+			<!--<silvertime>450</silvertime>-->
+			<!--<bronzetime>480</bronzetime>-->
+		<!--</level>-->
 	</category>
 </ArcadeSettings>
