@@ -86,11 +86,11 @@ public class Stats {
 				for (int i = 0; i < 4; i++) {
 					progress[i] = new Progress(i + 3);
 					
-					for (int j = 0; j < ArcadeSettings.getCategory(i + 3).getNumOfLevels(); j++) {
+					for (int j = 0; j < Data.arcadeLevels().getCategory(i + 3).getNumOfLevels(); j++) {
 						if (j == 0)
-							progress[i].addLevel(j + 1, false, 0);
+							progress[i].addLevel(j, false, 0);
 						else
-							progress[i].addLevel(j + 1, true, 0);
+							progress[i].addLevel(j, true, 0);
 					}
 				}
 				
@@ -139,17 +139,17 @@ public class Stats {
 		
 		public Progress(int s) {
 			size = s;
-			levels = new Level[ArcadeSettings.getCategory(size).getNumOfLevels() + 1];
+			levels = new Level[Data.arcadeLevels().getCategory(size).getNumOfLevels()];
 		}
 		
 		public Level getLevel(int levelNum) {
-			if (levelNum < 1 || levelNum >= levels.length)
+			if (levelNum < 0 || levelNum >= levels.length)
 				return null;
 			return levels[levelNum];
 		}
 		
 		public int getNumOfLevels() {
-			return levels.length - 1;
+			return levels.length;
 		}
 		
 		protected void addLevel(int num, boolean locked, int completed) {

@@ -60,18 +60,18 @@ public class PuzzleLoader {
 		// make sure proper dictionary is loaded
 		if (dictionary == null || dictionary[0].length != word.length)
 			loadDictionary(word.length);
-		
-		for (int i = 0; i < dictionary.length; i++) {
-			for (int j = 0; j < word.length; j++) {
-				// if one letter doesn't match go to next word
-				if (dictionary[i][j] != word[j])
-					break;
-				
-				// all letters have been checked and not invalidated
-				if (j == word.length - 1)
-					return true;
-			}
-		}
+
+        for (int[] aDictionary : dictionary) {
+            for (int j = 0; j < word.length; j++) {
+                // if one letter doesn't match go to next word
+                if (aDictionary[j] != word[j])
+                    break;
+
+                // all letters have been checked and not invalidated
+                if (j == word.length - 1)
+                    return true;
+            }
+        }
 		
 		// all words failed
 		return false;

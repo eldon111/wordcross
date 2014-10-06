@@ -1,31 +1,28 @@
 package com.emathias.wordcross.states;
 
-import java.io.Serializable;
-import java.util.LinkedList;
-import java.util.Queue;
-
-import com.emathias.wordcross.game.Letter;
-import com.emathias.wordcross.game.Socket;
-import com.emathias.wordcross.game.Sprite;
-import com.emathias.wordcross.tools.FreeSettings;
-import com.emathias.wordcross.tools.Images;
-import com.emathias.wordcross.tools.PuzzleListener;
-import com.emathias.wordcross.tools.PuzzleLoader;
-import com.emathias.wordcross.tools.Settings;
-import com.emathias.wordcross.tools.Sounds;
-import com.emathias.wordcross.tools.ArcadeSettings;
-import com.emathias.wordcross.tools.Stats;
-
 import android.graphics.Bitmap;
 import android.graphics.BlurMaskFilter;
 import android.graphics.BlurMaskFilter.Blur;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
 import android.graphics.Paint;
-import android.graphics.RectF;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MotionEvent;
+
+import com.emathias.wordcross.game.Letter;
+import com.emathias.wordcross.game.Socket;
+import com.emathias.wordcross.game.Sprite;
+import com.emathias.wordcross.tools.Data;
+import com.emathias.wordcross.tools.FreeSettings;
+import com.emathias.wordcross.tools.Images;
+import com.emathias.wordcross.tools.PuzzleLoader;
+import com.emathias.wordcross.tools.Sounds;
+import com.emathias.wordcross.tools.Stats;
+
+import java.io.Serializable;
+import java.util.LinkedList;
+import java.util.Queue;
 
 public class StatePlaying implements State, Serializable, Storable {
 	private static final long serialVersionUID = -642666962407791884L;
@@ -53,8 +50,6 @@ public class StatePlaying implements State, Serializable, Storable {
 	public Socket[][] puzzle;
 	public Socket[][] cache;
 	public Letter[] letters;
-	
-	private transient PuzzleListener listener;
 	
 	// these are for moving cells from one place to another
 	private Socket source;
@@ -445,8 +440,8 @@ public class StatePlaying implements State, Serializable, Storable {
 		/*
 		 * grab puzzle settings
 		 */
-		puzzleSize = Settings.puzzleSize;
-		removePercent = Settings.removePercent;
+		puzzleSize = Data.puzzleSize;
+		removePercent = Data.removePercent;
 		
 		// this seems to be a good standard
 		cacheWidth = puzzleSize - 1;
@@ -494,7 +489,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		if (state == STATE_NEW) {
 			
 			// load a random puzzle from file and input it into 'letters'
-			PuzzleLoader.loadPuzzle(letters, Settings.symmetric);
+			PuzzleLoader.loadPuzzle(letters, Data.symmetric);
 			
 			Log.d("puzzler","puzzle loaded from file.");
 			
@@ -531,7 +526,7 @@ public class StatePlaying implements State, Serializable, Storable {
 			Stats.resetGameMoves();
 			Stats.addGamePlayed();
 			
-			bt = Stats.getProgress(puzzleSize).getLevel(Settings.currentLevel).getBestTime();
+			bt = Stats.getProgress(puzzleSize).getLevel(Data.currentLevel).getBestTime();
 			
 			/*if (name.equals("StateArcade") && !adDisplayed) {
 				adDisplayed = true;
@@ -549,7 +544,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		
 		//state = STATE_PLAYING;		
 		
-		if (Settings.soundOn) {
+		if (Data.soundOn) {
 			Sounds.playPuzzleStart();
 			Sounds.startGameplayMusic();
 		}
@@ -769,6 +764,8 @@ public class StatePlaying implements State, Serializable, Storable {
 			return;
 		if (!initialized) {
 			setScreenSize(c.getWidth(), c.getHeight());
+//            long t = System.currentTimeMillis();
+//            Log.d("wordcross", "load time: " + (System.currentTimeMillis() - t));
 			if (puzzle == null || state == STATE_NEW) {
 				initSockets();
 			}
@@ -901,7 +898,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		// draw symmetric indicator
 		//c.drawRect(puzzleX + 50, 0, puzzleX + 240, 20, blackPaint);
 //		c.drawBitmap(symmetricHolder.getImage(), null, symmetricHolder.destRect, letterPaint);
-		if (Settings.symmetric)
+		if (Data.symmetric)
 			c.drawText("Symmetric", symmetricTextX, symmetricTextY, whitePaint);
 		else
 			c.drawText("Non-Symmetric", symmetricTextX, symmetricTextY, whitePaint);
@@ -943,7 +940,7 @@ public class StatePlaying implements State, Serializable, Storable {
 					statsHolder.destRect.top + timerTextSize * 11 / 2, finishPaint);
 			
 			if (name.equals("StateArcade")) {
-				if ((seconds + (minutes * 60)) <= ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(Settings.currentLevel).goldTime) {
+				if ((seconds + (minutes * 60)) <= Data.arcadeLevels().getCategory(Data.puzzleSize).getLevel(Data.currentLevel).goldTime) {
                     medalGold.draw(c);
 //					c.drawBitmap(medalGold.getImage(), null, medalGold.destRect, letterPaint);
 					//long bt = Stats.getProgress(puzzleSize).getLevel(Settings.currentLevel).getBestTime();
@@ -960,10 +957,10 @@ public class StatePlaying implements State, Serializable, Storable {
 								statsHolder.destRect.left + timerTextSize * 2,
 								statsHolder.destRect.top + timerTextSize * 18 / 2, finishPaint);
 					}
-				} else if ((seconds + (minutes * 60)) <= ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(Settings.currentLevel).silverTime) {
+				} else if ((seconds + (minutes * 60)) <= Data.arcadeLevels().getCategory(Data.puzzleSize).getLevel(Data.currentLevel).silverTime) {
                     medalSilver.draw(c);
 //					c.drawBitmap(medalSilver.getImage(), null, medalSilver.destRect, letterPaint);
-					long gt = ArcadeSettings.getCategory(puzzleSize).getLevel(Settings.currentLevel).goldTime;
+					long gt = Data.arcadeLevels().getCategory(puzzleSize).getLevel(Data.currentLevel).goldTime;
 					String gts = "" + (gt / 60) + ":" + (gt % 60);
 					c.drawText("Time for",
 							statsHolder.destRect.left + timerTextSize * 2,
@@ -974,7 +971,7 @@ public class StatePlaying implements State, Serializable, Storable {
 				} else {
                     medalBronze.draw(c);
 //					c.drawBitmap(medalBronze.getImage(), null, medalBronze.destRect, letterPaint);
-					long st = ArcadeSettings.getCategory(puzzleSize).getLevel(Settings.currentLevel).silverTime;
+					long st = Data.arcadeLevels().getCategory(puzzleSize).getLevel(Data.currentLevel).silverTime;
 					String sts = "" + (st / 60) + ":" + (st % 60);
 					c.drawText("Time for",
 							statsHolder.destRect.left + timerTextSize * 2,
@@ -1035,16 +1032,16 @@ public class StatePlaying implements State, Serializable, Storable {
 		if (state == STATE_FINISHING) {
 			if (event.getAction() == MotionEvent.ACTION_DOWN) {
 				if (completeNext.contains(x, y)) {
-					if (Settings.soundOn) {
+					if (Data.soundOn) {
 						Sounds.playButton();
 					}
 					
 					// if this is freeplay, choose new random settings and
 					// start new puzzle
 					if (name.equals("StateFree")) {
-						Settings.puzzleSize = FreeSettings.getPuzzleSize();
-						Settings.removePercent = FreeSettings.getRemovePercent();
-						Settings.symmetric = FreeSettings.getSymmetric();
+						Data.puzzleSize = FreeSettings.getPuzzleSize();
+						Data.removePercent = FreeSettings.getRemovePercent();
+						Data.symmetric = FreeSettings.getSymmetric();
 						
 						//state = STATE_NEW;
 						//initialized = false;
@@ -1053,7 +1050,7 @@ public class StatePlaying implements State, Serializable, Storable {
 						state = STATE_COMPLETE;
 					}
 				} else if (completeMenu.contains(x, y)) {
-					if (Settings.soundOn) {
+					if (Data.soundOn) {
 						Sounds.playButton();
 					}
 					if (name.equals("StateArcade")) {
@@ -1086,7 +1083,7 @@ public class StatePlaying implements State, Serializable, Storable {
 			if (touched == null) {
 				// this means an error sound should be played
 				if (source != null) {
-					if (Settings.soundOn)
+					if (Data.soundOn)
 						Sounds.playTileError();
 				}
 				
@@ -1104,7 +1101,7 @@ public class StatePlaying implements State, Serializable, Storable {
 					dragOffsetY = (source.sprite.destRect.top - y);
 					Log.v("puzzler","source set");
 					
-					if (Settings.soundOn)
+					if (Data.soundOn)
 						Sounds.playTileSelect();
 				}
 			} else {
@@ -1114,7 +1111,7 @@ public class StatePlaying implements State, Serializable, Storable {
 				Socket t = target;
 				source = target = null;
 				
-				if (Settings.soundOn)
+				if (Data.soundOn)
 					Sounds.playTileDrop();
 				
 				swapLetters(s, t);
@@ -1150,7 +1147,7 @@ public class StatePlaying implements State, Serializable, Storable {
 			source.letter.isMoving = false;
 			
 			if (source == null || source.letter == null) {
-				if (Settings.soundOn)
+				if (Data.soundOn)
 					Sounds.playTileError();
 				
 				return;
@@ -1164,12 +1161,12 @@ public class StatePlaying implements State, Serializable, Storable {
 				source.setLetter(source.letter);
 				source = target = null;
 				
-				if (Settings.soundOn)
+				if (Data.soundOn)
 					Sounds.playTileError();
 			} else {
 				target = touched;
 				
-				if (Settings.soundOn)
+				if (Data.soundOn)
 					Sounds.playTileDrop();
 				
 				swapLetters(source, target);
@@ -1322,16 +1319,13 @@ public class StatePlaying implements State, Serializable, Storable {
 			
 			Sounds.stopLoopingMusic();
 			
-			if (Settings.soundOn) {	
+			if (Data.soundOn) {
 				Sounds.playPuzzleComplete();
 			}
 			
-			if (listener != null)
-				listener.onPuzzleSolved();
-			
 			if (getName().equals("StateArcade")) {
-				int s = Settings.puzzleSize;
-				int l = Settings.currentLevel;
+				int s = Data.puzzleSize;
+				int l = Data.currentLevel;
 				long t = minutes * 60 + seconds;
 				Stats.getProgress(s).getLevel(l).completeNewPuzzle();
 				
@@ -1341,7 +1335,7 @@ public class StatePlaying implements State, Serializable, Storable {
 				}
 				
 				if (Stats.getProgress(s).getLevel(l).isLevelComplete()) {
-					if (l < ArcadeSettings.getCategory(s).numOfLevels) {
+					if (l < Data.arcadeLevels().getCategory(s).getNumOfLevels()) {
 						Stats.getProgress(s).getLevel(++l).setLocked(false);
 					}
 				}
@@ -1412,7 +1406,7 @@ public class StatePlaying implements State, Serializable, Storable {
             }
         }
 		
-		if (Settings.soundOn)
+		if (Data.soundOn)
 			Sounds.startGameplayMusic();
 		
 		skipLetterUpdate = false;

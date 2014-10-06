@@ -20,8 +20,7 @@ public class Sounds {
 	private static Context context;
 	
 	private static MediaPlayer mp;
-	//private static Context context;
-	
+
 	public static final int TILE_SELECT = 0;
 	public static final int TILE_DROP = 1;
 	public static final int TILE_ERROR = 2;
@@ -38,7 +37,7 @@ public class Sounds {
 		Sounds.context = App.getContext();
 		
 		soundPool = new SoundPool(4, AudioManager.STREAM_MUSIC, 0);
-	    soundPoolMap = new HashMap<Integer, Integer>();
+	    soundPoolMap = new HashMap<>();
 	    //streamIDs = new HashMap<Integer, Integer>();
 	    audioManager = (AudioManager)App.getContext().getSystemService(Context.AUDIO_SERVICE);
 	}
@@ -201,10 +200,6 @@ public class Sounds {
 	}
 	
 	public static boolean isMusicPlaying() {
-		if (mp != null) {
-			return mp.isPlaying();
-		} else {
-			return false;
-		}
+        return mp != null && mp.isPlaying();
 	}
 }

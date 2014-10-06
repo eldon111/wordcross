@@ -2,13 +2,10 @@ package com.emathias.wordcross.states;
 
 import com.emathias.wordcross.game.Sprite;
 import com.emathias.wordcross.tools.Images;
-import com.emathias.wordcross.tools.Settings;
+import com.emathias.wordcross.tools.Data;
 import com.emathias.wordcross.tools.Sounds;
 
 import android.graphics.Canvas;
-import android.graphics.Paint;
-import android.graphics.RectF;
-import android.media.Image;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MotionEvent;
@@ -115,11 +112,12 @@ public class StateGridsizeMenu implements State, Storable {
 		if (event.getAction() == MotionEvent.ACTION_DOWN) {
 			for (int i = 0; i < 4; i++) {
 				if (grids[i].contains(event.getX(), event.getY())) {
-					if (Settings.soundOn) {
+					if (Data.soundOn) {
 						Sounds.playButton();
 					}
-					Settings.puzzleSize = i + 3;
+					Data.puzzleSize = i + 3;
 					nextState = "StateLevelMenu";
+                    return;
 				}
 			}
 		}
@@ -139,7 +137,7 @@ public class StateGridsizeMenu implements State, Storable {
 	public void start() {
 		nextState = null;
 		
-		if (!Sounds.isMusicPlaying() && Settings.soundOn) {
+		if (!Sounds.isMusicPlaying() && Data.soundOn) {
 			Sounds.startThemeMusic();
 		}
 	}

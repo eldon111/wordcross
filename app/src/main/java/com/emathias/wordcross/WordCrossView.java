@@ -28,9 +28,9 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 	
 	public WordCrossView(Context context) {
 		super(context);
-		
+
 		if (g == null) {
-            g = new Game(0, 0, context);
+            g = new Game();
         }
 		
 		holder = getHolder();

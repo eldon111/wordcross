@@ -5,13 +5,11 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashMap;
 
-import android.content.Context;
 import android.graphics.Canvas;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MotionEvent;
 
-import com.emathias.wordcross.App;
 import com.emathias.wordcross.states.State;
 import com.emathias.wordcross.states.StateGridsizeMenu;
 import com.emathias.wordcross.states.StateLevelMenu;
@@ -20,7 +18,7 @@ import com.emathias.wordcross.states.StatePlaying;
 import com.emathias.wordcross.states.StateSplash;
 import com.emathias.wordcross.states.Storable;
 import com.emathias.wordcross.tools.FreeSettings;
-import com.emathias.wordcross.tools.Settings;
+import com.emathias.wordcross.tools.Data;
 import com.emathias.wordcross.tools.Sounds;
 
 public class Game implements Serializable, Storable {
@@ -33,8 +31,7 @@ public class Game implements Serializable, Storable {
 	
 	public boolean done = false;
 	
-	public Game(int width, int height, Context context) {
-		
+	public Game() {
 		states.put("StateSplash", new StateSplash());
 		states.put("StateMainMenu", new StateMainMenu());
 		states.put("StateGridsizeMenu", new StateGridsizeMenu());
@@ -43,14 +40,9 @@ public class Game implements Serializable, Storable {
 		states.put("StateFree", new StatePlaying("StateFree"));
 		states.put("StateArcade", new StatePlaying("StateArcade"));
 		//states.put("StateFreeSettings", new StateFreeSettings());
-		//states.put("StateAds", new StateAds(context));
-		
+
 		//state = new StateMainMenu();
 		setState("StateSplash");
-	}
-	
-	public Game() {
-		this(0, 0, App.getContext());
 	}
 	
 	public void onBackPressed() {
@@ -65,9 +57,9 @@ public class Game implements Serializable, Storable {
 		if (state.getName().equals("StateFree")) {
 			StatePlaying sp = (StatePlaying)state;
 			
-			Settings.puzzleSize = FreeSettings.getPuzzleSize();
-			Settings.removePercent = FreeSettings.getRemovePercent();
-			Settings.symmetric = FreeSettings.getSymmetric();
+			Data.puzzleSize = FreeSettings.getPuzzleSize();
+			Data.removePercent = FreeSettings.getRemovePercent();
+			Data.symmetric = FreeSettings.getSymmetric();
 			
 			sp.start();
 		}
@@ -135,16 +127,15 @@ public class Game implements Serializable, Storable {
 	public void setState(String nextState) {
 		Log.d("puzzler", "setting new state...");
 		if (state != null) {
-			Log.d("puzzler", "stopping"+state+"...");
+			Log.d("puzzler", "stopping" + state + "...");
 			state.stop(); //cleanup after current state
 			//stateList.push(state.getName());
 		}
 		
 		state = states.get(nextState);
-		
-		Log.d("puzzler", "starting" + state + "...");
-		
+
 		if (state != null) {
+		    Log.d("puzzler", "starting" + state + "...");
 			stateList.push(nextState);
 			state.start();
 		}

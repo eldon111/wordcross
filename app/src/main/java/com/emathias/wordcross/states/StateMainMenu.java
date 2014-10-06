@@ -4,11 +4,7 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Matrix;
-import android.graphics.Paint;
-import android.graphics.RectF;
 import android.os.Bundle;
-import android.os.SystemClock;
-import android.util.Log;
 import android.view.MotionEvent;
 
 import com.emathias.wordcross.AboutActivity;
@@ -16,7 +12,9 @@ import com.emathias.wordcross.App;
 import com.emathias.wordcross.game.Sprite;
 import com.emathias.wordcross.tools.FreeSettings;
 import com.emathias.wordcross.tools.Images;
-import com.emathias.wordcross.tools.Settings;
+import com.emathias.wordcross.tools.Keys;
+import com.emathias.wordcross.tools.Prefs;
+import com.emathias.wordcross.tools.Data;
 import com.emathias.wordcross.tools.Sounds;
 
 public class StateMainMenu implements State, Storable {
@@ -30,9 +28,7 @@ public class StateMainMenu implements State, Storable {
 	Sprite btnSoundOff;
 	Sprite btnAbout;
 	Sprite arcadeGear;
-//	Sprite arcadeText;
 	Sprite freeGear;
-//	Sprite freeText;
 	Sprite arcadeProp;
 	Sprite freeProp;
 	Sprite bg;
@@ -42,16 +38,12 @@ public class StateMainMenu implements State, Storable {
 	float degreesPerMs = .2f;
 	float highSpeed = 3.5f; // multiply speed when prop clicked
 	
-	RectF dstRect = new RectF();
-	RectF fullScreen = new RectF();
-	
-	Paint p;
-
     Matrix matrix = new Matrix();
 	
 	private boolean arcadeClicked = false;
 	private boolean freeClicked = false;
 	private boolean done = false;
+    private boolean soundOn = true;
 	private String newState = "";
 	
 	private void init(int width, int height) {		
@@ -178,10 +170,6 @@ public class StateMainMenu implements State, Storable {
 //		bg.destRect.right = width;
 //		bg.destRect.bottom = height;
 		
-		p = new Paint();
-		p.setFilterBitmap(true);
-        p = null;
-		
 		initialized = true;
 	}
 
@@ -192,7 +180,7 @@ public class StateMainMenu implements State, Storable {
 		}
 		
 //		c.drawBitmap(bg.getImage(), 0, 0, p);
-        bg.draw(c, p);
+        bg.draw(c);
 
 //        long t = SystemClock.currentThreadTimeMillis();
 //		c.save();
@@ -202,7 +190,7 @@ public class StateMainMenu implements State, Storable {
         matrix.reset();
         arcadeProp.rotateAtCenter(matrix, arcadeRotatePercent);
 //        matrix.postRotate(arcadeRotatePercent);
-        arcadeProp.draw(c, matrix, p);
+        arcadeProp.draw(c, matrix, null);
 //        Log.d("wordcross", "elapsed time: " + (SystemClock.currentThreadTimeMillis() - t));
 
 //		c.drawBitmap(arcadeProp.getImage(), null, arcadeProp.destRect, p);
@@ -210,7 +198,7 @@ public class StateMainMenu implements State, Storable {
 //		c.drawBitmap(arcadeText.getImage(), null, arcadeText.destRect, p);
 //		c.drawBitmap(arcadeGear.getImage(), arcadeGear.destRect.left, arcadeGear.destRect.top, p);
 //		c.drawBitmap(arcadeText.getImage(), arcadeText.destRect.left, arcadeText.destRect.top, p);
-        arcadeGear.draw(c, p);
+        arcadeGear.draw(c);
 //        arcadeText.draw(c, p);
 
 //		c.save();
@@ -219,25 +207,25 @@ public class StateMainMenu implements State, Storable {
 //		c.restore();
         matrix.reset();
         freeProp.rotateAtCenter(matrix, freeRotatePercent);
-        freeProp.draw(c, matrix, p);
+        freeProp.draw(c, matrix, null);
 
 //		c.drawBitmap(freeProp.getImage(), null, freeProp.destRect, p);
 //		c.drawBitmap(freeGear.getImage(), null, freeGear.destRect, p);
 //		c.drawBitmap(freeText.getImage(), null, freeText.destRect, p);
 //		c.drawBitmap(freeGear.getImage(), freeGear.destRect.left, freeGear.destRect.top, p);
 //		c.drawBitmap(freeText.getImage(), freeText.destRect.left, freeText.destRect.top, p);
-        freeGear.draw(c, p);
+        freeGear.draw(c);
 //        freeText.draw(c, p);
 
 //		c.drawBitmap(btnAbout.getImage(), null, btnAbout.destRect, p);
-        btnAbout.draw(c, p);
+        btnAbout.draw(c);
 		
-		if (Settings.soundOn) {
+		if (soundOn) {
 //			c.drawBitmap(btnSoundOn.getImage(), null, btnSoundOff.destRect, p);
-            btnSoundOn.draw(c, p);
+            btnSoundOn.draw(c);
 		} else {
 //			c.drawBitmap(btnSoundOff.getImage(), null, btnSoundOn.destRect, p);
-            btnSoundOff.draw(c, p);
+            btnSoundOff.draw(c);
 		}
 	}
 
@@ -275,6 +263,8 @@ public class StateMainMenu implements State, Storable {
 	@Override
 	public void onTouch(MotionEvent event) {
 		if (event.getAction() == MotionEvent.ACTION_DOWN) {
+//            boolean soundOn = Prefs.getBoolean(Keys.SOUND_ON);
+
 			// only allow one button to be clicked
 			if (arcadeClicked || freeClicked)
 				return;
@@ -286,9 +276,9 @@ public class StateMainMenu implements State, Storable {
 			}
 			
 			if (btnSoundOn.contains(event.getX(), event.getY())) {
-				Settings.soundOn = !Settings.soundOn;
-				
-				if (Settings.soundOn) {
+                Prefs.putBoolean(Keys.SOUND_ON, !soundOn);
+
+				if (soundOn) {
 					Sounds.startThemeMusic();
 				} else {
 					Sounds.stopLoopingMusic();
@@ -300,7 +290,7 @@ public class StateMainMenu implements State, Storable {
 				//arcadeProp.animate = !arcadeProp.animate;
 				arcadeProp.setAnimationSpeed(.8f);
 				
-				if (Settings.soundOn) {
+				if (soundOn) {
 					Sounds.playStartButton();
 				}
 				
@@ -331,13 +321,13 @@ public class StateMainMenu implements State, Storable {
 				//freeProp.animate = !freeProp.animate;
 				freeProp.setAnimationSpeed(.8f);
 				
-				if (Settings.soundOn) {
+				if (soundOn) {
 					Sounds.playStartButton();
 				}
 				
-				Settings.puzzleSize = FreeSettings.getPuzzleSize();
-				Settings.removePercent = FreeSettings.getRemovePercent();
-				Settings.symmetric = FreeSettings.getSymmetric();
+				Data.puzzleSize = FreeSettings.getPuzzleSize();
+				Data.removePercent = FreeSettings.getRemovePercent();
+				Data.symmetric = FreeSettings.getSymmetric();
 				
 				/*
 				 * separate thread to keep prop turning until after
@@ -372,8 +362,9 @@ public class StateMainMenu implements State, Storable {
 		initialized = false;
 		arcadeClicked = false;
 		freeClicked = false;
+        soundOn = Prefs.getBoolean(Keys.SOUND_ON);
 		
-		if (!Sounds.isMusicPlaying() && Settings.soundOn) {
+		if (!Sounds.isMusicPlaying() && soundOn) {
 			Sounds.startThemeMusic();
 		}
 	}

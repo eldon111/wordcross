@@ -137,7 +137,7 @@ public class FreeSettings {
 		
 		int count = 0;
 		for (int i = 0; i < 4; i++) {
-			if (puzzleSize[i] == true)
+			if (puzzleSize[i])
 				count++;
 		}
 		if (count == 0)
@@ -165,7 +165,7 @@ public class FreeSettings {
 	
 	public static void disableSymmetric() {
 		symmetric = false;
-		
+
 		if (!symmetric && !asymmetric)
 			symmetric = true;
 		
@@ -182,7 +182,7 @@ public class FreeSettings {
 	}
 	
 	public static int getPuzzleSize() {
-		LinkedList<Integer> l = new LinkedList<Integer>();
+		LinkedList<Integer> l = new LinkedList<>();
 		for (int i = 0; i < 4; i++) {
 			if (puzzleSize[i])
 				l.add(i + 3);
@@ -191,7 +191,7 @@ public class FreeSettings {
 	}
 	
 	public static int getRemovePercent() {
-		LinkedList<Integer> l = new LinkedList<Integer>();
+		LinkedList<Integer> l = new LinkedList<>();
 		for (int i = 0; i < 3; i++) {
 			if (difficulty[i])
 				l.add(i);
@@ -208,7 +208,7 @@ public class FreeSettings {
 	}
 	
 	public static boolean getSymmetric() {
-		LinkedList<Integer> l = new LinkedList<Integer>();
+		LinkedList<Integer> l = new LinkedList<>();
 		if (symmetric)
 			l.add(0);
 		if (asymmetric)

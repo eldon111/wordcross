@@ -1,9 +1,9 @@
 package com.emathias.wordcross.states;
 
 import com.emathias.wordcross.game.Sprite;
-import com.emathias.wordcross.tools.ArcadeSettings;
+import com.emathias.wordcross.tools.ArcadeLevels;
+import com.emathias.wordcross.tools.Data;
 import com.emathias.wordcross.tools.Images;
-import com.emathias.wordcross.tools.Settings;
 import com.emathias.wordcross.tools.Sounds;
 import com.emathias.wordcross.tools.Stats;
 
@@ -34,8 +34,8 @@ public class StateLevelMenu implements State, Storable {
 	private boolean buttonPressed = false;
 	
 	private void init(int width, int height) {
-		levels = new Sprite[ArcadeSettings.getCategory(Settings.puzzleSize).numOfLevels];
-		timeMedals = new Sprite[ArcadeSettings.getCategory(Settings.puzzleSize).numOfLevels];
+		levels = new Sprite[Data.arcadeLevels().getCategory(Data.puzzleSize).getNumOfLevels()];
+		timeMedals = new Sprite[Data.arcadeLevels().getCategory(Data.puzzleSize).getNumOfLevels()];
 		
 		int numCols;
 		int numRows;
@@ -100,14 +100,14 @@ public class StateLevelMenu implements State, Storable {
                     float iconX = x + (j * iconWidth) + (2 * medalWidth);
                     float iconY = y + (i * iconWidth) + (2 * medalWidth);
 					
-					long t = Stats.getProgress(Settings.puzzleSize).getLevel(l + 1).getBestTime();
-					if (Stats.getProgress(Settings.puzzleSize).getLevel(l + 1).isLocked()) {
+					long t = Stats.getProgress(Data.puzzleSize).getLevel(l).getBestTime();
+					if (Stats.getProgress(Data.puzzleSize).getLevel(l).isLocked()) {
 						timeMedals[l] = new Sprite(imgLock, iconX, iconY);
 					} else if (t == 0) {
 						timeMedals[l] = new Sprite(imgBlank, iconX, iconY);
-					} else if (t <= ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(l + 1).goldTime) {
+					} else if (t <= Data.arcadeLevels().getCategory(Data.puzzleSize).getLevel(l).goldTime) {
 						timeMedals[l] = new Sprite(imgMedalGold, iconX, iconY);
-					} else if (t <= ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(l + 1).silverTime) {
+					} else if (t <= Data.arcadeLevels().getCategory(Data.puzzleSize).getLevel(l).silverTime) {
 						timeMedals[l] = new Sprite(imgMedalSilver, iconX, iconY);
 					} else {
 						timeMedals[l] = new Sprite(imgMedalBronze, iconX, iconY);
@@ -159,10 +159,10 @@ public class StateLevelMenu implements State, Storable {
 //		c.drawBitmap(title.getImage(), null, title.destRect, null);
         title.draw(c);
 		
-		Stats.Progress stat = Stats.getProgress(Settings.puzzleSize);
+		Stats.Progress stat = Stats.getProgress(Data.puzzleSize);
 		
 		for (int i = 0; i < levels.length; i++) {
-			if (stat.getLevel(i + 1).isLocked()) {
+			if (stat.getLevel(i).isLocked()) {
 //				c.drawBitmap(levels[i].getImage(), null, levels[i].destRect, translucentPaint);
                 levels[i].draw(c, translucentPaint);
 			} else {
@@ -170,7 +170,7 @@ public class StateLevelMenu implements State, Storable {
                 levels[i].draw(c);
 				c.drawText("Best Time:", levels[i].destRect.left + (buttonWidth * 2 / 3),
 						levels[i].destRect.bottom - (buttonWidth / 4), textPaint);
-				long time = stat.getLevel(i + 1).getBestTime();
+				long time = stat.getLevel(i).getBestTime();
 				c.drawText(""+(time / 60) + ":" + (time % 60 < 10 ? "0" + (time % 60) : (time % 60)),
 						levels[i].destRect.left + (buttonWidth * 2 / 3),
 						levels[i].destRect.bottom - (buttonWidth / 9), textPaint);
@@ -196,21 +196,21 @@ public class StateLevelMenu implements State, Storable {
 		if (event.getAction() == MotionEvent.ACTION_DOWN) {
 			for (int i = 0; i < levels.length; i++) {
 				if (levels[i].contains(event.getX(), event.getY())) {
-					Stats.Progress stat = Stats.getProgress(Settings.puzzleSize);
+					Stats.Progress stat = Stats.getProgress(Data.puzzleSize);
 					
-					if (stat.getLevel(i + 1).isLocked()) {
+					if (stat.getLevel(i).isLocked()) {
 						return;
 					}
 					
-					ArcadeSettings.Level l = ArcadeSettings.getCategory(Settings.puzzleSize).getLevel(i + 1);
+					ArcadeLevels.Level l = Data.arcadeLevels().getCategory(Data.puzzleSize).getLevel(i);
 					
-					Settings.removePercent = l.removePercent;
-					Settings.symmetric = l.symmetric;
-					Settings.currentLevel = i + 1;
+					Data.removePercent = l.removePercent;
+					Data.symmetric = l.symmetric;
+					Data.currentLevel = i;
 					
 					buttonPressed = true;
 					
-					if (Settings.soundOn) {
+					if (Data.soundOn) {
 						Sounds.playButton();
 					}
 					
@@ -218,19 +218,19 @@ public class StateLevelMenu implements State, Storable {
 //					myIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 //					App.getContext().startActivity(myIntent);
 					
-					new Thread() {
-						public void run() {
-							try {
-								Thread.sleep(2000);
-							} catch (InterruptedException e) {
-								e.printStackTrace();
-							}
-							
+//					new Thread() {
+//						public void run() {
+//							try {
+//								Thread.sleep(2000);
+//							} catch (InterruptedException e) {
+//								e.printStackTrace();
+//							}
+//
 							nextState = "StateArcade";
-						}
-					}.start();
+//						}
+//					}.start();
 					
-					return;
+//					return;
 				}
 			}
 		}
@@ -252,7 +252,7 @@ public class StateLevelMenu implements State, Storable {
 		initialized = false;
 		buttonPressed = false;
 		
-		if (!Sounds.isMusicPlaying() && Settings.soundOn) {
+		if (!Sounds.isMusicPlaying() && Data.soundOn) {
 			Sounds.startThemeMusic();
 		}
 	}

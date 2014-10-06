@@ -27,7 +27,7 @@ public class GLWordCrossView extends GLSurfaceView {
         super(context);
 
         if (g == null) {
-            g = new Game(0, 0, context);
+            g = new Game();
         }
 
 //        holder = getHolder();

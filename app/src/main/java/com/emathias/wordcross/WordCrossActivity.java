@@ -1,10 +1,8 @@
 package com.emathias.wordcross;
 
 import com.emathias.wordcross.states.Storable;
-import com.emathias.wordcross.tools.ArcadeSettings;
 import com.emathias.wordcross.tools.FreeSettings;
-import com.emathias.wordcross.tools.Images;
-import com.emathias.wordcross.tools.Settings;
+import com.emathias.wordcross.tools.Data;
 import com.emathias.wordcross.tools.Sounds;
 import com.emathias.wordcross.tools.Stats;
 
@@ -27,8 +25,8 @@ public class WordCrossActivity extends Activity {
 		
 		Log.d("puzzler", "begin loading");
 		
-		if (!Images.loaded)
-			Images.loadImages();
+//		if (!Images.loaded)
+//			Images.loadImages();
 		
 		if (!Sounds.loaded) {
 			Sounds.init();
@@ -36,10 +34,28 @@ public class WordCrossActivity extends Activity {
 		}
 		
 		Stats.loadProgress();
-		Settings.loadSettings();
-		ArcadeSettings.loadSettings();
+		Data.loadSettings();
+//        Settings.loadArcadeLevels();
+//		ArcadeSettings.loadSettings();
+//        JsonReader reader = new JsonReader(new InputStreamReader(getResources().openRawResource(R.raw.arcadelevels)));
+//        InputStreamReader reader = new InputStreamReader(getResources().openRawResource(R.raw.arcadelevels));
+//        BufferedReader reader = new BufferedReader(new InputStreamReader(getResources().openRawResource(R.raw.arcadelevels)));
+//        char[] json = new char[11000];
+//        CharBuffer buf = CharBuffer.wrap(json);
+//        try {
+//            reader.read(buf);
+//        } catch (IOException e) {
+//            e.printStackTrace();
+//        }
+//        buf.reset();
+//        ArcadeSettings settings = (new Gson()).fromJson(new InputStreamReader(getResources().openRawResource(R.raw.arcadelevels)), ArcadeSettings.class);
+//        buf.rewind();
+//        buf.flip();
+//        String str = buf.toString();
+//        Log.d("wordcross", buf.toString());
+//        Settings.arcadeLevels = (new Gson()).fromJson(new InputStreamReader(getResources().openRawResource(R.raw.arcadelevels)), ArcadeLevels.class);
 		FreeSettings.loadSettings();
-		
+
 		Log.d("puzzler", "done loading");
 		
 		view = new WordCrossView(this);
@@ -62,11 +78,11 @@ public class WordCrossActivity extends Activity {
 		
 		switch(item.getItemId()) {
 		case R.id.mSoundOn :
-			Settings.soundOn = true;
+			Data.soundOn = true;
 			view.g.startMusic();
 			break;
 		case R.id.mSoundOff :
-			Settings.soundOn = false;
+			Data.soundOn = false;
 			Sounds.stopLoopingMusic();
 			break;
 		case R.id.mResetPuzzle :
@@ -96,7 +112,7 @@ public class WordCrossActivity extends Activity {
 	@Override
 	public boolean onPrepareOptionsMenu(Menu menu) {
 	    
-	    if (Settings.soundOn) {
+	    if (Data.soundOn) {
 	    	menu.findItem(R.id.mSoundOn).setVisible(false);
 	    	menu.findItem(R.id.mSoundOff).setVisible(true);
 	    } else {
@@ -128,8 +144,9 @@ public class WordCrossActivity extends Activity {
 		Log.d("puzzler", "restore instance state");
 		
 		Storable s = view.g;
-		if (s != null)
-			s.restore(sis);
+		if (s != null) {
+            s.restore(sis);
+        }
 		/*if (sis != null)
 			view.g = (Game) sis.getSerializable("game");*/
 	}
@@ -166,7 +183,7 @@ public class WordCrossActivity extends Activity {
 		
 		Log.d("puzzler", "onresume");
 		
-		if (Settings.soundOn) {
+		if (Data.soundOn) {
 			Sounds.restartMusic();
 		}
 	}
@@ -178,7 +195,7 @@ public class WordCrossActivity extends Activity {
 		
 		Log.d("puzzler", "onpause");
 		
-		Settings.saveSettings();
+		Data.saveSettings();
 		
 		Sounds.pauseMusic();
 	}
