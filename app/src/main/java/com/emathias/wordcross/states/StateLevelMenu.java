@@ -4,8 +4,9 @@ import com.emathias.wordcross.game.Sprite;
 import com.emathias.wordcross.tools.ArcadeLevels;
 import com.emathias.wordcross.tools.Data;
 import com.emathias.wordcross.tools.Images;
+import com.emathias.wordcross.tools.Keys;
+import com.emathias.wordcross.tools.Prefs;
 import com.emathias.wordcross.tools.Sounds;
-import com.emathias.wordcross.tools.Stats;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -15,9 +16,7 @@ import android.graphics.Paint.Align;
 import android.os.Bundle;
 import android.view.MotionEvent;
 
-public class StateLevelMenu implements State, Storable {
-	
-	private String nextState = null;
+public class StateLevelMenu extends State implements Storable {
 	
 	private Sprite bg;
 	private Sprite title; // = new Sprite(Images.chooseLevel);
@@ -32,10 +31,15 @@ public class StateLevelMenu implements State, Storable {
 	private boolean initialized = false;
 	
 	private boolean buttonPressed = false;
+
+    private ArcadeLevels.Category category;
+    private int puzzleSize;
 	
 	private void init(int width, int height) {
-		levels = new Sprite[Data.arcadeLevels().getCategory(Data.puzzleSize).getNumOfLevels()];
-		timeMedals = new Sprite[Data.arcadeLevels().getCategory(Data.puzzleSize).getNumOfLevels()];
+        category = Data.arcadeLevels().getCategory(puzzleSize);
+
+		levels = new Sprite[category.getNumOfLevels()];
+		timeMedals = new Sprite[category.getNumOfLevels()];
 		
 		int numCols;
 		int numRows;
@@ -99,15 +103,16 @@ public class StateLevelMenu implements State, Storable {
                     
                     float iconX = x + (j * iconWidth) + (2 * medalWidth);
                     float iconY = y + (i * iconWidth) + (2 * medalWidth);
-					
-					long t = Stats.getProgress(Data.puzzleSize).getLevel(l).getBestTime();
-					if (Stats.getProgress(Data.puzzleSize).getLevel(l).isLocked()) {
+
+                    long t = Data.arcadeLevels().getCategory(puzzleSize).levels.get(l).bestTime;
+//					long t = Stats.getProgress(Data.puzzleSize).getLevel(l).getBestTime();
+					if (Data.arcadeLevels().getCategory(puzzleSize).levels.get(l).locked) {
 						timeMedals[l] = new Sprite(imgLock, iconX, iconY);
 					} else if (t == 0) {
 						timeMedals[l] = new Sprite(imgBlank, iconX, iconY);
-					} else if (t <= Data.arcadeLevels().getCategory(Data.puzzleSize).getLevel(l).goldTime) {
+					} else if (t <= Data.arcadeLevels().getCategory(puzzleSize).levels.get(l).goldTimeLimit) {
 						timeMedals[l] = new Sprite(imgMedalGold, iconX, iconY);
-					} else if (t <= Data.arcadeLevels().getCategory(Data.puzzleSize).getLevel(l).silverTime) {
+					} else if (t <= Data.arcadeLevels().getCategory(puzzleSize).levels.get(l).silverTimeLimit) {
 						timeMedals[l] = new Sprite(imgMedalSilver, iconX, iconY);
 					} else {
 						timeMedals[l] = new Sprite(imgMedalBronze, iconX, iconY);
@@ -159,10 +164,10 @@ public class StateLevelMenu implements State, Storable {
 //		c.drawBitmap(title.getImage(), null, title.destRect, null);
         title.draw(c);
 		
-		Stats.Progress stat = Stats.getProgress(Data.puzzleSize);
+//		Stats.Progress stat = Stats.getProgress(Data.puzzleSize);
 		
 		for (int i = 0; i < levels.length; i++) {
-			if (stat.getLevel(i).isLocked()) {
+			if (category.levels.get(i).locked) {
 //				c.drawBitmap(levels[i].getImage(), null, levels[i].destRect, translucentPaint);
                 levels[i].draw(c, translucentPaint);
 			} else {
@@ -170,7 +175,7 @@ public class StateLevelMenu implements State, Storable {
                 levels[i].draw(c);
 				c.drawText("Best Time:", levels[i].destRect.left + (buttonWidth * 2 / 3),
 						levels[i].destRect.bottom - (buttonWidth / 4), textPaint);
-				long time = stat.getLevel(i).getBestTime();
+				long time = category.levels.get(i).bestTime;
 				c.drawText(""+(time / 60) + ":" + (time % 60 < 10 ? "0" + (time % 60) : (time % 60)),
 						levels[i].destRect.left + (buttonWidth * 2 / 3),
 						levels[i].destRect.bottom - (buttonWidth / 9), textPaint);
@@ -196,50 +201,35 @@ public class StateLevelMenu implements State, Storable {
 		if (event.getAction() == MotionEvent.ACTION_DOWN) {
 			for (int i = 0; i < levels.length; i++) {
 				if (levels[i].contains(event.getX(), event.getY())) {
-					Stats.Progress stat = Stats.getProgress(Data.puzzleSize);
-					
-					if (stat.getLevel(i).isLocked()) {
+					if (category.levels.get(i).locked) {
 						return;
 					}
 					
-					ArcadeLevels.Level l = Data.arcadeLevels().getCategory(Data.puzzleSize).getLevel(i);
-					
-					Data.removePercent = l.removePercent;
-					Data.symmetric = l.symmetric;
-					Data.currentLevel = i;
-					
+					ArcadeLevels.Level level = Data.arcadeLevels().getCategory(puzzleSize).levels.get(i);
+
+                    Bundle args = new Bundle();
+                    args.putSerializable(Keys.CURRENT_ARCADE_LEVEL, level);
+//					Data.removePercent = level.removeCount;
+//					Data.symmetric = level.symmetric;
+//                    Prefs.putInt(Keys.CURRENT_ARCADE_LEVEL, i);
+
 					buttonPressed = true;
 					
-					if (Data.soundOn) {
+					if (Prefs.getBoolean(Keys.SOUND_ON)) {
 						Sounds.playButton();
 					}
-					
-//					Intent myIntent = new Intent(App.getContext(), AdActivity.class);
-//					myIntent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-//					App.getContext().startActivity(myIntent);
-					
-//					new Thread() {
-//						public void run() {
-//							try {
-//								Thread.sleep(2000);
-//							} catch (InterruptedException e) {
-//								e.printStackTrace();
-//							}
-//
-							nextState = "StateArcade";
-//						}
-//					}.start();
-					
-//					return;
+
+                    startState("StateArcade", args);
+//                    nextState = "StateArcade";
 				}
 			}
 		}
 	}
 	
-	@Override
-	public String checkForStateChange() {
-		return nextState;
-	}
+//	@Override
+//	public String checkForStateChange() {
+//		return nextState;
+//	}
 	
 	@Override
 	public String getName() {
@@ -247,12 +237,15 @@ public class StateLevelMenu implements State, Storable {
 	}
 	
 	@Override
-	public void start() {
-		nextState = null;
+	public void start(Bundle args) {
 		initialized = false;
 		buttonPressed = false;
+
+        if (args != null) {
+            puzzleSize = args.getInt(Keys.CURRENT_PUZZLE_SIZE);
+        }
 		
-		if (!Sounds.isMusicPlaying() && Data.soundOn) {
+		if (!Sounds.isMusicPlaying() && Prefs.getBoolean(Keys.SOUND_ON)) {
 			Sounds.startThemeMusic();
 		}
 	}

@@ -1,9 +1,14 @@
 package com.emathias.wordcross.tools;
 
+import java.io.Serializable;
 import java.util.List;
 
 public class ArcadeLevels {
 	public List<Category> categories; // = new Category[4];
+
+    public long totalMoves;
+    public long totalGamesPlayed;
+    public long totalGamesFinished;
 	
 //	public static void loadSettings() {
 //		Context context = App.getContext();
@@ -39,10 +44,10 @@ public class ArcadeLevels {
 //                for (Element level : levels) {
 //                    int num = level.getAttribute("num").getIntValue();
 //                    int percent = Integer.parseInt(level.getChild("removepercent").getText());
-//                    int sym = Integer.parseInt(level.getChild("isSymmetric").getText());
-//                    boolean isSymmetric = (sym == 1);
+//                    int sym = Integer.parseInt(level.getChild("symmetric").getText());
+//                    boolean symmetric = (sym == 1);
 //
-//                    categories[i].addLevel(num, size, percent, isSymmetric);
+//                    categories[i].addLevel(num, size, percent, symmetric);
 //                    categories[i].getLevel(num).goldTime =
 //                            Integer.parseInt(level.getChild("goldtime").getText());
 //                    categories[i].getLevel(num).silverTime =
@@ -88,11 +93,11 @@ public class ArcadeLevels {
 		}
 	}
 	
-	public static class Level {
+	public static class Level implements Serializable {
         // attributes
         public int levelNum;
         public int removeCount;
-        public boolean isSymmetric;
+        public boolean symmetric;
         
         // stats w/ defaults
         public boolean complete = false;

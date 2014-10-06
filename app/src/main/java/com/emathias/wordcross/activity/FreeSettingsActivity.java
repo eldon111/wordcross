@@ -1,5 +1,6 @@
-package com.emathias.wordcross;
+package com.emathias.wordcross.activity;
 
+import com.emathias.wordcross.R;
 import com.emathias.wordcross.tools.FreeSettings;
 
 import android.app.Activity;

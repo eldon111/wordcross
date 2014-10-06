@@ -1,4 +1,4 @@
-package com.emathias.wordcross;
+package com.emathias.wordcross.view;
 
 import android.opengl.GLES20;
 import android.opengl.GLSurfaceView;

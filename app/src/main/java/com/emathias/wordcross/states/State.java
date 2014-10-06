@@ -1,15 +1,36 @@
 package com.emathias.wordcross.states;
 
 import android.graphics.Canvas;
+import android.os.Bundle;
 import android.view.MotionEvent;
 
-public interface State {
-	public void draw(Canvas c);
-	public void update(long elapsedTime);
-	public void onTouch(MotionEvent event);
-	public String checkForStateChange();
-	public String getName();
+public abstract class State {
+
+    private String requestedState;
+    private Bundle args;
+
+    protected void startState(String requestedState, Bundle args) {
+        this.requestedState = requestedState;
+        this.args = args;
+    }
+
+    public String checkForStateChange(Bundle args) {
+        String requestedState = this.requestedState;
+        if (requestedState != null) {
+            args.putAll(this.args);
+            this.args.clear();
+            this.requestedState = null;
+            return requestedState;
+        }
+        return null;
+    }
+
+	public abstract void draw(Canvas c);
+	public abstract void update(long elapsedTime);
+	public abstract void onTouch(MotionEvent event);
+//	public abstract String checkForStateChange(Bundle args);
+	public abstract String getName();
 	
-	public void start();
-	public void stop();
+	public abstract void start(Bundle args);
+	public abstract void stop();
 }

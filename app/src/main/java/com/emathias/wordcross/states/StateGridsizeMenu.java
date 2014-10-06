@@ -1,18 +1,17 @@
 package com.emathias.wordcross.states;
 
-import com.emathias.wordcross.game.Sprite;
-import com.emathias.wordcross.tools.Images;
-import com.emathias.wordcross.tools.Data;
-import com.emathias.wordcross.tools.Sounds;
-
 import android.graphics.Canvas;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MotionEvent;
 
-public class StateGridsizeMenu implements State, Storable {
-	
-	String nextState = null;
+import com.emathias.wordcross.game.Sprite;
+import com.emathias.wordcross.tools.Images;
+import com.emathias.wordcross.tools.Keys;
+import com.emathias.wordcross.tools.Prefs;
+import com.emathias.wordcross.tools.Sounds;
+
+public class StateGridsizeMenu extends State implements Storable {
 	
 	private Sprite[] grids = new Sprite[4];
 	private Sprite title; // = new Sprite(Images.chooseGrid);
@@ -112,21 +111,24 @@ public class StateGridsizeMenu implements State, Storable {
 		if (event.getAction() == MotionEvent.ACTION_DOWN) {
 			for (int i = 0; i < 4; i++) {
 				if (grids[i].contains(event.getX(), event.getY())) {
-					if (Data.soundOn) {
+					if (Prefs.getBoolean(Keys.SOUND_ON)) {
 						Sounds.playButton();
 					}
-					Data.puzzleSize = i + 3;
-					nextState = "StateLevelMenu";
+                    Bundle args = new Bundle();
+                    args.putInt(Keys.CURRENT_PUZZLE_SIZE, i + 3);
+                    startState("StateLevelMenu", args);
+//					Data.puzzleSize = i + 3;
+//					nextState = "StateLevelMenu";
                     return;
 				}
 			}
 		}
 	}
 
-	@Override
-	public String checkForStateChange() {
-		return nextState;
-	}
+//	@Override
+//	public String checkForStateChange(Bundle args) {
+//		return nextState;
+//	}
 
 	@Override
 	public String getName() {
@@ -134,10 +136,8 @@ public class StateGridsizeMenu implements State, Storable {
 	}
 
 	@Override
-	public void start() {
-		nextState = null;
-		
-		if (!Sounds.isMusicPlaying() && Data.soundOn) {
+	public void start(Bundle args) {
+		if (!Sounds.isMusicPlaying() && Prefs.getBoolean(Keys.SOUND_ON)) {
 			Sounds.startThemeMusic();
 		}
 	}

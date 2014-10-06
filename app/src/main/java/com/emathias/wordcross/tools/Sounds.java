@@ -137,12 +137,7 @@ public class Sounds {
 		
 		mp = MediaPlayer.create(App.getContext(), R.raw.theme);
 		mp.setLooping(true);
-		/*try {
-			mp.prepareAsync();
-		} catch (IllegalStateException e) {
-			e.printStackTrace();
-		}*/
-		mp.start();
+//		mp.start();
 	}
 	
 	public static void stopGameplayMusic() {
@@ -160,12 +155,7 @@ public class Sounds {
 		
 		mp = MediaPlayer.create(App.getContext(), R.raw.gameplay);
 		mp.setLooping(true);
-		/*try {
-			mp.prepareAsync();
-		} catch (IllegalStateException e) {
-			e.printStackTrace();
-		}*/
-		mp.start();
+//		mp.start();
 	}
 	
 	public static void stopThemeMusic() {
@@ -195,7 +185,7 @@ public class Sounds {
 	
 	public static void restartMusic() {
 		if (mp != null && !mp.isPlaying()) {
-			mp.start();
+//			mp.start();
 		}
 	}
 	

@@ -7,7 +7,7 @@ import android.graphics.Matrix;
 import android.os.Bundle;
 import android.view.MotionEvent;
 
-import com.emathias.wordcross.AboutActivity;
+import com.emathias.wordcross.activity.AboutActivity;
 import com.emathias.wordcross.App;
 import com.emathias.wordcross.game.Sprite;
 import com.emathias.wordcross.tools.FreeSettings;

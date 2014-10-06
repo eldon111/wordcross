@@ -23,11 +23,12 @@ import com.emathias.wordcross.tools.Sounds;
 
 public class Game implements Serializable, Storable {
 	private static final long serialVersionUID = 5221918436429905162L;
-	
-	State state;
-	HashMap<String, State> states = new HashMap<>();
-	
-	Deque<String> stateList = new ArrayDeque<>();
+
+    private State state;
+    private HashMap<String, State> states = new HashMap<>();
+    private Bundle args;
+
+    private Deque<String> stateList = new ArrayDeque<>();
 	
 	public boolean done = false;
 	
@@ -82,7 +83,7 @@ public class Game implements Serializable, Storable {
 		if (state == null) {
             Thread.sleep(100);
 		} else {
-			String nextState = state.checkForStateChange();
+			String nextState = state.checkForStateChange(args);
 			
 			if (nextState == null) {
 				state.update(elapsedTime);
@@ -119,7 +120,7 @@ public class Game implements Serializable, Storable {
 			state = states.get(stateList.peek()); // set new state
 			
 			if (state != null) {
-				state.start();
+				state.start(null);
 			}
 		}
 	}
@@ -137,7 +138,7 @@ public class Game implements Serializable, Storable {
 		if (state != null) {
 		    Log.d("puzzler", "starting" + state + "...");
 			stateList.push(nextState);
-			state.start();
+			state.start(args);
 		}
 	}
 	

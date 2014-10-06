@@ -106,13 +106,6 @@ public class Images {
         }
     }
 	
-	/*
-	 * ads
-	 */
-	public static Bitmap adBomb13;
-	public static Bitmap adMoreGames;
-	public static Bitmap adMorePuzzles;
-	
 	private static BitmapFactory.Options options;
 	
 	public static boolean loaded = false;
@@ -282,13 +275,6 @@ public class Images {
 		chooseGrid = getAssetImage("choosegrid.png");
 		chooseLevel = getAssetImage("chooselevel.png");
 		lock = getAssetImage("lock.png");
-		
-		/*
-		 * load ads
-		 */
-//		adBomb13 = getAssetImage("ad_bomb_13.png");
-//		adMoreGames = getAssetImage("ad_more_games.png");
-//		adMorePuzzles = getAssetImage("ad_more_puzzles.png");
 		
 		loaded = true;
 		

@@ -1,4 +1,4 @@
-package com.emathias.wordcross;
+package com.emathias.wordcross.view;
 
 import android.content.Context;
 import android.graphics.Bitmap;
@@ -17,7 +17,7 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 	
 	private Thread t;
 	
-	Game g;
+	public Game g;
 
     private Bitmap buffer;
     private int canvasOffsetX;
@@ -63,7 +63,9 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 
                 screen = holder.lockCanvas();
                 synchronized (holder) {
-                    screen.drawBitmap(buffer, canvasOffsetX, canvasOffsetY, null);
+                    if (screen != null) {
+                        screen.drawBitmap(buffer, canvasOffsetX, canvasOffsetY, null);
+                    }
                 }
 	        } catch (InterruptedException e) {
 	        	e.printStackTrace();
@@ -122,12 +124,12 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 
 	@Override
 	public void surfaceCreated(SurfaceHolder holder) {
-		Log.d("testcanvas","surface created");
+		Log.d("testcanvas", "surface created");
 	}
 
 	@Override
 	public void surfaceDestroyed(SurfaceHolder holder) {
-		Log.d("testcanvas","surface destroyed");
+		Log.d("testcanvas", "surface destroyed");
 		
 		running = false;
 		

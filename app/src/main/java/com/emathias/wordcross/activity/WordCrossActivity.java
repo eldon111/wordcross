@@ -1,10 +1,14 @@
-package com.emathias.wordcross;
+package com.emathias.wordcross.activity;
 
+import com.emathias.wordcross.tools.Keys;
+import com.emathias.wordcross.tools.Prefs;
+import com.emathias.wordcross.view.GLWordCrossView;
+import com.emathias.wordcross.R;
+import com.emathias.wordcross.view.WordCrossView;
 import com.emathias.wordcross.states.Storable;
 import com.emathias.wordcross.tools.FreeSettings;
 import com.emathias.wordcross.tools.Data;
 import com.emathias.wordcross.tools.Sounds;
-import com.emathias.wordcross.tools.Stats;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -33,8 +37,8 @@ public class WordCrossActivity extends Activity {
 			Sounds.loadSounds();
 		}
 		
-		Stats.loadProgress();
-		Data.loadSettings();
+//		Stats.loadProgress();
+//		Data.loadSettings();
 //        Settings.loadArcadeLevels();
 //		ArcadeSettings.loadSettings();
 //        JsonReader reader = new JsonReader(new InputStreamReader(getResources().openRawResource(R.raw.arcadelevels)));
@@ -78,11 +82,11 @@ public class WordCrossActivity extends Activity {
 		
 		switch(item.getItemId()) {
 		case R.id.mSoundOn :
-			Data.soundOn = true;
+			Prefs.putBoolean(Keys.SOUND_ON, true);
 			view.g.startMusic();
 			break;
 		case R.id.mSoundOff :
-			Data.soundOn = false;
+			Prefs.putBoolean(Keys.SOUND_ON, false);
 			Sounds.stopLoopingMusic();
 			break;
 		case R.id.mResetPuzzle :
@@ -105,27 +109,27 @@ public class WordCrossActivity extends Activity {
             startActivity(aboutIntent);
 			break;
 		}
-		
+
 		return super.onMenuItemSelected(featureId, item);
 	}
 
 	@Override
 	public boolean onPrepareOptionsMenu(Menu menu) {
-	    
-	    if (Data.soundOn) {
+
+	    if (Prefs.getBoolean(Keys.SOUND_ON)) {
 	    	menu.findItem(R.id.mSoundOn).setVisible(false);
 	    	menu.findItem(R.id.mSoundOff).setVisible(true);
 	    } else {
 	    	menu.findItem(R.id.mSoundOn).setVisible(true);
 	    	menu.findItem(R.id.mSoundOff).setVisible(false);
 	    }
-	    
+
 	    if (view.g.getstateName().equals("StateFree")) {
 	    	menu.findItem(R.id.mSkip).setVisible(true);
 	    } else {
 	    	menu.findItem(R.id.mSkip).setVisible(false);
 	    }
-	    
+
 	    if (view.g.getstateName().equals("StateFree") ||
 	    		view.g.getstateName().equals("StateArcade") ||
 	    		view.g.getstateName().equals("StatePlaying")) {
@@ -133,16 +137,16 @@ public class WordCrossActivity extends Activity {
 	    } else {
 	    	menu.findItem(R.id.mResetPuzzle).setVisible(false);
 	    }
-	    
+
 	    return true;
 	}
-	
+
 	@Override
 	protected void onRestoreInstanceState(Bundle sis) {
 		super.onRestoreInstanceState(sis);
-		
+
 		Log.d("puzzler", "restore instance state");
-		
+
 		Storable s = view.g;
 		if (s != null) {
             s.restore(sis);
@@ -154,10 +158,10 @@ public class WordCrossActivity extends Activity {
 	@Override
 	protected void onSaveInstanceState(Bundle outState) {
 		super.onSaveInstanceState(outState);
-		
+
 		Log.d("puzzler", "save instance state");
 		Log.d("puzzler", "  " + view.g);
-		
+
 		Storable s = view.g;
 		if (s != null) {
 			Log.d("puzzler", "  going to store state...");
@@ -166,7 +170,7 @@ public class WordCrossActivity extends Activity {
 		}
 			//outState.putSerializable("game", view.g);
 	}
-	
+
 	@Override
 	public void onBackPressed() {
 		view.onBackPressed();
@@ -174,16 +178,16 @@ public class WordCrossActivity extends Activity {
             finish();
         }
 	}
-	
-	
+
+
 	@Override
 	protected void onResume() {
 		super.onResume();
 //        glView.onResume();
-		
+
 		Log.d("puzzler", "onresume");
-		
-		if (Data.soundOn) {
+
+		if (Prefs.getBoolean(Keys.SOUND_ON)) {
 			Sounds.restartMusic();
 		}
 	}
@@ -195,7 +199,7 @@ public class WordCrossActivity extends Activity {
 		
 		Log.d("puzzler", "onpause");
 		
-		Data.saveSettings();
+		Data.saveArcadeLevels();
 		
 		Sounds.pauseMusic();
 	}

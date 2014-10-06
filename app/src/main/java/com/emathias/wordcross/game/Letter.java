@@ -12,6 +12,7 @@ public class Letter { //extends Sprite {
 
 	public float targetX = -1;
 	public float targetY = -1;
+    private float maxDistance;
 
 	public int letter = 0;
 	public boolean selected = false;
@@ -33,6 +34,8 @@ public class Letter { //extends Sprite {
 		
 		// set an initial speed (reach dest in 'speed' ms) for letter movement
 		this.sprite.speed = 170f;
+        maxDistance = letterSize * 12;
+//		this.sprite.speed = 150f / maxDistance;
 	}
 	
 	public void setTarget(float destx, float desty) {
@@ -43,8 +46,9 @@ public class Letter { //extends Sprite {
 		if (distance == 0) {
 			return;
 		}
-		
-		sprite.speed = distance / 1.8f;
+
+        this.sprite.speed = 150f / maxDistance * distance + 100;
+//		sprite.speed = distance / 1.8f;
         sprite.dx = x / sprite.speed;
         sprite.dy = y / sprite.speed;
 		

@@ -13,9 +13,12 @@ import android.view.MotionEvent;
 import com.emathias.wordcross.game.Letter;
 import com.emathias.wordcross.game.Socket;
 import com.emathias.wordcross.game.Sprite;
+import com.emathias.wordcross.tools.ArcadeLevels;
 import com.emathias.wordcross.tools.Data;
 import com.emathias.wordcross.tools.FreeSettings;
 import com.emathias.wordcross.tools.Images;
+import com.emathias.wordcross.tools.Keys;
+import com.emathias.wordcross.tools.Prefs;
 import com.emathias.wordcross.tools.PuzzleLoader;
 import com.emathias.wordcross.tools.Sounds;
 import com.emathias.wordcross.tools.Stats;
@@ -524,10 +527,13 @@ public class StatePlaying implements State, Serializable, Storable {
 			currentTime = 0;
 			
 			Stats.resetGameMoves();
-			Stats.addGamePlayed();
-			
-			bt = Stats.getProgress(puzzleSize).getLevel(Data.currentLevel).getBestTime();
-			
+//			Stats.addGamePlayed();
+            Data.arcadeLevels().totalGamesPlayed++;
+            Data.saveArcadeLevels();
+
+//			bt = Stats.getProgress(puzzleSize).getLevel(Data.currentLevel).getBestTime();
+			bt = Data.arcadeLevels().getCategory(puzzleSize).levels.get(Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL)).bestTime;
+
 			/*if (name.equals("StateArcade") && !adDisplayed) {
 				adDisplayed = true;
 				
@@ -544,7 +550,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		
 		//state = STATE_PLAYING;		
 		
-		if (Data.soundOn) {
+		if (Prefs.getBoolean(Keys.SOUND_ON)) {
 			Sounds.playPuzzleStart();
 			Sounds.startGameplayMusic();
 		}
@@ -605,7 +611,7 @@ public class StatePlaying implements State, Serializable, Storable {
 			}
 		} else {
 			cacheX = puzzlePadding;
-			cacheY = cacheContY + ((height - cacheContY) - (cellSize * cacheWidth)) / 2 + puzzleSize;
+			cacheY = cacheContY + ((height - cacheContY) - (cellSize * cacheWidth)) / 2 + (cacheMinDimension * 3 / 160); // + puzzleSize;
 			for (int i = 0; i < cache[0].length; i++) {
 				for (int j = 0; j < cache.length; j++) {
 					/*cache[j][i].x = cacheX + (cellSize * i);
@@ -940,7 +946,7 @@ public class StatePlaying implements State, Serializable, Storable {
 					statsHolder.destRect.top + timerTextSize * 11 / 2, finishPaint);
 			
 			if (name.equals("StateArcade")) {
-				if ((seconds + (minutes * 60)) <= Data.arcadeLevels().getCategory(Data.puzzleSize).getLevel(Data.currentLevel).goldTime) {
+				if ((seconds + (minutes * 60)) <= Data.arcadeLevels().getCategory(Data.puzzleSize).levels.get(Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL)).goldTimeLimit) {
                     medalGold.draw(c);
 //					c.drawBitmap(medalGold.getImage(), null, medalGold.destRect, letterPaint);
 					//long bt = Stats.getProgress(puzzleSize).getLevel(Settings.currentLevel).getBestTime();
@@ -957,10 +963,10 @@ public class StatePlaying implements State, Serializable, Storable {
 								statsHolder.destRect.left + timerTextSize * 2,
 								statsHolder.destRect.top + timerTextSize * 18 / 2, finishPaint);
 					}
-				} else if ((seconds + (minutes * 60)) <= Data.arcadeLevels().getCategory(Data.puzzleSize).getLevel(Data.currentLevel).silverTime) {
+				} else if ((seconds + (minutes * 60)) <= Data.arcadeLevels().getCategory(Data.puzzleSize).levels.get(Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL)).silverTimeLimit) {
                     medalSilver.draw(c);
 //					c.drawBitmap(medalSilver.getImage(), null, medalSilver.destRect, letterPaint);
-					long gt = Data.arcadeLevels().getCategory(puzzleSize).getLevel(Data.currentLevel).goldTime;
+					long gt = Data.arcadeLevels().getCategory(puzzleSize).levels.get(Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL)).goldTimeLimit;
 					String gts = "" + (gt / 60) + ":" + (gt % 60);
 					c.drawText("Time for",
 							statsHolder.destRect.left + timerTextSize * 2,
@@ -971,7 +977,7 @@ public class StatePlaying implements State, Serializable, Storable {
 				} else {
                     medalBronze.draw(c);
 //					c.drawBitmap(medalBronze.getImage(), null, medalBronze.destRect, letterPaint);
-					long st = Data.arcadeLevels().getCategory(puzzleSize).getLevel(Data.currentLevel).silverTime;
+					long st = Data.arcadeLevels().getCategory(puzzleSize).levels.get(Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL)).silverTimeLimit;
 					String sts = "" + (st / 60) + ":" + (st % 60);
 					c.drawText("Time for",
 							statsHolder.destRect.left + timerTextSize * 2,
@@ -1032,7 +1038,7 @@ public class StatePlaying implements State, Serializable, Storable {
 		if (state == STATE_FINISHING) {
 			if (event.getAction() == MotionEvent.ACTION_DOWN) {
 				if (completeNext.contains(x, y)) {
-					if (Data.soundOn) {
+					if (Prefs.getBoolean(Keys.SOUND_ON)) {
 						Sounds.playButton();
 					}
 					
@@ -1050,7 +1056,7 @@ public class StatePlaying implements State, Serializable, Storable {
 						state = STATE_COMPLETE;
 					}
 				} else if (completeMenu.contains(x, y)) {
-					if (Data.soundOn) {
+					if (Prefs.getBoolean(Keys.SOUND_ON)) {
 						Sounds.playButton();
 					}
 					if (name.equals("StateArcade")) {
@@ -1075,15 +1081,12 @@ public class StatePlaying implements State, Serializable, Storable {
 			startX = x;
 			startY = y;
 			
-			Log.v("puzzler", "dx: " + Math.abs(startX - x));
-			Log.v("puzzler", "dy: " + Math.abs(startY - y));
-			
 			touched = findSocketAt(x, y);
 			
 			if (touched == null) {
 				// this means an error sound should be played
 				if (source != null) {
-					if (Data.soundOn)
+					if (Prefs.getBoolean(Keys.SOUND_ON))
 						Sounds.playTileError();
 				}
 				
@@ -1101,7 +1104,7 @@ public class StatePlaying implements State, Serializable, Storable {
 					dragOffsetY = (source.sprite.destRect.top - y);
 					Log.v("puzzler","source set");
 					
-					if (Data.soundOn)
+					if (Prefs.getBoolean(Keys.SOUND_ON))
 						Sounds.playTileSelect();
 				}
 			} else {
@@ -1111,7 +1114,7 @@ public class StatePlaying implements State, Serializable, Storable {
 				Socket t = target;
 				source = target = null;
 				
-				if (Data.soundOn)
+				if (Prefs.getBoolean(Keys.SOUND_ON))
 					Sounds.playTileDrop();
 				
 				swapLetters(s, t);
@@ -1147,7 +1150,7 @@ public class StatePlaying implements State, Serializable, Storable {
 			source.letter.isMoving = false;
 			
 			if (source == null || source.letter == null) {
-				if (Data.soundOn)
+				if (Prefs.getBoolean(Keys.SOUND_ON))
 					Sounds.playTileError();
 				
 				return;
@@ -1161,12 +1164,12 @@ public class StatePlaying implements State, Serializable, Storable {
 				source.setLetter(source.letter);
 				source = target = null;
 				
-				if (Data.soundOn)
+				if (Prefs.getBoolean(Keys.SOUND_ON))
 					Sounds.playTileError();
 			} else {
 				target = touched;
 				
-				if (Data.soundOn)
+				if (Prefs.getBoolean(Keys.SOUND_ON))
 					Sounds.playTileDrop();
 				
 				swapLetters(source, target);
@@ -1315,30 +1318,35 @@ public class StatePlaying implements State, Serializable, Storable {
 			showPuzzleTimer = 0;
 			flashCount = FLASH_COUNT;
 			
-			Stats.addGameFinished();
+//			Stats.addGameFinished();
+            Data.arcadeLevels().totalGamesFinished++;
+            Data.saveArcadeLevels();
 			
 			Sounds.stopLoopingMusic();
 			
-			if (Data.soundOn) {
+			if (Prefs.getBoolean(Keys.SOUND_ON)) {
 				Sounds.playPuzzleComplete();
 			}
 			
 			if (getName().equals("StateArcade")) {
 				int s = Data.puzzleSize;
-				int l = Data.currentLevel;
+				int l = Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL);
 				long t = minutes * 60 + seconds;
-				Stats.getProgress(s).getLevel(l).completeNewPuzzle();
+                ArcadeLevels.Level level = Data.arcadeLevels().getCategory(s).levels.get(l);
+//				Stats.getProgress(s).getLevel(l).completeNewPuzzle();
+                level.complete = true;
 				
-				if (t < Stats.getProgress(s).getLevel(l).getBestTime() ||
-						Stats.getProgress(s).getLevel(l).getBestTime() == 0) {
-					Stats.getProgress(s).getLevel(l).setBestTime(t);
+				if (t < level.bestTime ||
+                        level.bestTime == 0) {
+                    level.bestTime = t;
 				}
 				
-				if (Stats.getProgress(s).getLevel(l).isLevelComplete()) {
+//				if (Stats.getProgress(s).getLevel(l).isLevelComplete()) {
 					if (l < Data.arcadeLevels().getCategory(s).getNumOfLevels()) {
-						Stats.getProgress(s).getLevel(++l).setLocked(false);
+                        Data.arcadeLevels().getCategory(s).levels.get(l + 1).locked = false;
+//						Stats.getProgress(s).getLevel(++l).setLocked(false);
 					}
-				}
+//				}
 			}
 			
 			// TODO: take this out and only go to complete state when button
@@ -1406,7 +1414,7 @@ public class StatePlaying implements State, Serializable, Storable {
             }
         }
 		
-		if (Data.soundOn)
+		if (Prefs.getBoolean(Keys.SOUND_ON))
 			Sounds.startGameplayMusic();
 		
 		skipLetterUpdate = false;

@@ -1,4 +1,4 @@
-package com.emathias.wordcross;
+package com.emathias.wordcross.activity;
 
 import java.util.regex.Pattern;
 
@@ -14,6 +14,8 @@ import android.view.View;
 import android.view.View.OnTouchListener;
 import android.widget.ScrollView;
 import android.widget.TextView;
+
+import com.emathias.wordcross.R;
 
 public class AboutActivity extends Activity implements OnTouchListener {
 	

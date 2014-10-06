@@ -1,14 +1,8 @@
-package com.emathias.wordcross;
+package com.emathias.wordcross.view;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
 import android.graphics.PixelFormat;
 import android.opengl.GLSurfaceView;
-import android.os.SystemClock;
-import android.util.Log;
-import android.view.MotionEvent;
-import android.view.SurfaceHolder;
 
 import com.emathias.wordcross.game.Game;
 
