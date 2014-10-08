@@ -16,8 +16,8 @@
             android:layout_width="fill_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
-            android:text="Puzzle Sizes:"
-            android:textSize="24dp" />
+            android:text="@string/label_puzzle_sizes"
+            android:textSize="24sp" />
 
         <TableLayout
             android:id="@+id/tableLayout2"
@@ -35,8 +35,8 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1.0"
                     android:onClick="setOption"
-                    android:text="3 x 3"
-                    android:textSize="20dp" />
+                    android:text="@string/setting_puzzle_size_3"
+                    android:textSize="20sp" />
 
                 <CheckBox
                     android:id="@+id/chkSize4"
@@ -44,8 +44,8 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1.0"
                     android:onClick="setOption"
-                    android:text="4 x 4"
-                    android:textSize="20dp" />
+                    android:text="@string/setting_puzzle_size_4"
+                    android:textSize="20sp" />
             </TableRow>
 
             <TableRow
@@ -60,8 +60,8 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1.0"
                     android:onClick="setOption"
-                    android:text="5 x 5"
-                    android:textSize="20dp" />
+                    android:text="@string/setting_puzzle_size_5"
+                    android:textSize="20sp" />
 
                 <CheckBox
                     android:id="@+id/chkSize6"
@@ -69,22 +69,8 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1.0"
                     android:onClick="setOption"
-                    android:text="6 x 6"
-                    android:textSize="20dp" />
-            </TableRow>
-
-            <TableRow
-                android:id="@+id/tableRow5"
-                android:layout_width="fill_parent"
-                android:layout_height="wrap_content" >
-
-                <CheckBox
-                    android:id="@+id/chkSizeAll"
-                    android:layout_width="fill_parent"
-                    android:layout_height="wrap_content"
-                    android:onClick="setOption"
-                    android:text="All"
-                    android:textSize="20dp" />
+                    android:text="@string/setting_puzzle_size_6"
+                    android:textSize="20sp" />
             </TableRow>
         </TableLayout>
     </LinearLayout>
@@ -102,8 +88,8 @@
             android:layout_height="0dp"
             android:layout_weight=".6"
             android:gravity="center_vertical"
-            android:text="Puzzle Type:"
-            android:textSize="24dp" />
+            android:text="@string/label_puzzle_types"
+            android:textSize="24sp" />
 
         <CheckBox
             android:id="@+id/chkTypeSymmetric"
@@ -111,8 +97,8 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:onClick="setOption"
-            android:text="Symmetric"
-            android:textSize="20dp" />
+            android:text="@string/setting_puzzle_type_symmetric"
+            android:textSize="20sp" />
 
         <CheckBox
             android:id="@+id/chkTypeAsymmetric"
@@ -120,8 +106,8 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:onClick="setOption"
-            android:text="Non-Symmetric"
-            android:textSize="20dp" />
+            android:text="@string/setting_puzzle_type_asymmetric"
+            android:textSize="20sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -137,65 +123,32 @@
             android:layout_height="0dp"
             android:layout_weight=".3"
             android:gravity="center_vertical"
-            android:text="Puzzle Difficulty:"
-            android:textSize="24dp" />
+            android:text="@string/label_puzzle_difficulties"
+            android:textSize="24sp" />
 
-        <TableLayout
-            android:id="@+id/tableLayout1"
-            android:layout_width="fill_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" >
+        <CheckBox
+            android:id="@+id/chkDiffEasy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="setOption"
+            android:text="@string/setting_puzzle_diff_easy"
+            android:textSize="20sp" />
 
-            <TableRow
-                android:id="@+id/tableRow1"
-                android:layout_width="wrap_content"
-                android:layout_height="0dp"
-                android:layout_weight="1" >
+        <CheckBox
+            android:id="@+id/chkDiffMedium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="setOption"
+            android:text="@string/setting_puzzle_diff_medium"
+            android:textSize="20sp" />
 
-                <CheckBox
-                    android:id="@+id/chkDiffEasy"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:onClick="setOption"
-                    android:text="Easy"
-                    android:textSize="20dp" />
-
-                <CheckBox
-                    android:id="@+id/chkDiffHard"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:onClick="setOption"
-                    android:text="Hard"
-                    android:textSize="20dp" />
-            </TableRow>
-
-            <TableRow
-                android:id="@+id/tableRow2"
-                android:layout_width="wrap_content"
-                android:layout_height="0dp"
-                android:layout_weight="1" >
-
-                <CheckBox
-                    android:id="@+id/chkDiffMedium"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:onClick="setOption"
-                    android:text="Medium"
-                    android:textSize="20dp" />
-
-                <CheckBox
-                    android:id="@+id/chkDiffAll"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:onClick="setOption"
-                    android:text="All"
-                    android:textSize="20dp" />
-            </TableRow>
-        </TableLayout>
+        <CheckBox
+            android:id="@+id/chkDiffHard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="setOption"
+            android:text="@string/setting_puzzle_diff_hard"
+            android:textSize="20sp" />
     </LinearLayout>
 
 </LinearLayout>

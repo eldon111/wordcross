@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<!-- GAME VERSION -->
-	<string name="app_name">WordCross Lite</string>
+	<string name="app_name">WordCross</string>
 	<string name="game_version">v0.9</string>
 	
-	<!-- AdMob ID -->
-	<string name="admob_unit_id">a14f31e7c2010fb</string>
-	
-	<!-- MENU ITEMS -->
-    
     <!-- ABOUT SCREEN -->
     <string name="about_features">
         Word Cross is a new spin on cross words and word puzzles. The game play is simple, fill the puzzle grid with letter tiles while creating words. The challenge is that to completely fill the puzzle you must create valid words going both across the grid as well as down.
@@ -59,9 +54,20 @@
     <string name="credits_mike_h" >Mike Hicks - Programming Consultant</string>
     <string name="credits_david_s">David Swallow - Producer/Sound</string>
 
-	<!--  HOW TO PLAY SCREEN -->
-  
+    <!--  HOW TO PLAY SCREEN -->
 	<color name="about_text_color">#ffffff</color>
-	
-	
+
+    <!-- Freeplay settings screen -->
+    <string name="label_puzzle_sizes">Puzzle Sizes</string>
+    <string name="label_puzzle_types">Puzzle Type</string>
+    <string name="label_puzzle_difficulties">Puzzle Difficulty</string>
+    <string name="setting_puzzle_size_3">3 x 3</string>
+    <string name="setting_puzzle_size_4">4 x 4</string>
+    <string name="setting_puzzle_size_5">5 x 5</string>
+    <string name="setting_puzzle_size_6">6 x 6</string>
+    <string name="setting_puzzle_type_symmetric">Symmetric</string>
+    <string name="setting_puzzle_type_asymmetric">Non-Symmetric</string>
+    <string name="setting_puzzle_diff_easy">Easy</string>
+    <string name="setting_puzzle_diff_medium">Medium</string>
+    <string name="setting_puzzle_diff_hard">Hard</string>
 </resources>

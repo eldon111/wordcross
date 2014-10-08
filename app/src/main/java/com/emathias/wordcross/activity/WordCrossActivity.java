@@ -58,7 +58,7 @@ public class WordCrossActivity extends Activity {
 //        String str = buf.toString();
 //        Log.d("wordcross", buf.toString());
 //        Settings.arcadeLevels = (new Gson()).fromJson(new InputStreamReader(getResources().openRawResource(R.raw.arcadelevels)), ArcadeLevels.class);
-		FreeSettings.loadSettings();
+//		FreeSettings.loadSettings();
 
 		Log.d("puzzler", "done loading");
 		
@@ -93,7 +93,6 @@ public class WordCrossActivity extends Activity {
 			view.g.resetPuzzle();
 			break;
 		case R.id.mFreeSettings :
-			//view.g.setState("StateFreeSettings");
 			Intent myIntent = new Intent(view.getContext(), FreeSettingsActivity.class);
             startActivity(myIntent);
 			break;
@@ -124,14 +123,14 @@ public class WordCrossActivity extends Activity {
 	    	menu.findItem(R.id.mSoundOff).setVisible(false);
 	    }
 
-	    if (view.g.getstateName().equals("StateFree")) {
+	    if (view.g.getstateName().equals("StatePlayingFree")) {
 	    	menu.findItem(R.id.mSkip).setVisible(true);
 	    } else {
 	    	menu.findItem(R.id.mSkip).setVisible(false);
 	    }
 
-	    if (view.g.getstateName().equals("StateFree") ||
-	    		view.g.getstateName().equals("StateArcade") ||
+	    if (view.g.getstateName().equals("StatePlayingFree") ||
+	    		view.g.getstateName().equals("StatePlayingArcade") ||
 	    		view.g.getstateName().equals("StatePlaying")) {
 	    	menu.findItem(R.id.mResetPuzzle).setVisible(true);
 	    } else {

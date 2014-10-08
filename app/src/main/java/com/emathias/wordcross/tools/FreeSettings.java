@@ -1,15 +1,10 @@
 package com.emathias.wordcross.tools;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.InputStream;
-import java.io.ObjectInputStream;
-import java.io.ObjectOutputStream;
-import java.io.OutputStream;
-import java.util.LinkedList;
+import android.util.SparseBooleanArray;
 
-import android.os.Environment;
+import java.util.ArrayList;
+import java.util.LinkedList;
+import java.util.List;
 
 /*
  * variables are declared with default freeplay settings, but will be replaced
@@ -17,210 +12,99 @@ import android.os.Environment;
  */
 public class FreeSettings {
 	
-	protected static String path = "data" + File.separator + "WordCross";
-	protected static String filename = "freesettings";
-	
-	// currently supported save file version, if the existing
-	// save file is different, then a new file will be created
-	private static int FILE_VERSION = 2;
-	
 	// all sizes but 6 enabled by default
-	public static boolean[] puzzleSize = {true, true, true, false};
-	
-	// difficulty choices are simplified for users but will be
+    private static final SparseBooleanArray puzzleSizes = new SparseBooleanArray() {{
+            put(3, Prefs.getBoolean(Keys.FREE_PUZZLE_SIZE_3, true));
+            put(4, Prefs.getBoolean(Keys.FREE_PUZZLE_SIZE_4, true));
+            put(5, Prefs.getBoolean(Keys.FREE_PUZZLE_SIZE_5, true));
+            put(6, Prefs.getBoolean(Keys.FREE_PUZZLE_SIZE_6, false));
+    }};
+
+	// difficulties choices are simplified for users but will be
 	// converted to removePercent
 	public static final int EASY = 0;
 	public static final int MEDIUM = 1;
 	public static final int HARD = 2;
-	public static boolean[] difficulty = {true, true, true};
+    private static final SparseBooleanArray difficulties = new SparseBooleanArray() {{
+        put(EASY, Prefs.getBoolean(Keys.FREE_PUZZLE_DIFFICULTY_EASY, true));
+        put(MEDIUM, Prefs.getBoolean(Keys.FREE_PUZZLE_DIFFICULTY_MEDIUM, true));
+        put(HARD, Prefs.getBoolean(Keys.FREE_PUZZLE_DIFFICULTY_HARD, true));
+    }};
 		
 	// users can choose a mixture of puzzle types
 	// symmetric only by default
-	public static boolean symmetric = true;
-	public static boolean asymmetric = false;
+    private static boolean symmetric = Prefs.getBoolean(Keys.FREE_PUZZLE_SYMMETRIC, true);
+    private static boolean asymmetric = Prefs.getBoolean(Keys.FREE_PUZZLE_ASYMMETRIC, false);
 	
-	public static void loadSettings() {
-		try {
-			File f = Environment.getExternalStorageDirectory();
-			f = new File(f, path + File.separator + filename);
-			
-			/*
-			 * if progress file already exists, read data from it, otherwise
-			 * create a new file with default starting data
-			 */
-			if (f.exists()) {
-				InputStream is = new FileInputStream(f);
-				ObjectInputStream ois = new ObjectInputStream(is);
-				
-				if (ois.readInt() == FILE_VERSION) {
-					puzzleSize = (boolean[]) ois.readObject();
-					difficulty = (boolean[]) ois.readObject();
-					symmetric = ois.readBoolean();
-					asymmetric = ois.readBoolean();
-					
-					ois.close();
-					is.close();
-				} else {
-					ois.close();
-					is.close();
-				}
-			} else {
-				saveSettings();
-			}
-			
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+	public static void setPuzzleSize(int puzzleSize, boolean setting) {
+        puzzleSizes.put(puzzleSize, setting);
+        Prefs.putBoolean(Keys.FREE_PUZZLE_SIZE_3, setting);
 	}
-	
-	public static void saveSettings() {
-		OutputStream os;
-		try {
-			File f = Environment.getExternalStorageDirectory();
-			f = new File(f, path);
-			f.mkdirs();
-			f = new File(f, filename);
-			f.createNewFile();
-			
-			os = new FileOutputStream(f);
-			ObjectOutputStream oos = new ObjectOutputStream(os);
-			
-			oos.writeInt(FILE_VERSION);
-			
-			oos.writeObject(puzzleSize);
-			oos.writeObject(difficulty);
-			oos.writeBoolean(symmetric);
-			oos.writeBoolean(asymmetric);
-			
-			oos.close();
-			os.close();
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-	
-	public static void enablePuzzleSize(int size) {
-		if (size < 3 || size > 6)
-			return;
-		
-		puzzleSize[size - 3] = true;
-		
-		saveSettings();
-	}
-	
-	public static void enableDifficulty(int diff) {
-		if (diff < EASY || diff > HARD)
-			return;
-		
-		difficulty[diff] = true;
-		
-		saveSettings();
-	}
-	
-	public static void enableSymmetric() {
-		symmetric = true;
-		
-		saveSettings();
-	}
-	
-	public static void enableAsymmetric() {
-		asymmetric = true;
-		
-		saveSettings();
-	}
-	
-	public static void disablePuzzleSize(int size) {
-		if (size < 3 || size > 6)
-			return;
-		
-		puzzleSize[size - 3] = false;
-		
-		int count = 0;
-		for (int i = 0; i < 4; i++) {
-			if (puzzleSize[i])
-				count++;
-		}
-		if (count == 0)
-			puzzleSize[2] = true; // default to size 5 puzzles
-		
-		saveSettings();
-	}
-	
-	public static void disableDifficulty(int diff) {
-		if (diff < EASY || diff > HARD)
-			return;
-		
-		difficulty[diff] = false;
-		
-		int count = 0;
-		for (int i = EASY; i <= HARD; i++) {
-			if (difficulty[i])
-				count++;
-		}
-		if (count == 0)
-			difficulty[MEDIUM] = true; // default to medium difficulty
-		
-		saveSettings();
-	}
-	
-	public static void disableSymmetric() {
-		symmetric = false;
 
-		if (!symmetric && !asymmetric)
-			symmetric = true;
-		
-		saveSettings();
+	public static void setDifficulty(int diff, boolean setting) {
+        difficulties.put(diff, setting);
+        Prefs.putBoolean(Keys.FREE_PUZZLE_DIFFICULTY_HARD, setting);
 	}
 	
-	public static void disableAsymmetric() {
-		asymmetric = false;
-		
-		if (!symmetric && !asymmetric)
-			asymmetric = true;
-		
-		saveSettings();
+	public static void setSymmetric(boolean setting) {
+		symmetric = setting;
+        Prefs.putBoolean(Keys.FREE_PUZZLE_SYMMETRIC, setting);
+	}
+
+    public static void setAsymmetric(boolean setting) {
+        asymmetric = setting;
+        Prefs.putBoolean(Keys.FREE_PUZZLE_ASYMMETRIC, setting);
+    }
+
+    public static boolean getPuzzleSize(int puzzleSize) {
+        return puzzleSizes.get(puzzleSize);
+    }
+
+    public static boolean getDifficulty(int diff) {
+        return difficulties.get(diff);
+    }
+
+    public static boolean getSymmetric() {
+        return symmetric;
+    }
+
+    public static boolean getAsymmetric() {
+        return asymmetric;
+    }
+	
+	public static int getRandomPuzzleSize() {
+		List<Integer> sizes = new ArrayList<>();
+        for (int i = puzzleSizes.size() - 1; i >= 0; i--) {
+            int key = puzzleSizes.keyAt(i);
+            if (puzzleSizes.get(key)) {
+                sizes.add(key);
+            }
+        }
+		return getRandomChoice(sizes);
 	}
 	
-	public static int getPuzzleSize() {
-		LinkedList<Integer> l = new LinkedList<>();
-		for (int i = 0; i < 4; i++) {
-			if (puzzleSize[i])
-				l.add(i + 3);
-		}
-		return getRandomChoice(l);
+	public static int getRandomRemovePercent() {
+		List<Integer> removePercents = new LinkedList<>();
+        if (difficulties.get(EASY)) {
+            removePercents.add(1200 / 25);
+        }
+        if (difficulties.get(MEDIUM)) {
+            removePercents.add(1600 / 25);
+        }
+        if (difficulties.get(HARD)) {
+            removePercents.add(2000 / 25);
+        }
+		return getRandomChoice(removePercents);
 	}
 	
-	public static int getRemovePercent() {
-		LinkedList<Integer> l = new LinkedList<>();
-		for (int i = 0; i < 3; i++) {
-			if (difficulty[i])
-				l.add(i);
-		}
-		int diff = getRandomChoice(l);
-		
-		if (diff == EASY) {
-			return (1200/25);
-		} else if (diff == MEDIUM) {
-			return (1600/25);
-		} else {
-			return (2000/25);
-		}
+	public static boolean getRandomSymmetric() {
+		List<Boolean> types = new LinkedList<>();
+		if (symmetric) { types.add(true); }
+		if (asymmetric) { types.add(false); }
+        return getRandomChoice(types);
 	}
 	
-	public static boolean getSymmetric() {
-		LinkedList<Integer> l = new LinkedList<>();
-		if (symmetric)
-			l.add(0);
-		if (asymmetric)
-			l.add(1);
-		
-		switch (getRandomChoice(l)) {
-			case 1: return false;
-			default: return true;
-		}
-	}
-	
-	private static int getRandomChoice(LinkedList<Integer> choices) {
+	private static <T> T getRandomChoice(List<T> choices) {
 		return choices.get((int) (Math.random() * choices.size()));
 	}
 }

@@ -17,7 +17,7 @@ import com.emathias.wordcross.tools.Prefs;
 import com.emathias.wordcross.tools.Data;
 import com.emathias.wordcross.tools.Sounds;
 
-public class StateMainMenu implements State, Storable {
+public class StateMainMenu extends State implements Storable {
 	
 	boolean initialized = false;
 	
@@ -42,35 +42,18 @@ public class StateMainMenu implements State, Storable {
 	
 	private boolean arcadeClicked = false;
 	private boolean freeClicked = false;
-	private boolean done = false;
     private boolean soundOn = true;
-	private String newState = "";
-	
-	private void init(int width, int height) {		
+
+    public StateMainMenu(StateChangeListener listener) {
+        super(listener);
+    }
+
+    private void init(int width, int height) {
 		this.width = width;
 		this.height = height;
 		
-		/*
-		 * create sprites
-		 */
-//		arcadeGear = new Sprite(Images.arcadeGear);
-//		arcadeText = new Sprite(Images.arcadeText);
-//		freeGear = new Sprite(Images.freeGear);
-//		freeText = new Sprite(Images.freeText);
-
         String bgFilename = width > height ? "mainmenu.jpg" : "mainmenuvert.jpg";
         bg = new Sprite(Images.getAssetImage(bgFilename, width, height), 0, 0);
-		
-//		if (width > height) {
-////			bg = new Sprite(Images.mainMenuBackground);
-//            bg = new Sprite(Images.getAssetImage("mainmenu.jpg", 1920, 1080));
-//		} else {
-////			bg = new Sprite(Images.mainMenuVertBackground);
-//            bg = new Sprite(Images.getAssetImage("mainmenuvert.jpg", 1080, 1920));
-//		}
-		
-//		arcadeProp = new Sprite(Images.prop);
-//		freeProp = new Sprite(Images.prop);
 		
 		int propSize = Math.max(width, height) / 4;
 		
@@ -85,44 +68,12 @@ public class StateMainMenu implements State, Storable {
 
         arcadeGear = new Sprite(Images.getAssetImage("arcadegear.png", propSize, propSize),
                 arcadeLeft, top);
-//		arcadeGear.destRect.left = 0 - (propSize * 6 / 100);
-//		arcadeGear.destRect.right = arcadeGear.destRect.left + propSize;
-//		arcadeGear.destRect.bottom = height + (propSize * 6 / 100);
-//		arcadeGear.destRect.top = arcadeGear.destRect.bottom - propSize;
-
-//        arcadeText = new Sprite(Images.getAssetImage("arcadetext.png", propSize, propSize),
-//                arcadeLeft, top);
-//		arcadeText.destRect.left = 0 - (propSize * 6 / 100);
-//		arcadeText.destRect.right = arcadeText.destRect.left + propSize;
-//		arcadeText.destRect.bottom = height + (propSize * 6 / 100);
-//		arcadeText.destRect.top = arcadeText.destRect.bottom - propSize;
-
         arcadeProp = new Sprite(propImage, arcadeLeft, top);
-//		arcadeProp.destRect.left = 0 - (propSize * 6 / 100);
-//      arcadeProp.destRect.right = arcadeProp.destRect.left + propSize;
-//		arcadeProp.destRect.bottom = height + (propSize * 6 / 100);
-//		arcadeProp.destRect.top = arcadeProp.destRect.bottom - propSize;
 
         freeGear = new Sprite(Images.getAssetImage("freegear.png", propSize, propSize),
                 freeLeft, top);
-//		freeGear.destRect.left = width - (propSize * 94 / 100);
-//		freeGear.destRect.right = freeGear.destRect.left + propSize;
-//		freeGear.destRect.bottom = height + (propSize * 6 / 100);
-//		freeGear.destRect.top = freeGear.destRect.bottom - propSize;
-
-//        freeText = new Sprite(Images.getAssetImage("freetext.png", propSize, propSize),
-//                freeLeft, top);
-//		freeText.destRect.left = width - (propSize * 94 / 100);
-//		freeText.destRect.right = freeText.destRect.left + propSize;
-//		freeText.destRect.bottom = height + (propSize * 6 / 100);
-//		freeText.destRect.top = freeText.destRect.bottom - propSize;
-
         freeProp = new Sprite(propImage, freeLeft, top);
-//		freeProp.destRect.left = width - (propSize * 94 / 100);
-//		freeProp.destRect.right = freeProp.destRect.left + propSize;
-//		freeProp.destRect.bottom = height + (propSize * 6 / 100);
-//		freeProp.destRect.top = freeProp.destRect.bottom - propSize;
-		
+
 		// this will be used exclusively for sound buttons, so setup here
 		btnSoundOn = new Sprite(Images.btnSoundOn);
 		btnAbout = new Sprite(Images.btnAbout);
@@ -133,43 +84,17 @@ public class StateMainMenu implements State, Storable {
                     width - (width * 24 / 100), height / 16);
             btnAbout = new Sprite(Images.getAssetImage("btnsoundoff.png", btnSize, btnSize),
                     (width * 22 / 100) - btnSize, height / 16);
-
-//			btnSoundOn.destRect.left = width - (width * 24 / 100);
-//			btnSoundOn.destRect.right = btnSoundOn.destRect.left + btnSize;
-//			btnSoundOn.destRect.top = height / 16;
-//			btnSoundOn.destRect.bottom = btnSoundOn.destRect.top + btnSize;
-//
-//			btnAbout.destRect.right = (width * 22 / 100);
-//			btnAbout.destRect.left = btnAbout.destRect.right - btnSize;
-//			btnAbout.destRect.top = height / 16;
-//			btnAbout.destRect.bottom = btnAbout.destRect.top + btnSize;
 		} else {
             btnSize = Math.max(height, width) * 7 / 50;
             btnSoundOn = new Sprite(Images.getAssetImage("btnsoundon.png", btnSize, btnSize),
                     (width * 49 / 50) - btnSize, height / 40);
             btnAbout = new Sprite(Images.getAssetImage("btnabout.png", btnSize, btnSize),
                     width / 50, height / 40);
-
-//			btnSoundOn.destRect.right = width * 49 / 50;
-//			btnSoundOn.destRect.left = btnSoundOn.destRect.right - (btnSize * 4 / 5);
-//			btnSoundOn.destRect.top = height / 40;
-//			btnSoundOn.destRect.bottom = btnSoundOn.destRect.top + (btnSize * 4 / 5);
-//
-//			btnAbout.destRect.left = width / 50;
-//			btnAbout.destRect.right = btnAbout.destRect.left + (btnSize * 4 / 5);
-//			btnAbout.destRect.top = height / 40;
-//			btnAbout.destRect.bottom = btnAbout.destRect.top + (btnSize * 4 / 5);
 		}
 		
-//		btnSoundOff = new Sprite(Images.btnSoundOff);
         btnSoundOff = new Sprite(Images.getAssetImage("btnsoundoff.png", btnSize, btnSize),
                 btnSoundOn.destRect.left, btnSoundOn.destRect.top);
-//		btnSoundOff.destRect = btnSoundOn.destRect;
 
-//		bg.destRect.left = bg.destRect.top = 0;
-//		bg.destRect.right = width;
-//		bg.destRect.bottom = height;
-		
 		initialized = true;
 	}
 
@@ -179,52 +104,23 @@ public class StateMainMenu implements State, Storable {
 			init(c.getWidth(), c.getHeight());
 		}
 		
-//		c.drawBitmap(bg.getImage(), 0, 0, p);
         bg.draw(c);
 
-//        long t = SystemClock.currentThreadTimeMillis();
-//		c.save();
-//		c.rotate(arcadeRotatePercent, arcadeProp.destRect.centerX(), arcadeProp.destRect.centerY());
-//        arcadeProp.draw(c, p);
-//		c.restore();
         matrix.reset();
         arcadeProp.rotateAtCenter(matrix, arcadeRotatePercent);
-//        matrix.postRotate(arcadeRotatePercent);
         arcadeProp.draw(c, matrix, null);
-//        Log.d("wordcross", "elapsed time: " + (SystemClock.currentThreadTimeMillis() - t));
-
-//		c.drawBitmap(arcadeProp.getImage(), null, arcadeProp.destRect, p);
-//		c.drawBitmap(arcadeGear.getImage(), null, arcadeGear.destRect, p);
-//		c.drawBitmap(arcadeText.getImage(), null, arcadeText.destRect, p);
-//		c.drawBitmap(arcadeGear.getImage(), arcadeGear.destRect.left, arcadeGear.destRect.top, p);
-//		c.drawBitmap(arcadeText.getImage(), arcadeText.destRect.left, arcadeText.destRect.top, p);
         arcadeGear.draw(c);
-//        arcadeText.draw(c, p);
 
-//		c.save();
-//		c.rotate(freeRotatePercent, freeProp.destRect.centerX(), freeProp.destRect.centerY());
-//        freeProp.draw(c, p);
-//		c.restore();
         matrix.reset();
         freeProp.rotateAtCenter(matrix, freeRotatePercent);
         freeProp.draw(c, matrix, null);
-
-//		c.drawBitmap(freeProp.getImage(), null, freeProp.destRect, p);
-//		c.drawBitmap(freeGear.getImage(), null, freeGear.destRect, p);
-//		c.drawBitmap(freeText.getImage(), null, freeText.destRect, p);
-//		c.drawBitmap(freeGear.getImage(), freeGear.destRect.left, freeGear.destRect.top, p);
-//		c.drawBitmap(freeText.getImage(), freeText.destRect.left, freeText.destRect.top, p);
         freeGear.draw(c);
-//        freeText.draw(c, p);
 
-//		c.drawBitmap(btnAbout.getImage(), null, btnAbout.destRect, p);
         btnAbout.draw(c);
 		
 		if (soundOn) {
-//			c.drawBitmap(btnSoundOn.getImage(), null, btnSoundOff.destRect, p);
             btnSoundOn.draw(c);
 		} else {
-//			c.drawBitmap(btnSoundOff.getImage(), null, btnSoundOn.destRect, p);
             btnSoundOff.draw(c);
 		}
 	}
@@ -248,22 +144,11 @@ public class StateMainMenu implements State, Storable {
 			freeRotatePercent += (elapsedTime * degreesPerMs);
 		}
 		freeRotatePercent %= 360f;
-		
-		/*
-		 * update all sprites
-		 */
-//		arcadeGear.update(elapsedTime);
-//		arcadeText.update(elapsedTime);
-//		freeGear.update(elapsedTime);
-//		freeText.update(elapsedTime);
-//		arcadeProp.update(elapsedTime);
-//		freeProp.update(elapsedTime);
 	}
 
 	@Override
 	public void onTouch(MotionEvent event) {
 		if (event.getAction() == MotionEvent.ACTION_DOWN) {
-//            boolean soundOn = Prefs.getBoolean(Keys.SOUND_ON);
 
 			// only allow one button to be clicked
 			if (arcadeClicked || freeClicked)
@@ -287,7 +172,6 @@ public class StateMainMenu implements State, Storable {
 			
 			if (arcadeProp.contains(event.getX(), event.getY())) {
 				arcadeClicked = true;
-				//arcadeProp.animate = !arcadeProp.animate;
 				arcadeProp.setAnimationSpeed(.8f);
 				
 				if (soundOn) {
@@ -302,10 +186,8 @@ public class StateMainMenu implements State, Storable {
 					public void run() {
 						try {
 							sleep(1000);
-							newState = "StateGridsizeMenu";
-							done = true;
+                            requestStateChange("StateGridsizeMenu", null);
 							sleep(1000);
-							//arcadeProp.animate = false;
 						} catch (InterruptedException e) {
 							e.printStackTrace();
 						}
@@ -325,10 +207,14 @@ public class StateMainMenu implements State, Storable {
 					Sounds.playStartButton();
 				}
 				
-				Data.puzzleSize = FreeSettings.getPuzzleSize();
-				Data.removePercent = FreeSettings.getRemovePercent();
-				Data.symmetric = FreeSettings.getSymmetric();
-				
+//				Data.puzzleSize = FreeSettings.getRandomPuzzleSize();
+//				Data.removePercent = FreeSettings.getRandomRemovePercent();
+//				Data.symmetric = FreeSettings.getRandomSymmetric();
+                final Bundle args = new Bundle();
+                args.putInt(Keys.CURRENT_PUZZLE_SIZE, Prefs.getInt(Keys.CURRENT_PUZZLE_SIZE));
+                args.putInt(Keys.CURRENT_PUZZLE_REMOVE_COUNT, Prefs.getInt(Keys.CURRENT_PUZZLE_REMOVE_COUNT));
+//                args.putInt(Keys.CUR, Prefs.getInt(Keys.CURRENT_PUZZLE_SIZE));
+
 				/*
 				 * separate thread to keep prop turning until after
 				 * state change so user doesn't see it stop
@@ -337,10 +223,8 @@ public class StateMainMenu implements State, Storable {
 					public void run() {
 						try {
 							sleep(1000);
-							newState = "StateFree";
-							done = true;
+                            requestStateChange("StatePlayingFree", args);
 							sleep(1000);
-							//freeProp.animate = false;
 						} catch (InterruptedException e) {
 							e.printStackTrace();
 						}
@@ -352,13 +236,7 @@ public class StateMainMenu implements State, Storable {
 	}
 
 	@Override
-	public String checkForStateChange() {
-		return (done ? newState : null);
-	}
-
-	@Override
-	public void start() {
-		done = false;
+	public void start(Bundle args) {
 		initialized = false;
 		arcadeClicked = false;
 		freeClicked = false;

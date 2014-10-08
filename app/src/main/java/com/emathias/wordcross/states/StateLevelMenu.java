@@ -19,7 +19,7 @@ import android.view.MotionEvent;
 public class StateLevelMenu extends State implements Storable {
 	
 	private Sprite bg;
-	private Sprite title; // = new Sprite(Images.chooseLevel);
+	private Sprite title;
 	private Sprite[] levels;
 	private Sprite[] timeMedals;
 	
@@ -34,8 +34,12 @@ public class StateLevelMenu extends State implements Storable {
 
     private ArcadeLevels.Category category;
     private int puzzleSize;
-	
-	private void init(int width, int height) {
+
+    public StateLevelMenu(StateChangeListener listener) {
+        super(listener);
+    }
+
+    private void init(int width, int height) {
         category = Data.arcadeLevels().getCategory(puzzleSize);
 
 		levels = new Sprite[category.getNumOfLevels()];
@@ -205,22 +209,22 @@ public class StateLevelMenu extends State implements Storable {
 						return;
 					}
 					
-					ArcadeLevels.Level level = Data.arcadeLevels().getCategory(puzzleSize).levels.get(i);
-
-                    Bundle args = new Bundle();
-                    args.putSerializable(Keys.CURRENT_ARCADE_LEVEL, level);
-//					Data.removePercent = level.removeCount;
-//					Data.symmetric = level.symmetric;
-//                    Prefs.putInt(Keys.CURRENT_ARCADE_LEVEL, i);
-
 					buttonPressed = true;
-					
+
 					if (Prefs.getBoolean(Keys.SOUND_ON)) {
 						Sounds.playButton();
 					}
 
-                    startState("StateArcade", args);
-//                    nextState = "StateArcade";
+//					Data.removePercent = level.removeCount;
+//					Data.symmetric = level.symmetric;
+//                    Prefs.putInt(Keys.CURRENT_ARCADE_LEVEL, i);
+
+
+					ArcadeLevels.Level level = Data.arcadeLevels().getCategory(puzzleSize).levels.get(i);
+                    Bundle args = new Bundle();
+                    args.putSerializable(Keys.CURRENT_ARCADE_LEVEL, level);
+                    requestStateChange("StatePlayingArcade", args);
+//                    nextState = "StatePlayingArcade";
 				}
 			}
 		}

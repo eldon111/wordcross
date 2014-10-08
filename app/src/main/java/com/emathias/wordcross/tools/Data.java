@@ -75,8 +75,7 @@ public class Data {
 //        return false;
 //    }
 
-    public static int getPuzzleSize() {
+//    public static int getPuzzleSize() {
 //        return Prefs.getInt(PREF_CURRENT_PUZZLE_SIZE, 0);
-        return 3;
-    }
+//    }
 }

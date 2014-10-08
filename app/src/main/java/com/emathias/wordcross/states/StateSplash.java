@@ -9,15 +9,18 @@ import android.view.MotionEvent;
 import com.emathias.wordcross.game.Sprite;
 import com.emathias.wordcross.tools.Images;
 
-public class StateSplash implements State, Storable {
+public class StateSplash extends State implements Storable {
 	
 	private static final int SPLASH_TIME = 3000;
 	private int elapsedTime = 0;
-	private boolean done = false;
-	
+
 	private boolean initialized = false;
 	
-	private Sprite splash; // = new Sprite(Images.splashImage);
+	private Sprite splash;
+
+    public StateSplash(StateChangeListener listener) {
+        super(listener);
+    }
 
     private void init(int width, int height) {
         Bitmap b = Images.getAssetImage("splashbg.jpg", Math.max(width, height));
@@ -45,7 +48,7 @@ public class StateSplash implements State, Storable {
 		this.elapsedTime += elapsedTime;
 		
 		if (this.elapsedTime >= SPLASH_TIME) {
-			done = true;
+            requestStateChange("StateMainMenu", null);
 		}
 	}
 
@@ -55,13 +58,7 @@ public class StateSplash implements State, Storable {
 	}
 
 	@Override
-	public String checkForStateChange() {
-		return (done ? "StateMainMenu" : null);
-	}
-
-	@Override
-	public void start() {
-		done = false;
+	public void start(Bundle args) {
 		elapsedTime = 0;
 	}
 

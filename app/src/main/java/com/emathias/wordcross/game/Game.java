@@ -11,40 +11,48 @@ import android.util.Log;
 import android.view.MotionEvent;
 
 import com.emathias.wordcross.states.State;
+import com.emathias.wordcross.states.StateChangeListener;
 import com.emathias.wordcross.states.StateGridsizeMenu;
 import com.emathias.wordcross.states.StateLevelMenu;
 import com.emathias.wordcross.states.StateMainMenu;
 import com.emathias.wordcross.states.StatePlaying;
+import com.emathias.wordcross.states.StatePlayingArcade;
+import com.emathias.wordcross.states.StatePlayingFree;
 import com.emathias.wordcross.states.StateSplash;
 import com.emathias.wordcross.states.Storable;
 import com.emathias.wordcross.tools.FreeSettings;
 import com.emathias.wordcross.tools.Data;
 import com.emathias.wordcross.tools.Sounds;
 
-public class Game implements Serializable, Storable {
+public class Game implements StateChangeListener, Serializable, Storable {
 	private static final long serialVersionUID = 5221918436429905162L;
 
     private State state;
     private HashMap<String, State> states = new HashMap<>();
-    private Bundle args;
 
     private Deque<String> stateList = new ArrayDeque<>();
 	
 	public boolean done = false;
 	
 	public Game() {
-		states.put("StateSplash", new StateSplash());
-		states.put("StateMainMenu", new StateMainMenu());
-		states.put("StateGridsizeMenu", new StateGridsizeMenu());
-		states.put("StateLevelMenu", new StateLevelMenu());
-		//states.put("StatePlaying", new StatePlaying());
-		states.put("StateFree", new StatePlaying("StateFree"));
-		states.put("StateArcade", new StatePlaying("StateArcade"));
-		//states.put("StateFreeSettings", new StateFreeSettings());
+		states.put("StateSplash", new StateSplash(this));
+		states.put("StateMainMenu", new StateMainMenu(this));
+		states.put("StateGridsizeMenu", new StateGridsizeMenu(this));
+		states.put("StateLevelMenu", new StateLevelMenu(this));
+		states.put("StatePlayingFree", new StatePlayingFree(this));
+		states.put("StatePlayingArcade", new StatePlayingArcade(this));
 
-		//state = new StateMainMenu();
-		setState("StateSplash");
+		setState("StateSplash", null);
 	}
+
+    @Override
+    public void onStateChangeRequested(String stateName, Bundle args) {
+        if (stateName.equals("backState")) {
+            backState();
+        } else {
+            setState(stateName, args);
+        }
+    }
 	
 	public void onBackPressed() {
 		backState();
@@ -55,14 +63,14 @@ public class Game implements Serializable, Storable {
 	}
 	
 	public void skipPuzzle() {
-		if (state.getName().equals("StateFree")) {
-			StatePlaying sp = (StatePlaying)state;
+		if (state.getName().equals("StatePlayingFree")) {
+            StatePlayingFree sp = (StatePlayingFree)state;
 			
-			Data.puzzleSize = FreeSettings.getPuzzleSize();
-			Data.removePercent = FreeSettings.getRemovePercent();
-			Data.symmetric = FreeSettings.getSymmetric();
+//			Data.puzzleSize = FreeSettings.getRandomPuzzleSize();
+//			Data.removePercent = FreeSettings.getRandomRemovePercent();
+//			Data.symmetric = FreeSettings.getRandomSymmetric();
 			
-			sp.start();
+			sp.start(null);
 		}
 	}
 	
@@ -71,8 +79,8 @@ public class Game implements Serializable, Storable {
 	 * reset, otherwise nothing happens
 	 */
 	public void resetPuzzle() {
-		if (state.getName().equals("StateFree") ||
-				state.getName().equals("StateArcade") ||
+		if (state.getName().equals("StatePlayingFree") ||
+				state.getName().equals("StatePlayingArcade") ||
 				state.getName().equals("StatePlaying")) {
 			StatePlaying sp = (StatePlaying)state;
 			sp.resetPuzzle();
@@ -83,15 +91,15 @@ public class Game implements Serializable, Storable {
 		if (state == null) {
             Thread.sleep(100);
 		} else {
-			String nextState = state.checkForStateChange(args);
+//			String nextState = state.checkForStateChange(args);
 			
-			if (nextState == null) {
+//			if (nextState == null) {
 				state.update(elapsedTime);
-			} else if (nextState.equals("backState")) {
-				backState();
-			} else {
-				setState(nextState);
-			}
+//			} else if (nextState.equals("backState")) {
+//				backState();
+//			} else {
+//				setState(nextState);
+//			}
 		}
 	}
 	
@@ -124,8 +132,12 @@ public class Game implements Serializable, Storable {
 			}
 		}
 	}
+
+//    public void setState(String nextState) {
+//        setState(nextState, null);
+//    }
 	
-	public void setState(String nextState) {
+	public void setState(String nextState, Bundle args) {
 		Log.d("puzzler", "setting new state...");
 		if (state != null) {
 			Log.d("puzzler", "stopping" + state + "...");
@@ -143,8 +155,8 @@ public class Game implements Serializable, Storable {
 	}
 	
 	public void startMusic() {
-		if (state.getName().equals("StateFree") ||
-				state.getName().equals("StateArcade") ||
+		if (state.getName().equals("StatePlayingFree") ||
+				state.getName().equals("StatePlayingArcade") ||
 				state.getName().equals("StatePlaying")) {
 			Sounds.startGameplayMusic();
 		} else {
@@ -184,7 +196,7 @@ public class Game implements Serializable, Storable {
 			stateList = (Deque<String>) sis.getSerializable("stateList");
 			
 			// then restore last used state to current state
-			setState(stateList.pop()); 
+			setState(stateList.pop(), null);
 			
 			// then restore what's in the now current state
 			Storable s = (Storable) state;
