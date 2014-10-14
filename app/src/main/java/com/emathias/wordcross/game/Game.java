@@ -4,12 +4,15 @@ import java.io.Serializable;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashMap;
+import java.util.Stack;
 
 import android.graphics.Canvas;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MotionEvent;
 
+import com.emathias.wordcross.data.FreeSettings;
+import com.emathias.wordcross.data.Keys;
 import com.emathias.wordcross.states.State;
 import com.emathias.wordcross.states.StateChangeListener;
 import com.emathias.wordcross.states.StateGridsizeMenu;
@@ -20,9 +23,7 @@ import com.emathias.wordcross.states.StatePlayingArcade;
 import com.emathias.wordcross.states.StatePlayingFree;
 import com.emathias.wordcross.states.StateSplash;
 import com.emathias.wordcross.states.Storable;
-import com.emathias.wordcross.tools.FreeSettings;
-import com.emathias.wordcross.tools.Data;
-import com.emathias.wordcross.tools.Sounds;
+import com.emathias.wordcross.data.Sounds;
 
 public class Game implements StateChangeListener, Serializable, Storable {
 	private static final long serialVersionUID = 5221918436429905162L;
@@ -30,8 +31,8 @@ public class Game implements StateChangeListener, Serializable, Storable {
     private State state;
     private HashMap<String, State> states = new HashMap<>();
 
-    private Deque<String> stateList = new ArrayDeque<>();
-	
+    private Stack<String> stateList = new Stack<>();
+
 	public boolean done = false;
 	
 	public Game() {
@@ -69,8 +70,13 @@ public class Game implements StateChangeListener, Serializable, Storable {
 //			Data.puzzleSize = FreeSettings.getRandomPuzzleSize();
 //			Data.removePercent = FreeSettings.getRandomRemovePercent();
 //			Data.symmetric = FreeSettings.getRandomSymmetric();
+
+            final Bundle args = new Bundle();
+            args.putInt(Keys.CURRENT_PUZZLE_SIZE, FreeSettings.getRandomPuzzleSize());
+            args.putInt(Keys.CURRENT_PUZZLE_REMOVE_COUNT, FreeSettings.getRandomRemovePercent());
+            args.putBoolean(Keys.CURRENT_PUZZLE_SYMMETRIC, FreeSettings.getRandomSymmetric());
 			
-			sp.start(null);
+			sp.start(args);
 		}
 	}
 	
@@ -145,12 +151,14 @@ public class Game implements StateChangeListener, Serializable, Storable {
 			//stateList.push(state.getName());
 		}
 		
-		state = states.get(nextState);
+		State state = states.get(nextState);
 
 		if (state != null) {
 		    Log.d("puzzler", "starting" + state + "...");
 			stateList.push(nextState);
 			state.start(args);
+            this.state = state;
+
 		}
 	}
 	
@@ -179,10 +187,11 @@ public class Game implements StateChangeListener, Serializable, Storable {
 		Log.d("puzzler", "  " + state);
 		
 		// first store what's in the current state
-		if (s != null)
-			s.store(sis);
+		if (s != null) {
+            s.store(sis);
+        }
 		
-		sis.putSerializable("stateList", (Serializable) stateList);
+		sis.putSerializable("stateList", stateList);
 	}
 
 	@SuppressWarnings("unchecked")
@@ -193,7 +202,7 @@ public class Game implements StateChangeListener, Serializable, Storable {
 		
 		try {
 			// first restore the state stack
-			stateList = (Deque<String>) sis.getSerializable("stateList");
+			stateList = (Stack<String>) sis.getSerializable("stateList");
 			
 			// then restore last used state to current state
 			setState(stateList.pop(), null);

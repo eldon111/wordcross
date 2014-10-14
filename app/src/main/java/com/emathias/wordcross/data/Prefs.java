@@ -1,4 +1,4 @@
-package com.emathias.wordcross.tools;
+package com.emathias.wordcross.data;
 
 import android.content.Context;
 import android.content.SharedPreferences;

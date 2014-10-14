@@ -34,7 +34,7 @@ public class GLWordCrossView extends GLSurfaceView {
 
 
 //    public void onBackPressed() {
-//        g.onBackPressed();
+//        game.onBackPressed();
 //    }
 
 //    public void loop() {
@@ -48,7 +48,7 @@ public class GLWordCrossView extends GLSurfaceView {
 ////                Debug.startMethodTracing("wordcross");
 //                c = holder.lockCanvas();
 //                synchronized (holder) {
-//                    if (g.done) {
+//                    if (game.done) {
 //                        running = false;
 //                    }
 //
@@ -56,8 +56,8 @@ public class GLWordCrossView extends GLSurfaceView {
 //                    lastTime += elapsedTime;
 ////                    Log.d("wordcross", "elapsed time: " + elapsedTime);
 //
-//                    g.update(elapsedTime);
-//                    g.draw(c);
+//                    game.update(elapsedTime);
+//                    game.draw(c);
 //                }
 ////                Debug.stopMethodTracing();
 //            } catch (Exception e) {
@@ -80,7 +80,7 @@ public class GLWordCrossView extends GLSurfaceView {
 //    public boolean onTouchEvent(MotionEvent event) {
 //        Log.v("testcanvas", "surface touched");
 //
-//        g.onTouch(event);
+//        game.onTouch(event);
 //
 //        return true;
 //    }

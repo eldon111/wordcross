@@ -1,12 +1,11 @@
 package com.emathias.wordcross.activity;
 
 import com.emathias.wordcross.R;
-import com.emathias.wordcross.tools.FreeSettings;
+import com.emathias.wordcross.data.FreeSettings;
 
 import android.app.Activity;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
 import android.widget.CheckBox;
 
 import butterknife.ButterKnife;
@@ -38,55 +37,46 @@ public class FreeSettingsActivity extends Activity {
     
     @OnClick(R.id.chkSize3)
     public void onClickSize3() {
-        chkSize3.setChecked(!chkSize3.isChecked());
         FreeSettings.setPuzzleSize(3, chkSize3.isChecked());
     }
 
     @OnClick(R.id.chkSize4)
     public void onClickSize4() {
-        chkSize4.setChecked(!chkSize4.isChecked());
         FreeSettings.setPuzzleSize(4, chkSize4.isChecked());
     }
 
     @OnClick(R.id.chkSize5)
     public void onClickSize5() {
-        chkSize5.setChecked(!chkSize5.isChecked());
         FreeSettings.setPuzzleSize(5, chkSize5.isChecked());
     }
 
     @OnClick(R.id.chkSize6)
     public void onClickSize6() {
-        chkSize6.setChecked(!chkSize6.isChecked());
         FreeSettings.setPuzzleSize(6, chkSize6.isChecked());
     }
 
     @OnClick(R.id.chkDiffEasy)
     public void onClickDiffEasy() {
-        chkDiffEasy.setChecked(!chkDiffEasy.isChecked());
         FreeSettings.setDifficulty(FreeSettings.EASY, chkDiffEasy.isChecked());
     }
 
     @OnClick(R.id.chkDiffMedium)
     public void onClickDiffMedium() {
-        chkDiffMedium.setChecked(!chkDiffMedium.isChecked());
         FreeSettings.setDifficulty(FreeSettings.MEDIUM, chkDiffMedium.isChecked());
     }
 
     @OnClick(R.id.chkDiffHard)
     public void onClickDiffHard() {
-        chkDiffHard.setChecked(!chkDiffHard.isChecked());
         FreeSettings.setDifficulty(FreeSettings.HARD, chkDiffHard.isChecked());
     }
 
     @OnClick(R.id.chkTypeSymmetric)
     public void onClickTypeSymmetric() {
-        chkTypeSymmetric.setChecked(!chkTypeSymmetric.isChecked());
         FreeSettings.setSymmetric(chkTypeSymmetric.isChecked());
     }
 
     @OnClick(R.id.chkTypeAsymmetric)
     public void onClickTypeAsymmetric() {
-        chkTypeAsymmetric.setChecked(!chkTypeAsymmetric.isChecked());
         FreeSettings.setAsymmetric(chkTypeAsymmetric.isChecked());
     }
     

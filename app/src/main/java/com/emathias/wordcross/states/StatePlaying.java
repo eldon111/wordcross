@@ -13,15 +13,12 @@ import android.view.MotionEvent;
 import com.emathias.wordcross.game.Letter;
 import com.emathias.wordcross.game.Socket;
 import com.emathias.wordcross.game.Sprite;
-import com.emathias.wordcross.tools.ArcadeLevels;
-import com.emathias.wordcross.tools.Data;
-import com.emathias.wordcross.tools.FreeSettings;
-import com.emathias.wordcross.tools.Images;
-import com.emathias.wordcross.tools.Keys;
-import com.emathias.wordcross.tools.Prefs;
-import com.emathias.wordcross.tools.PuzzleLoader;
-import com.emathias.wordcross.tools.Sounds;
-import com.emathias.wordcross.tools.Stats;
+import com.emathias.wordcross.data.Images;
+import com.emathias.wordcross.data.Keys;
+import com.emathias.wordcross.data.Prefs;
+import com.emathias.wordcross.data.Puzzles;
+import com.emathias.wordcross.data.Sounds;
+import com.emathias.wordcross.data.Stats;
 
 import java.io.Serializable;
 import java.util.LinkedList;
@@ -66,18 +63,15 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 	 */
 	int width; // width of screen
 	int height; // height of screen
-	int minDimension; // the smaller of width and height
+//	int minDimension; // the smaller of width and height
 	int puzzleContainerSize;
 	int cacheContX;
 	int cacheContY;
-	int puzzleSize; // number of cells in each row/col
-//	int puzzleX; // xpos of puzzle grid
-//	int puzzleY; // ypos of puzzle grid
 	int cacheX;
 	int cacheY;
-	int cacheWidth; // the width of the cache in sockets
-	int cellSize; // dimension of each letter
-	int cacheSize; // total number of letters starting in cache
+//	int cacheWidth; // the width of the cache in sockets
+	int cellSize; // dimension of each letterNum
+//	int cacheSize; // total number of letters starting in cache
 
     float timerRotatePercent = 0;
 	static final float TIMER_DEGREES_PER_SECOND = 20f;
@@ -130,7 +124,7 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 	int flashCount = 0;
 	static final int FLASH_COUNT = 12;
 	
-	long bt; // to store current best time at puzzle start
+//	long bt; // to store current best time at puzzle start
 
     int currentPuzzleSize;
     int currentPuzzleRemoveCount;
@@ -152,15 +146,29 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		this.width = width;
 		this.height = height;
 				
-		minDimension = Math.min(width, height);
+		int minDimension = Math.min(width, height);
 		
 		/*
 		 * this represents the portionof the puzzle background image
 		 * that is the border around the puzzle, and should not be drawn
-		 * over by letter cells
+		 * over by letterNum cells
 		 */
 		puzzlePadding = (int) (minDimension * puzzlePaddingPercentage);
-		
+
+        puzzleContainerSize = minDimension;
+        cellSize = (puzzleContainerSize - (2 * puzzlePadding)) / currentPuzzleSize;
+        for (Letter l : letters) {
+            l.loadLetterImage(cellSize);
+        }
+
+        letterFixed = new Sprite(Images.getAssetImage("fixed.png", cellSize));
+        letterCorrect = new Sprite(Images.getAssetImage("movablecorrect.png", cellSize));
+        letterIncorrect = new Sprite(Images.getAssetImage("movableincorrect.png", cellSize));
+        letterPartial = new Sprite(Images.getAssetImage("movablepartial.png", cellSize));
+
+        puzzleSocket = Images.getAssetImage("puzzlesocket.png", cellSize);
+        cacheSocket = Images.getAssetImage("cachesocket.png", cellSize);
+
 		/*
 		 * this isn't necessarily the width, but will always be the smaller
 		 * of the two dimensions of the cache
@@ -169,16 +177,15 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 
         int timerWidth = (cacheMinDimension * 7 / 16);
         int timerHeight = timerWidth * 3 / 8;
-		
+
 		timerTextSize = timerHeight / 3;
 		whitePaint.setTextSize(timerTextSize);
 		finishPaint.setTextSize(timerTextSize * 7 / 4);
 
         int symmetricWidth = minDimension / 3;
         int symmetricHeight = symmetricWidth * 3 / 10;
-		
+
 //		puzzleContHeight = puzzleContainerSize = minDimension;
-        puzzleContainerSize = minDimension;
 
         symmetricTextX = (puzzleContainerSize - symmetricWidth) / 2 + (symmetricWidth * 27 / 200);
         symmetricTextY = (-minDimension / 60) + (symmetricHeight * 37 / 60);
@@ -299,36 +306,55 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 //	}
 
     abstract String completeNextImageName();
+
+    private void initGameboard() {
+        initSockets();
+
+        letters = Puzzles.loadPuzzle(currentPuzzleSize, currentPuzzleSymmetric);
+
+        // load all letters into puzzle sockets
+        for (int i = 0; i < currentPuzzleSize; i++) {
+            for (int j = 0; j < currentPuzzleSize; j++) {
+                puzzle[i][j].setLetter(letters[(currentPuzzleSize * i) + j]);
+            }
+        }
+
+        // remove some letters from the puzzle into the cache
+        // these will be the movable letters
+        removePuzzleLetters();
+
+        Stats.resetGameMoves();
+        Stats.addGamePlayed();
+
+        currentTime = 0;
+
+        if (Prefs.getBoolean(Keys.SOUND_ON)) {
+            Sounds.playPuzzleStart();
+            Sounds.startGameplayMusic();
+        }
+    }
 	
 	private void initSockets() {
-		// create new cells since none currently exist
-		puzzle = new Socket[puzzleSize][puzzleSize];
-		for (int i = 0; i < puzzleSize; i++) {
-			for (int j = 0; j < puzzleSize; j++) {
+		puzzle = new Socket[currentPuzzleSize][currentPuzzleSize];
+		for (int i = 0; i < currentPuzzleSize; i++) {
+			for (int j = 0; j < currentPuzzleSize; j++) {
 				puzzle[i][j] = new Socket();
 			}
 		}
 		
-		cache = new Socket[cacheWidth][puzzleSize];
-		
+		cache = new Socket[getCacheWidth()][currentPuzzleSize];
 		for (int i = 0; i < cache.length; i++) {
 			for (int j = 0; j < cache[0].length; j++) {
 				cache[i][j] = new Socket();
 			}
 		}
-		
-		// holds all letters in puzzle
-		letters = new Letter[puzzleSize * puzzleSize];
-//		for (int i = 0; i < letters.length; i++) {
-//			letters[i] = new Letter(null);
-//		}
 	}
 	
 	/**
 	 * Start a new game with specified puzzle size and difficulty.
 	 * This method will reset everything and load a new random puzzle.
 	 */
-	//public void newGame(int puzzleSize, int difficulty) {
+	//public void newGame(int currentPuzzleSize, int difficulty) {
 	public void newGame() {
 		
 		Log.d("puzzler","starting new game...");
@@ -342,47 +368,46 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		if (state == STATE_NEW) {
 			
 			// load a random puzzle from file and input it into 'letters'
-			PuzzleLoader.loadPuzzle(letters, currentPuzzleSymmetric);
+//			letters = Puzzles.loadPuzzle(currentPuzzleSize, currentPuzzleSymmetric);
 			
 			Log.d("puzzler","puzzle loaded from file.");
 			
 			// function that chooses cache size based on factors
 			// like difficulty rating and puzzle size
-			determineCacheSize();
+//			getCacheSize();
 			
-			Log.d("puzzler","cache size determined: " + cacheSize);
+//			Log.d("puzzler","cache size determined: " + getCacheSize());
 			
-			// set letter sizes
-			for (Letter l : letters) {
-                l.loadLetterImage(cellSize);
-//				l.destRect = new RectF(0, 0, cellSize, cellSize);
-			}
+			// set letterNum sizes
+//			for (Letter l : letters) {
+//                l.loadLetterImage(cellSize);
+////				l.destRect = new RectF(0, 0, cellSize, cellSize);
+//			}
 			
 			// sets letters in puzzle sockets
-			for (int i = 0; i < puzzleSize; i++) {
-				for (int j = 0; j < puzzleSize; j++) {
-					puzzle[i][j].setLetter(letters[(puzzleSize * i) + j]);
-					/*letters[(puzzleSize * i) + j].x = puzzle[i][j].x;
-					letters[(puzzleSize * i) + j].y = puzzle[i][j].y;
-					letters[(puzzleSize * i) + j].targetX = -1;
-					letters[(puzzleSize * i) + j].targetY = -1;*/
-				}
-			}
+//			for (int i = 0; i < currentPuzzleSize; i++) {
+//				for (int j = 0; j < currentPuzzleSize; j++) {
+//					puzzle[i][j].setLetter(letters[(currentPuzzleSize * i) + j]);
+//					/*letters[(currentPuzzleSize * i) + j].x = puzzle[i][j].x;
+//					letters[(currentPuzzleSize * i) + j].y = puzzle[i][j].y;
+//					letters[(currentPuzzleSize * i) + j].targetX = -1;
+//					letters[(currentPuzzleSize * i) + j].targetY = -1;*/
+//				}
+//			}
 			
 			// remove random letters from puzzle into the cache
-			removePuzzleLetters();
+//			removePuzzleLetters();
 			
-			Log.d("puzzler","letters removed to cache.");
+//			Log.d("puzzler","letters removed to cache.");
 			
-			currentTime = 0;
+//			currentTime = 0;
 			
-			Stats.resetGameMoves();
-//			Stats.addGamePlayed();
-            Data.arcadeLevels().totalGamesPlayed++;
-            Data.saveArcadeLevels();
+//			Stats.resetGameMoves();
+//            Stats.addGamePlayed();
+//            Data.saveArcadeLevels();
 
-//			bt = Stats.getProgress(puzzleSize).getLevel(Data.currentLevel).getBestTime();
-			bt = Data.arcadeLevels().getCategory(puzzleSize).levels.get(Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL)).bestTime;
+//			bt = Stats.getProgress(currentPuzzleSize).getLevel(Data.currentLevel).getBestTime();
+//			bt = arcadeLevels.getCategory(currentPuzzleSize).levels.get(Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL)).bestTime;
 
 			/*if (name.equals("StatePlayingArcade") && !adDisplayed) {
 				adDisplayed = true;
@@ -400,26 +425,26 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		
 		//state = STATE_PLAYING;		
 		
-		if (Prefs.getBoolean(Keys.SOUND_ON)) {
-			Sounds.playPuzzleStart();
-			Sounds.startGameplayMusic();
-		}
+//		if (Prefs.getBoolean(Keys.SOUND_ON)) {
+//			Sounds.playPuzzleStart();
+//			Sounds.startGameplayMusic();
+//		}
 	}
 	
 	private void setLetterPositions() {
 		/*
 		 * Set letter size and positions based on puzzle size and container
 		 * dimensions.  The puzzle container should be square with equal
-		 * padding areas on all sides, making letter sizing easy.
+		 * padding areas on all sides, making letterNum sizing easy.
 		 */
-		cellSize = (puzzleContainerSize - (2 * puzzlePadding)) / puzzleSize;
-        letterFixed = new Sprite(Images.getAssetImage("fixed.png", cellSize));
-        letterCorrect = new Sprite(Images.getAssetImage("movablecorrect.png", cellSize));
-        letterIncorrect = new Sprite(Images.getAssetImage("movableincorrect.png", cellSize));
-        letterPartial = new Sprite(Images.getAssetImage("movablepartial.png", cellSize));
-
-        puzzleSocket = Images.getAssetImage("puzzlesocket.png", cellSize);
-        cacheSocket = Images.getAssetImage("cachesocket.png", cellSize);
+//		cellSize = (puzzleContainerSize - (2 * puzzlePadding)) / currentPuzzleSize;
+//        letterFixed = new Sprite(Images.getAssetImage("fixed.png", cellSize));
+//        letterCorrect = new Sprite(Images.getAssetImage("movablecorrect.png", cellSize));
+//        letterIncorrect = new Sprite(Images.getAssetImage("movableincorrect.png", cellSize));
+//        letterPartial = new Sprite(Images.getAssetImage("movablepartial.png", cellSize));
+//
+//        puzzleSocket = Images.getAssetImage("puzzlesocket.png", cellSize);
+//        cacheSocket = Images.getAssetImage("cachesocket.png", cellSize);
 
 		//destRect = new RectF(0, 0, cellSize, cellSize);
 		
@@ -427,24 +452,23 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		 *  set the positions of each letter in both puzzle and cache.
 		 *  These will be used mainly for detecting screen touches.  This
 		 *  needs to be done every time the orientation changes because
-		 *  of differences in the positions of the containers, so we
-		 *  leave it out of the preceding 'if' block
+		 *  of differences in the positions of the containers
 		 */
-		for (int i = 0; i < puzzleSize; i++) {
-			for (int j = 0; j < puzzleSize; j++) {
+		for (int i = 0; i < currentPuzzleSize; i++) {
+			for (int j = 0; j < currentPuzzleSize; j++) {
 				/*puzzle[i][j].x = puzzleX + (cellSize * j);
 				puzzle[i][j].y = puzzleY + (cellSize * i);*/
                 puzzle[i][j].sprite = new Sprite(puzzleSocket, puzzlePadding + (cellSize * j), puzzlePadding + (cellSize * i));
 //				puzzle[i][j].dstRect = new RectF(puzzlePadding + (cellSize * j), puzzlePadding + (cellSize * i),
 //                        puzzlePadding + (cellSize * j) + cellSize, puzzlePadding + (cellSize * i) + cellSize);
 				//puzzle[i][j].size = cellSize;
-				puzzle[i][j].setLetter(puzzle[i][j].letter);
+				puzzle[i][j].setLetter(puzzle[i][j].getLetter());
 			}
 		}
 		
 		//Queue<Letter> cachedLetters = new Queue<Letter>();
 		if (width > height) {
-			cacheX = cacheContX + ((width - cacheContX) - (cellSize * cacheWidth)) / 2 + puzzleSize;
+			cacheX = cacheContX + ((width - cacheContX) - (cellSize * getCacheWidth())) / 2 + currentPuzzleSize;
 			cacheY = puzzlePadding;
 			for (int i = 0; i < cache.length; i++) {
 				for (int j = 0; j < cache[0].length; j++) {
@@ -454,14 +478,14 @@ public abstract class StatePlaying extends State implements Serializable, Storab
                     cache[i][j].sprite = new Sprite(cacheSocket, cacheX + (cellSize * i), cacheY + (cellSize * j));
 //					cache[i][j].dstRect = new RectF(cacheX + (cellSize * i), cacheY + (cellSize * j),
 //							cacheX + (cellSize * i) + cellSize, cacheY + (cellSize * j) + cellSize);
-					cache[i][j].setLetter(cache[i][j].letter);
-					//if (cache[i][j].letter != null)
-						//cachedLetters.push(cache[i][j].letter);
+					cache[i][j].setLetter(cache[i][j].getLetter());
+					//if (cache[i][j].letterNum != null)
+						//cachedLetters.push(cache[i][j].letterNum);
 				}
 			}
 		} else {
 			cacheX = puzzlePadding;
-			cacheY = cacheContY + ((height - cacheContY) - (cellSize * cacheWidth)) / 2 + (cacheMinDimension * 3 / 160); // + puzzleSize;
+			cacheY = cacheContY + ((height - cacheContY) - (cellSize * getCacheWidth())) / 2 + (cacheMinDimension * 3 / 160); // + currentPuzzleSize;
 			for (int i = 0; i < cache[0].length; i++) {
 				for (int j = 0; j < cache.length; j++) {
 					/*cache[j][i].x = cacheX + (cellSize * i);
@@ -473,33 +497,38 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 //							cacheX + (cellSize * i) + cellSize, cacheY + (cellSize * j) + cellSize);
 					
 					// TODO change x and y for each cache socket for portrait
-					//cache[j][i].setLetter(cache[j][i].letter);
-					cache[j][i].setLetter(cache[j][i].letter);
+					//cache[j][i].setLetter(cache[j][i].letterNum);
+					cache[j][i].setLetter(cache[j][i].getLetter());
 					
-					//if (cache[i][j].letter != null)
-						//cachedLetters.push(cache[i][j].letter);
+					//if (cache[i][j].letterNum != null)
+						//cachedLetters.push(cache[i][j].letterNum);
 					/*int tot = (i * cache.length + j);
 					cache[tot / cache[0].length][tot % cache[0].length].setLetter(
-							cache[j][i].letter);*/
+							cache[j][i].letterNum);*/
 				}
 			}
 		}
 	}
+
+    private int getCacheWidth() {
+        return currentPuzzleSize - 1;
+    }
 	
 	/**
 	 * This function determines cache size based on factors like puzzle
 	 * size and selected difficulty.
 	 */
-	private void determineCacheSize() {
-//		cacheSize = ((puzzleSize * puzzleSize) * removePercent) / 100;
-        cacheSize = currentPuzzleRemoveCount;
-		if (cacheSize > (cacheWidth * puzzleSize))
-			cacheSize = (cacheWidth * puzzleSize);
+	private int getCacheSize() {
+//		cacheSize = ((currentPuzzleSize * currentPuzzleSize) * removePercent) / 100;
+        int cacheSize = currentPuzzleRemoveCount;
+		if (cacheSize > (getCacheWidth() * currentPuzzleSize))
+			cacheSize = (getCacheWidth() * currentPuzzleSize);
+        return cacheSize;
 	}
 	
 	/**
 	 * This function removes letters from the puzzle to fill the cache
-	 * trying to spread the letter removal somewhat evenly across the puzzle.
+	 * trying to spread the letterNum removal somewhat evenly across the puzzle.
 	 */
 	private void removePuzzleLetters() {
 		int r;
@@ -509,39 +538,39 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		
 		// TODO: remove letters more evenly across board
 		
-		for (int i = 0; i < cacheSize; i++) {
-			r = (int) (Math.random() * (puzzleSize * puzzleSize));
-			if (puzzle[r / puzzleSize][r % puzzleSize].letter != null) {
+		for (int i = 0; i < getCacheSize(); i++) {
+			r = (int) (Math.random() * (currentPuzzleSize * currentPuzzleSize));
+			if (puzzle[r / currentPuzzleSize][r % currentPuzzleSize].hasLetter()) {
 				cache[i % cache.length][i / cache.length].setLetter(
-						puzzle[r / puzzleSize][r % puzzleSize].letter);
-				puzzle[r / puzzleSize][r % puzzleSize].letter = null;
-				cache[i % cache.length][i / cache.length].letter.movable = true;
+						puzzle[r / currentPuzzleSize][r % currentPuzzleSize].getLetter());
+				puzzle[r / currentPuzzleSize][r % currentPuzzleSize].setLetter(null);
+				cache[i % cache.length][i / cache.length].getLetter().movable = true;
 			} else {
 				i--;
 			}
 		}
 
 		/*for (int i = 0; i < cacheSize; i++) {
-			r = (int) (Math.random() * (puzzleSize * puzzleSize));
+			r = (int) (Math.random() * (currentPuzzleSize * currentPuzzleSize));
 			cr = 0;
 			cc = 0;
 			count++;
-			if (puzzle[r / puzzleSize][r % puzzleSize].letter == null) {
+			if (puzzle[r / currentPuzzleSize][r % currentPuzzleSize].letterNum == null) {
 				i--;
 				continue;
 			}
-			if (puzzle[r / puzzleSize][r % puzzleSize].letter.letter != 0) {
-				for (int j = 0; j < puzzleSize; j++) {
-					if (puzzle[r / puzzleSize][j].letter.letter == 0)
+			if (puzzle[r / currentPuzzleSize][r % currentPuzzleSize].letterNum.letterNum != 0) {
+				for (int j = 0; j < currentPuzzleSize; j++) {
+					if (puzzle[r / currentPuzzleSize][j].letterNum.letterNum == 0)
 						cr++;
-					if (puzzle[j][r % puzzleSize].letter.letter == 0)
+					if (puzzle[j][r % currentPuzzleSize].letterNum.letterNum == 0)
 						cc++;
 				}
-				if ((cr < cacheWidth && cc < puzzleSize - 1) || count > cacheSize * 4) {
-					cache[i % cacheWidth][i / cacheWidth].letter
-							= puzzle[r / puzzleSize][r % puzzleSize].letter;
-					cache[i % cacheWidth][i / cacheWidth].letter.movable = true;
-					puzzle[r / puzzleSize][r % puzzleSize].letter = null;
+				if ((cr < cacheWidth && cc < currentPuzzleSize - 1) || count > cacheSize * 4) {
+					cache[i % cacheWidth][i / cacheWidth].letterNum
+							= puzzle[r / currentPuzzleSize][r % currentPuzzleSize].letterNum;
+					cache[i % cacheWidth][i / cacheWidth].letterNum.movable = true;
+					puzzle[r / currentPuzzleSize][r % currentPuzzleSize].letterNum = null;
 				} else {
 					i--;
 				}
@@ -596,8 +625,9 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		
 		// if level is complete, stop updating timer
 		//if (state == STATE_FINISHING || state == STATE_COMPLETE || state == STATE_NEW)
-		if (state != STATE_PLAYING)
-			return;
+		if (state != STATE_PLAYING) {
+            return;
+        }
 		
 		if (timerGear != null) {
 			if ((currentTime / 1000) != ((currentTime - elapsedTime) / 1000)) {
@@ -628,20 +658,7 @@ public abstract class StatePlaying extends State implements Serializable, Storab
             return;
         }
 		
-		// clear screen
-//		c.drawPaint(blackPaint);
-		
-		/*destRect.left = 0;
-		destRect.top = 0;
-		destRect.right = width;
-		destRect.bottom = height;*/
-		
-		// draw game and cache backgrounds, which can change with screen
-		// orientation change
-		//if (width > height) {
-			//destRect.offset(offsetX, offsetY);
         bg.draw(c);
-//		c.drawBitmap(bg.getImage(), null, bg.destRect, null);
 
         // flashing background when level is complete
 		if (flashCount > 0) {
@@ -651,88 +668,24 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 			flashCount--;
 		}
 			
-			// want the timer gear to be under the cache
-//			c.save();
-//			c.rotate(timerRotatePercent, timerGear.destRect.centerX(), timerGear.destRect.centerY());
-//					(timerGear.destRect.left + timerGear.destRect.right) / 2,
-//					(timerGear.destRect.top + timerGear.destRect.bottom) / 2);
-            timerMatrix.reset();
-            timerMatrix.postRotate(timerRotatePercent, timerGear.destRect.centerX(), timerGear.destRect.centerY());
-            timerGear.draw(c, timerMatrix, null);
-//			c.drawBitmap(timerGear.getImage(), null, timerGear.destRect, letterPaint);
-//			c.restore();
-						
-			/*destRect.left = cacheContX;
-			destRect.top = cacheContY;
-			destRect.right = cacheContX + cacheMinDimension;
-			destRect.bottom = cacheContY + minDimension;
-			destRect.offset(offsetX, offsetY);*/
-//			c.drawBitmap(cacheBg.getImage(), null, cacheBg.destRect, null);
-		/*} else {
-			//destRect.offset(offsetX, offsetY);
-			c.drawBitmap(bg.getImage(), null, bg.destRect, null);
-			
-			// want the timer gear to be under the cache
-			c.drawBitmap(timerGear.getImage(), null, timerGear.destRect, letterPaint);
-			
-			int offset = (height - width) / 2;
-			c.save();
-			
-			c.rotate(90, width / 2f, height / 2f);
-			
-			destRect.left = cacheContY - offset;
-			destRect.top = cacheContX + offset;
-			destRect.right = destRect.left + cacheMinDimension;
-			destRect.bottom = destRect.top + minDimension;
-			destRect.offset(offsetY, -offsetX);
-			c.drawBitmap(Images.cacheBackground, null, destRect, null);
-			
-			c.restore();
-		}*/
-		
-		//draw puzzle background which will always be the same
-		/*destRect.left = puzzleContX;
-		destRect.top = puzzleContY;
-		destRect.right = destRect.left + puzzleContainerSize;
-		destRect.bottom = destRect.top + puzzleContHeight;
-		destRect.offset(offsetX, offsetY);*/
-//		c.drawBitmap(puzzleBg.getImage(), null, puzzleBg.destRect, null);
-		
+        timerMatrix.reset();
+        timerMatrix.postRotate(timerRotatePercent, timerGear.destRect.centerX(), timerGear.destRect.centerY());
+        timerGear.draw(c, timerMatrix, null);
+
 		// draw puzzle sockets
-		for (int i = 0; i < puzzleSize; i++) {
-			for (int j = 0; j < puzzleSize; j++) {
-				/*destRect.left = puzzle[i][j].x;
-				destRect.top = puzzle[i][j].y;
-				destRect.right = destRect.left + cellSize;
-				destRect.bottom = destRect.top + cellSize;
-				destRect.offset(offsetX, offsetY);*/
-				
-//				c.drawBitmap(Images.puzzleSocket, null, puzzle[i][j].dstRect, letterPaint);
+		for (int i = 0; i < currentPuzzleSize; i++) {
+			for (int j = 0; j < currentPuzzleSize; j++) {
                 puzzle[i][j].sprite.draw(c);
 			}	
 		}
 		
 		// draw cache sockets
-		for (int i = 0; i < cacheWidth; i++) {
-			for (int j = 0; j < puzzleSize; j++) {
-				/*destRect.left = cache[i][j].x;
-				destRect.top = cache[i][j].y;
-				destRect.right = destRect.left + cellSize;
-				destRect.bottom = destRect.top + cellSize;
-				destRect.offset(offsetX, offsetY);*/
-				
-//				c.drawBitmap(Images.cacheSocket, null, cache[i][j].dstRect, letterPaint);
+		for (int i = 0; i < getCacheWidth(); i++) {
+			for (int j = 0; j < currentPuzzleSize; j++) {
                 cache[i][j].sprite.draw(c);
 			}
 		}
 		
-		// draw timer
-		/*destRect.left = timerX;
-		destRect.top = timerY;
-		destRect.right = timerX + timerWidth;
-		destRect.bottom = timerY + timerHeight;
-		destRect.offset(offsetX, offsetY);*/
-//		c.drawBitmap(timerHolder.getImage(), null, timerHolder.destRect, letterPaint);
         timerHolder.draw(c);
 		
 		//draw time
@@ -743,12 +696,9 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		if (seconds < 10)
 			time += "0";
 		time += seconds;
-//		c.drawText(time, timerTextX + offsetX, timerTextY + offsetY, whitePaint);
 		c.drawText(time, timerTextX, timerTextY, whitePaint);
 
 		// draw symmetric indicator
-		//c.drawRect(puzzleX + 50, 0, puzzleX + 240, 20, blackPaint);
-//		c.drawBitmap(symmetricHolder.getImage(), null, symmetricHolder.destRect, letterPaint);
 		if (currentPuzzleSymmetric)
 			c.drawText("Symmetric", symmetricTextX, symmetricTextY, whitePaint);
 		else
@@ -776,72 +726,21 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		if (state == STATE_FINISHING && showPuzzleTimer >= SHOW_PUZZLE_TIME) {
 			c.drawPaint(blackMaskPaint);
             completeIcon.draw(c);
-//			c.drawBitmap(completeIcon.getImage(), null, completeIcon.destRect, letterPaint);
 
             statsHolder.draw(c);
-//			c.drawBitmap(statsHolder.getImage(), null, statsHolder.destRect, letterPaint);
-			
+
 			// draw stats
 			String s = "" + seconds;
 			if (seconds < 10)
 				s = "0" + s;
 			c.drawText("Time: "+minutes+":"+s, statsHolder.destRect.left + timerTextSize * 2,
 					statsHolder.destRect.top + timerTextSize * 7 / 2, finishPaint);
-			c.drawText("Moves: "+Stats.gameMoves, statsHolder.destRect.left + timerTextSize * 2,
+			c.drawText("Moves: "+Stats.gameMoves(), statsHolder.destRect.left + timerTextSize * 2,
 					statsHolder.destRect.top + timerTextSize * 11 / 2, finishPaint);
 			
-//			if (name.equals("StatePlayingArcade")) {
-//				if ((seconds + (minutes * 60)) <= Data.arcadeLevels().getCategory(currentPuzzleSize).levels.get(Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL)).goldTimeLimit) {
-//                    medalGold.draw(c);
-////					c.drawBitmap(medalGold.getImage(), null, medalGold.destRect, letterPaint);
-//					//long bt = Stats.getProgress(puzzleSize).getLevel(Settings.currentLevel).getBestTime();
-//					String bts = "" + (bt / 60) + ":" + (bt % 60);
-//					if (seconds + (minutes * 60) < bt) {
-//						c.drawText("New Record!",
-//								statsHolder.destRect.left + timerTextSize * 2,
-//								statsHolder.destRect.top + timerTextSize * 33 / 4, finishPaint);
-//					} else {
-//						c.drawText("Best time:",
-//								statsHolder.destRect.left + timerTextSize * 2,
-//								statsHolder.destRect.top + timerTextSize * 15 / 2, finishPaint);
-//						c.drawText(bts,
-//								statsHolder.destRect.left + timerTextSize * 2,
-//								statsHolder.destRect.top + timerTextSize * 18 / 2, finishPaint);
-//					}
-//				} else if ((seconds + (minutes * 60)) <= Data.arcadeLevels().getCategory(currentPuzzleSize).levels.get(Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL)).silverTimeLimit) {
-//                    medalSilver.draw(c);
-////					c.drawBitmap(medalSilver.getImage(), null, medalSilver.destRect, letterPaint);
-//					long gt = Data.arcadeLevels().getCategory(puzzleSize).levels.get(Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL)).goldTimeLimit;
-//					String gts = "" + (gt / 60) + ":" + (gt % 60);
-//					c.drawText("Time for",
-//							statsHolder.destRect.left + timerTextSize * 2,
-//							statsHolder.destRect.top + timerTextSize * 15 / 2, finishPaint);
-//					c.drawText("gold: " + gts,
-//							statsHolder.destRect.left + timerTextSize * 2,
-//							statsHolder.destRect.top + timerTextSize * 18 / 2, finishPaint);
-//				} else {
-//                    medalBronze.draw(c);
-////					c.drawBitmap(medalBronze.getImage(), null, medalBronze.destRect, letterPaint);
-//					long st = Data.arcadeLevels().getCategory(puzzleSize).levels.get(Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL)).silverTimeLimit;
-//					String sts = "" + (st / 60) + ":" + (st % 60);
-//					c.drawText("Time for",
-//							statsHolder.destRect.left + timerTextSize * 2,
-//							statsHolder.destRect.top + timerTextSize * 15 / 2, finishPaint);
-//					c.drawText("silver: " + sts,
-//							statsHolder.destRect.left + timerTextSize * 2,
-//							statsHolder.destRect.top + timerTextSize * 18 / 2, finishPaint);
-//				}
-//			}
             completeDraw(c);
 			
-//			if (name.equals("StatePlayingFree")) {
-//				c.drawBitmap(completeNext.getImage(), null, completeNext.destRect, letterPaint);
-                completeNext.draw(c);
-//			} else {
-//				c.drawBitmap(completeContinue.getImage(), null, completeNext.destRect, letterPaint);
-//                completeContinue.draw(c);
-//			}
-//			c.drawBitmap(completeMenu.getImage(), null, completeMenu.destRect, letterPaint);
+            completeNext.draw(c);
             completeMenu.draw(c);
 		}
 	}
@@ -852,7 +751,7 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		if (!letter.movable) {
 			c.drawBitmap(letterFixed.getImage(), letter.sprite.destRect.left, letter.sprite.destRect.top, null);
 		} else {
-			if (source != null && source.letter == letter) {
+			if (source != null && source.getLetter() == letter) {
 				c.drawCircle(
 						letter.sprite.destRect.left + (cellSize / 2),
 						letter.sprite.destRect.top + (cellSize / 2),
@@ -861,18 +760,14 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 			}
 			if (letter.rowComplete && letter.colComplete &&
 					letter.rowCorrect ^ letter.colCorrect) {
-//				c.drawBitmap(letterPartial.getImage(), null, letter.sprite.destRect, letterPaint);
                 c.drawBitmap(letterPartial.getImage(), letter.sprite.destRect.left, letter.sprite.destRect.top, null);
 			} else if (letter.rowCorrect || letter.colCorrect) {
-//				c.drawBitmap(letterCorrect.getImage(), null, letter.sprite.destRect, letterPaint);
                 c.drawBitmap(letterCorrect.getImage(), letter.sprite.destRect.left, letter.sprite.destRect.top, null);
 			} else {
-//				c.drawBitmap(letterIncorrect.getImage(), null, letter.sprite.destRect, letterPaint);
                 c.drawBitmap(letterIncorrect.getImage(), letter.sprite.destRect.left, letter.sprite.destRect.top, null);
 			}
 		}
         letter.sprite.draw(c);
-//		c.drawBitmap(Images.letterImages[letter.letter], null, letter.sprite.destRect, letterPaint);
 	}
 	
 	public void onTouch(MotionEvent event) {
@@ -949,8 +844,8 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 			}
 			
 			if (source == null) {
-				if (touched.letter != null && touched.letter.movable) {
-					touched.letter.selected = true;
+				if (touched.hasLetter() && touched.getLetter().movable) {
+					touched.getLetter().selected = true;
 					source = touched;
 					dragOffsetX = (source.sprite.destRect.left - x);
 					dragOffsetY = (source.sprite.destRect.top - y);
@@ -974,21 +869,24 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		}
 		
 		if (event.getAction() == MotionEvent.ACTION_MOVE) {
-			if (source == null || source.letter == null)
-				return;
+			if (source == null || !source.hasLetter()) {
+                return;
+            }
 			
 			Log.v("puzzler", "dx: " + Math.abs(startX - x));
 			Log.v("puzzler", "dy: " + Math.abs(startY - y));
-			
-			if ((startX >= 0 || startY >= 0) &&
-					Math.abs(startX - x) < (minDimension / 9) &&
-					Math.abs(startY - y) < (minDimension / 9))
-				return;
+
+			if (!dragged &&
+                    (startX >= 0 || startY >= 0) &&
+					Math.abs(startX - x) < 100 &&
+					Math.abs(startY - y) < 100) {
+                return;
+            }
 			
 			dragged = true;
-			source.letter.isMoving = true;
+			source.getLetter().isMoving = true;
 			
-			source.letter.sprite.destRect.offsetTo(x + dragOffsetX, y + dragOffsetY);
+			source.getLetter().sprite.destRect.offsetTo(x + dragOffsetX, y + dragOffsetY);
 		}
 		
 		if (event.getAction() == MotionEvent.ACTION_UP) {
@@ -996,21 +894,21 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 				return;
 			
 			dragged = false;
-			source.letter.isMoving = false;
+			source.getLetter().isMoving = false;
 			
-			if (source == null || source.letter == null) {
+			if (source == null || !source.hasLetter()) {
 				if (Prefs.getBoolean(Keys.SOUND_ON))
 					Sounds.playTileError();
 				
 				return;
 			}
 				
-			// find socket at center point of dragged letter
-			touched = findSocketAt(source.letter.sprite.destRect.left + (cellSize / 2),
-					source.letter.sprite.destRect.top + (cellSize / 2));
+			// find socket at center point of dragged letterNum
+			touched = findSocketAt(source.getLetter().sprite.destRect.left + (cellSize / 2),
+					source.getLetter().sprite.destRect.top + (cellSize / 2));
 			
 			if (touched == null || touched == source) {
-				source.setLetter(source.letter);
+				source.setLetter(source.getLetter()); // resets letter's target
 				source = target = null;
 				
 				if (Prefs.getBoolean(Keys.SOUND_ON))
@@ -1032,12 +930,12 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 
 	private void swapLetters(Socket source, Socket target) {
 		// TODO: more code to set up animated moves
-		Letter tmp = source.letter;
-		source.setLetter(target.letter);
+		Letter tmp = source.getLetter();
+		source.setLetter(target.getLetter());
 		target.setLetter(tmp);
 
 		//try{Thread.sleep(170);}catch(Exception e){e.printStackTrace();}
-		while (target.letter.targetX != -1) {
+		while (target.getLetter().targetX != -1) {
 			try{Thread.sleep(10);}catch(Exception e){e.printStackTrace();}
 		}
 
@@ -1049,34 +947,34 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 	private Socket findSocketAt(float x, float y) {
 		Socket tmp = null;
 		
-		for (int i = 0; i < puzzleSize; i++) {
-			for (int j = 0; j < puzzleSize; j++) {
-				if (puzzle[i][j].letter != null) {
-					puzzle[i][j].letter.selected = false;
+		for (int i = 0; i < currentPuzzleSize; i++) {
+			for (int j = 0; j < currentPuzzleSize; j++) {
+				if (puzzle[i][j].hasLetter()) {
+					puzzle[i][j].getLetter().selected = false;
 				
-					if (!puzzle[i][j].letter.movable)
+					if (!puzzle[i][j].getLetter().movable)
 						continue;
 				}
 				
 				if (puzzle[i][j].contains(x, y)) {
-					// set touched letter variable
+					// set touched letterNum variable
 					Log.d("puzzler","socket touched");
 					tmp = puzzle[i][j];
 				}
 			}
 		}
 		
-		for (int i = 0; i < cacheWidth; i++) {
-			for (int j = 0; j < puzzleSize; j++) {
-				if (cache[i][j].letter != null) {
-					cache[i][j].letter.selected = false;
+		for (int i = 0; i < getCacheWidth(); i++) {
+			for (int j = 0; j < currentPuzzleSize; j++) {
+				if (cache[i][j].hasLetter()) {
+					cache[i][j].getLetter().selected = false;
 				
-					if (!cache[i][j].letter.movable)
+					if (!cache[i][j].getLetter().movable)
 						continue;
 				}
 				
 				if (cache[i][j].contains(x, y)) {
-					// set touched letter variable
+					// set touched letterNum variable
 					Log.d("puzzler","socket touched");
 					tmp = cache[i][j];
 				}
@@ -1088,7 +986,7 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 	
 	/**
 	 * checks each column and row for correct words and sets
-	 * the correct flag on each letter.  This should be called
+	 * the correct flag on each letterNum.  This should be called
 	 * any time the swap() function is called.  Or at least when
 	 * ever the swap involves sockets on the puzzle side.
 	 */
@@ -1110,14 +1008,14 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		boolean rowComplete;
 		boolean colComplete;
 		
-		for (int i = 0; i < puzzleSize; i++) {
-			int[] tmp = new int[puzzleSize];
+		for (int i = 0; i < currentPuzzleSize; i++) {
+			int[] tmp = new int[currentPuzzleSize];
 			
 			// check i^th row
 			rowComplete = true;
-			for (int j = 0; j < puzzleSize; j++) {
-				if (puzzle[i][j].letter != null) {
-					tmp[j] = puzzle[i][j].letter.letter;
+			for (int j = 0; j < currentPuzzleSize; j++) {
+				if (puzzle[i][j].hasLetter()) {
+					tmp[j] = puzzle[i][j].getLetter().letterNum;
 				} else {
 					tmp[j] = 0;
 					rowComplete = false;
@@ -1125,14 +1023,14 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 			}
 			
 			if (rowComplete) {
-				for (int j = 0; j < puzzleSize; j++)
-					puzzle[i][j].letter.rowComplete = true;
+				for (int j = 0; j < currentPuzzleSize; j++)
+					puzzle[i][j].getLetter().rowComplete = true;
 			}
 			
-			if (PuzzleLoader.checkWord(tmp)) {
-				for (int j = 0; j < puzzleSize; j++) {
-					puzzle[i][j].letter.correct = true;
-					puzzle[i][j].letter.rowCorrect = true;
+			if (Puzzles.checkWord(tmp)) {
+				for (int j = 0; j < currentPuzzleSize; j++) {
+					puzzle[i][j].getLetter().correct = true;
+					puzzle[i][j].getLetter().rowCorrect = true;
 				}
 			} else {
 				complete = false;
@@ -1140,9 +1038,9 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 
 			// check i^th col
 			colComplete = true;
-			for (int j = 0; j < puzzleSize; j++) {
-				if (puzzle[j][i].letter != null) {
-					tmp[j] = puzzle[j][i].letter.letter;
+			for (int j = 0; j < currentPuzzleSize; j++) {
+				if (puzzle[j][i].hasLetter()) {
+					tmp[j] = puzzle[j][i].getLetter().letterNum;
 				} else {
 					tmp[j] = 0;
 					colComplete = false;
@@ -1150,14 +1048,14 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 			}
 			
 			if (colComplete) {
-				for (int j = 0; j < puzzleSize; j++)
-					puzzle[j][i].letter.colComplete = true;
+				for (int j = 0; j < currentPuzzleSize; j++)
+					puzzle[j][i].getLetter().colComplete = true;
 			}
 			
-			if (PuzzleLoader.checkWord(tmp)) {
-				for (int j = 0; j < puzzleSize; j++) {
-					puzzle[j][i].letter.correct = true;
-					puzzle[j][i].letter.colCorrect = true;
+			if (Puzzles.checkWord(tmp)) {
+				for (int j = 0; j < currentPuzzleSize; j++) {
+					puzzle[j][i].getLetter().correct = true;
+					puzzle[j][i].getLetter().colCorrect = true;
 				}
 			} else {
 				complete = false;
@@ -1170,9 +1068,8 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 			showPuzzleTimer = 0;
 			flashCount = FLASH_COUNT;
 			
-//			Stats.addGameFinished();
-            Data.arcadeLevels().totalGamesFinished++;
-            Data.saveArcadeLevels();
+            Stats.addGameFinished();
+//            Data.saveArcadeLevels();
 			
 			Sounds.stopLoopingMusic();
 			
@@ -1199,7 +1096,7 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 //					}
 ////				}
 //			}
-            computeStats();
+            recordLevelCompletion();
 			
 			// TODO: take this out and only go to complete state when button
 			// is pressed from congrats screen
@@ -1212,7 +1109,7 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		}
 	}
 
-    abstract void computeStats();
+    abstract void recordLevelCompletion();
 	
 //	public void addPuzzleListener(PuzzleListener l) {
 //		listener = l;
@@ -1223,7 +1120,7 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		
 		skipLetterUpdate = true;
 		
-		Letter[] l = new Letter[cacheSize];
+		Letter[] l = new Letter[getCacheSize()];
 		
 		/*
 		 * grab all letters that are movable
@@ -1243,8 +1140,8 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		 * randomize letters by making 50 swaps
 		 */
 		for (int i = 0; i < 50; i++) {
-			int s = (int) (Math.random() * cacheSize);
-			int d = (int) (Math.random() * cacheSize);
+			int s = (int) (Math.random() * getCacheSize());
+			int d = (int) (Math.random() * getCacheSize());
 			
 			Letter tmp = l[s];
 			l[s] = l[d];
@@ -1254,7 +1151,7 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		/*
 		 * put letters into cache
 		 */
-		for (int i = 0; i < cacheSize; i++) {
+		for (int i = 0; i < getCacheSize(); i++) {
 			cache[i % cache.length][i / cache.length].setLetter(l[i]);
 		}
 		
@@ -1263,7 +1160,7 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		 */
         for (Socket[] aPuzzle : puzzle) {
             for (int j = 0; j < puzzle[0].length; j++) {
-                if (aPuzzle[j].letter != null && aPuzzle[j].letter.movable)
+                if (aPuzzle[j].hasLetter() && aPuzzle[j].getLetter().movable)
                     aPuzzle[j].setLetter(null);
             }
         }
@@ -1279,11 +1176,16 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		state = STATE_NEW;
 		initialized = false;
 
+        // this method will throw a nullpointer exception if no args are passed
+        // which is ... ok ..... for now
         currentPuzzleSize = args.getInt(Keys.CURRENT_PUZZLE_SIZE);
-        currentPuzzleRemoveCount = args.getInt(Keys.CURRENT_PUZZLE_SIZE);
+        currentPuzzleRemoveCount = args.getInt(Keys.CURRENT_PUZZLE_REMOVE_COUNT);
         currentPuzzleSymmetric = args.getBoolean(Keys.CURRENT_PUZZLE_SYMMETRIC);
-        puzzleSize = currentPuzzleSize;
-        cacheWidth = puzzleSize - 1;
+
+        initGameboard();
+
+//        puzzleSize = currentPuzzleSize;
+//        cacheWidth = currentPuzzleSize - 1;
 //		loadSettings();
 		
 //		if (Settings.soundOn) {
@@ -1306,10 +1208,10 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		Log.d("puzzler", "storing StatePlaying...");
 		
 		sis.putString("name", name);
-		sis.putInt("size", puzzleSize);
+		sis.putInt("size", currentPuzzleSize);
 		sis.putInt("state", state);
 		sis.putInt("cellSize", cellSize);
-		sis.putInt("cacheSize", cacheSize);
+//		sis.putInt("cacheSize", getCacheSize());
 		
 		//sis.putBoolean("initialized", initialized);
 		//sis.putSerializable("puzzle", puzzle);
@@ -1317,9 +1219,9 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		
 		for (int i = 0; i < puzzle.length; i++) {
 			for (int j = 0; j < puzzle.length; j++) {
-				if (puzzle[i][j].letter != null) {
-					sis.putInt("puzzle" + i + j, puzzle[i][j].letter.letter);
-					sis.putBoolean("puzzleletter" + i + j, puzzle[i][j].letter.movable);
+				if (puzzle[i][j].hasLetter()) {
+					sis.putInt("puzzle" + i + j, puzzle[i][j].getLetter().letterNum);
+					sis.putBoolean("puzzleletter" + i + j, puzzle[i][j].getLetter().movable);
 				} else {
 					sis.putInt("puzzle" + i + j, 0);
 				}
@@ -1328,9 +1230,9 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 		
 		for (int i = 0; i < cache.length; i++) {
 			for (int j = 0; j < cache[0].length; j++) {
-				if (cache[i][j].letter != null) {
-					sis.putInt("cache" + i + j, cache[i][j].letter.letter);
-					sis.putBoolean("cacheletter" + i + j, cache[i][j].letter.movable);
+				if (cache[i][j].hasLetter()) {
+					sis.putInt("cache" + i + j, cache[i][j].getLetter().letterNum);
+					sis.putBoolean("cacheletter" + i + j, cache[i][j].getLetter().movable);
 				} else {
 					sis.putInt("cache" + i + j, 0);
 				}
@@ -1364,8 +1266,8 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 			name = sis.getString("name");
 			state = sis.getInt("state");
 			
-			puzzleSize = sis.getInt("size");
-			cacheSize = sis.getInt("cacheSize");
+			currentPuzzleSize = sis.getInt("size");
+//			cacheSize = sis.getInt("cacheSize");
 			
 			//initialized = sis.getBoolean("initialized");
 //			puzzle = (Socket[][]) sis.get("puzzle");
@@ -1382,8 +1284,8 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 			
 			for (int i = 0; i < puzzle.length; i++) {
 				for (int j = 0; j < puzzle.length; j++) {
-					/*if (puzzle[i][j].letter != null) {
-						sis.putInt("puzzle" + i + j, puzzle[i][j].letter.letter);
+					/*if (puzzle[i][j].letterNum != null) {
+						sis.putInt("puzzle" + i + j, puzzle[i][j].letterNum.letterNum);
 					} else {
 						sis.putInt("puzzle" + i + j, 0);
 					}*/
@@ -1391,7 +1293,7 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 					if (l > 0) {
 //						letters[count] = new Letter(Images.letterImages[l]);
 						letters[count] = new Letter(l);
-//						letters[count].letter = l;
+//						letters[count].letterNum = l;
 						letters[count].movable = sis.getBoolean("puzzleletter" + i + j);
                         letters[count].loadLetterImage(cellSize);
 //						letters[count].sprite.destRect = new RectF(0, 0, cellSize, cellSize);
@@ -1402,8 +1304,8 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 			
 			for (int i = 0; i < cache.length; i++) {
 				for (int j = 0; j < cache[0].length; j++) {
-//					if (cache[i][j].letter != null) {
-//						sis.putInt("cache" + i + j, cache[i][j].letter.letter);
+//					if (cache[i][j].letterNum != null) {
+//						sis.putInt("cache" + i + j, cache[i][j].letterNum.letterNum);
 //					} else {
 //						sis.putInt("cache" + i + j, 0);
 //					}
@@ -1411,13 +1313,13 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 					if (l > 0) {
 //						letters[count] = new Letter(Images.letterImages[l]);
 						letters[count] = new Letter(l);
-						letters[count].letter = l;
+						letters[count].letterNum = l;
 						letters[count].movable = sis.getBoolean("cacheletter" + i + j);
                         letters[count].loadLetterImage(cellSize);
 //						letters[count].sprite.destRect = new RectF(0, 0, cellSize, cellSize);
 						cache[i][j].setLetter(letters[count++]);
-//						cache[i][j].letter.letter = l;
-//						cache[i][j].letter.movable = sis.getBoolean("cacheletter" + i + j);
+//						cache[i][j].letterNum.letterNum = l;
+//						cache[i][j].letterNum.movable = sis.getBoolean("cacheletter" + i + j);
 					}
 				}
 			}

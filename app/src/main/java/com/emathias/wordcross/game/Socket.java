@@ -2,19 +2,25 @@ package com.emathias.wordcross.game;
 
 public class Socket {
 	
-//	public RectF dstRect;// = new RectF();
     public Sprite sprite;
 	
-	public Letter letter = null;
-	
-	public void setLetter(Letter l) {
-		letter = l;
+	private Letter letter = null;
+
+    public Letter getLetter() {
+        return letter;
+    }
+
+	public void setLetter(Letter letter) {
+		this.letter = letter;
 		
-		if (letter == null)
-			return;
-		
-		l.setTarget(sprite.destRect.left, sprite.destRect.top);
+		if (this.letter != null) {
+            letter.setTarget(sprite.destRect.left, sprite.destRect.top);
+        }
 	}
+
+    public boolean hasLetter() {
+        return letter != null;
+    }
 	
 	public boolean contains(float x, float y) {
 		return sprite.contains(x, y);

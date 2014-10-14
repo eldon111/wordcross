@@ -6,10 +6,10 @@ import android.util.Log;
 import android.view.MotionEvent;
 
 import com.emathias.wordcross.game.Sprite;
-import com.emathias.wordcross.tools.Images;
-import com.emathias.wordcross.tools.Keys;
-import com.emathias.wordcross.tools.Prefs;
-import com.emathias.wordcross.tools.Sounds;
+import com.emathias.wordcross.data.Images;
+import com.emathias.wordcross.data.Keys;
+import com.emathias.wordcross.data.Prefs;
+import com.emathias.wordcross.data.Sounds;
 
 public class StateGridsizeMenu extends State implements Storable {
 	

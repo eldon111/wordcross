@@ -2,7 +2,7 @@ package com.emathias.wordcross.states;
 
 import android.graphics.Canvas;
 
-import com.emathias.wordcross.tools.FreeSettings;
+import com.emathias.wordcross.data.FreeSettings;
 
 public class StatePlayingFree extends StatePlaying {
 
@@ -35,7 +35,7 @@ public class StatePlayingFree extends StatePlaying {
     void completeDraw(Canvas c) {}
 
     @Override
-    void computeStats() {}
+    void recordLevelCompletion() {}
 
     @Override
     public String getName() {

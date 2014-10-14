@@ -1,4 +1,4 @@
-package com.emathias.wordcross.tools;
+package com.emathias.wordcross.data;
 
 public class Keys {
 
@@ -23,7 +23,7 @@ public class Keys {
     public static final String FREE_PUZZLE_ASYMMETRIC = "com.emathias.wordcross.asymmetric";
 
     // stats
-    public static final String STATs_GAME_MOVES = "com.emathias.wordcross.statsGameMoves";
+    public static final String STATS_GAME_MOVES = "com.emathias.wordcross.statsGameMoves";
 	public static final String STATS_TOTAL_MOVES = "com.emathias.wordcross.statsTotalMoves";
 	public static final String STATS_GAMES_PLAYED = "com.emathias.wordcross.statsGamePlayed";
 	public static final String STATS_GAMES_FINISHED = "com.emathias.wordcross.statsGameFinished";

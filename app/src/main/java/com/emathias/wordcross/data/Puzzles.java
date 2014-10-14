@@ -1,4 +1,4 @@
-package com.emathias.wordcross.tools;
+package com.emathias.wordcross.data;
 
 import java.io.BufferedInputStream;
 import java.io.IOException;
@@ -10,7 +10,7 @@ import com.emathias.wordcross.game.Letter;
 
 import android.util.Log;
 
-public class PuzzleLoader {
+public class Puzzles {
 	
 	public static int[][] dictionary;
 	private static int loadedSize = 0;
@@ -63,7 +63,7 @@ public class PuzzleLoader {
 
         for (int[] aDictionary : dictionary) {
             for (int j = 0; j < word.length; j++) {
-                // if one letter doesn't match go to next word
+                // if one letterNum doesn't match go to next word
                 if (aDictionary[j] != word[j])
                     break;
 
@@ -77,8 +77,9 @@ public class PuzzleLoader {
 		return false;
 	}
 	
-	public static boolean loadPuzzle(Letter[] letters, boolean symmetric) {
-		int size = letters.length;
+	public static Letter[] loadPuzzle(int size, boolean symmetric) {
+//		int size = letters.length;
+        Letter[] letters = new Letter[size * size];
 		
 		InputStream is;
 		
@@ -97,7 +98,7 @@ public class PuzzleLoader {
 					is = App.getContext().getResources().openRawResource(R.raw.size6);
 					break;
 				default :
-					return false; // can't find file
+					return null; // can't find file
 			}
 		} else {
 			switch ((int) Math.sqrt(size)) {
@@ -114,7 +115,7 @@ public class PuzzleLoader {
 					is = App.getContext().getResources().openRawResource(R.raw.size6asym);
 					break;
 				default :
-					return false; // can't find file
+					return null; // can't find file
 			}
 		}
 		
@@ -131,7 +132,7 @@ public class PuzzleLoader {
 				int l = bis.read();
 //				letters[i] = new Letter(Images.getLetterImage(l, 0, 0), 0, 0);
 				letters[i] = new Letter(l);
-				letters[i].letter = l;
+				letters[i].letterNum = l;
 //				Log.v("puzzler", "" + letters[i]);
 			}
 			bis.close();
@@ -141,6 +142,6 @@ public class PuzzleLoader {
 			e.printStackTrace();
 		}
 		
-		return true;
+		return letters;
 	}
 }

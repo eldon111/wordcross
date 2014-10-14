@@ -284,7 +284,7 @@
 	            <TextView
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
-					android:text="Word Cross is a new spin on cross words and word puzzles. The game play is simple, fill the puzzle grid with letter tiles while creating words. The challenge is that to completely fill the puzzle you must create valid words going both across the grid as well as down." />
+					android:text="Word Cross is a new spin on cross words and word puzzles. The game play is simple, fill the puzzle grid with letterNum tiles while creating words. The challenge is that to completely fill the puzzle you must create valid words going both across the grid as well as down." />
 			</LinearLayout>
         </TableRow>
 		<TableRow>

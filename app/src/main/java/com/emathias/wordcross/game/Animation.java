@@ -7,7 +7,6 @@ import android.graphics.Bitmap;
 
 public class Animation {
 	
-	//private Queue<AnimFrame> frames;
 	private ArrayList<AnimFrame> frames;
 	private int currFrameIndex;
     private long animTime;
@@ -22,7 +21,6 @@ public class Animation {
 	public Animation() {
         this(new ArrayList<AnimFrame>(), 0);
     }
-
 
     private Animation(ArrayList<AnimFrame> frames, long totalDuration) {
         this.frames = frames;
@@ -55,16 +53,11 @@ public class Animation {
 				currFrameIndex = 0;
 			}
 			
-			/*while (animTime > frames.peek().endTime) {
-				currFrameIndex++;
-				frames.push(frames.pop());
-			}*/
 			while (animTime > frames.get(currFrameIndex).endTime) {
 				currFrameIndex++;
 			}
 		}
 	}
-
 
 	/**
 	 * Gets this Animation's current image. Returns null if this

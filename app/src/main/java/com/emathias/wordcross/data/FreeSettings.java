@@ -1,16 +1,19 @@
-package com.emathias.wordcross.tools;
+package com.emathias.wordcross.data;
 
 import android.util.SparseBooleanArray;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Random;
 
 /*
  * variables are declared with default freeplay settings, but will be replaced
  * from settings file if one exists
  */
 public class FreeSettings {
+
+    private static Random random = new Random();
 	
 	// all sizes but 6 enabled by default
     private static final SparseBooleanArray puzzleSizes = new SparseBooleanArray() {{
@@ -105,6 +108,7 @@ public class FreeSettings {
 	}
 	
 	private static <T> T getRandomChoice(List<T> choices) {
-		return choices.get((int) (Math.random() * choices.size()));
+        return choices.get(random.nextInt(choices.size()));
+//		return choices.get((int) (Math.random() * choices.size()));
 	}
 }

@@ -6,7 +6,7 @@
 	
     <!-- ABOUT SCREEN -->
     <string name="about_features">
-        Word Cross is a new spin on cross words and word puzzles. The game play is simple, fill the puzzle grid with letter tiles while creating words. The challenge is that to completely fill the puzzle you must create valid words going both across the grid as well as down.
+        Word Cross is a new spin on cross words and word puzzles. The game play is simple, fill the puzzle grid with letterNum tiles while creating words. The challenge is that to completely fill the puzzle you must create valid words going both across the grid as well as down.
 		\n\nFeatures -
 		\n\n - 2 Modes of play. Unlock all the levels in Arcade mode or customize your challenge in Freeplay Mode.
 		\n\n - Multiple puzzle sizes and thousands of possible puzzles.
@@ -18,7 +18,7 @@
 	<!-- How to play -->
     <string name="howtoplay">
         Object
-        \n\nThe object of Word Cross is to place all of the letter gears on the board so that words are formed both across and down.  As you place the gears they will change colors to indicate whether or not a valid word has been formed.  (figure of board where there is some letters on the board and one word that is green)  If you form an invalid word the letters will remain red (example of an invalid word)  If you see a orange gear this is to show caution, either vertically or horizontally one word is correct and one word is incorrect. (show image of one correct and one incorrect word)  When every gear is green you have solved the puzzle. (show a complete puzzle)
+        \n\nThe object of Word Cross is to place all of the letterNum gears on the board so that words are formed both across and down.  As you place the gears they will change colors to indicate whether or not a valid word has been formed.  (figure of board where there is some letters on the board and one word that is green)  If you form an invalid word the letters will remain red (example of an invalid word)  If you see a orange gear this is to show caution, either vertically or horizontally one word is correct and one word is incorrect. (show image of one correct and one incorrect word)  When every gear is green you have solved the puzzle. (show a complete puzzle)
 		\n\nTypes of Puzzles
 		\n\nThere are two styles of puzzles, symmetric and non-symmetric.  A symmetric board has the same word going down as it does across.  (show example of same row same column word being the same)  These boards its best to start by laying the mirrored image of what letters are given at the beginning with letters in your cache.  (show before and after of board with starter pieces and filled in pieces)  non-symmetric boards will have a different word go across then down (show example of complete word but different going across and down)  
 		\n\nArcade
@@ -26,7 +26,7 @@
 		\n\nFree Play
 		\n\nIf you just want to play puzzle after puzzle and have control over how difficult they will be, you can try free play.  If you hit your menu button on your phone it will bring up a settings option that you can fine tune how big the puzzles will be and how difficult.  In the paid version you have the option of playing non-symmetric puzzles.
     </string>
-    <string name="howto01">The object of Word Cross is to place all of the letter gears on the board so that words are formed both across and down.  If you complete a valid word either across or down, the gears will turn green.</string>
+    <string name="howto01">The object of Word Cross is to place all of the letterNum gears on the board so that words are formed both across and down.  If you complete a valid word either across or down, the gears will turn green.</string>
     <string name="howto10">If you see a orange gear this is to show caution, either vertically or horizontally one word is correct and one word is incorrect.</string>
     <string name="howto20">When every gear is green you have solved the puzzle!</string>
     <string name="howto30">Types of Puzzles</string>

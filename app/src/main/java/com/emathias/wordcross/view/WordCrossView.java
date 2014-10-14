@@ -3,7 +3,6 @@ package com.emathias.wordcross.view;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.os.Debug;
 import android.util.Log;
 import android.view.MotionEvent;
 import android.view.SurfaceHolder;
@@ -17,7 +16,7 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 	
 	private Thread t;
 	
-	public Game g;
+	public Game game;
 
     private Bitmap buffer;
     private int canvasOffsetX;
@@ -29,8 +28,8 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 	public WordCrossView(Context context) {
 		super(context);
 
-		if (g == null) {
-            g = new Game();
+		if (game == null) {
+            game = new Game();
         }
 		
 		holder = getHolder();
@@ -38,7 +37,7 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 	}
 
 	public void onBackPressed() {
-		g.onBackPressed();
+		game.onBackPressed();
 	}
 
 	public void loop() {
@@ -50,7 +49,7 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 
     	while (running) {
     		try {
-                if (g.done) {
+                if (game.done) {
                     running = false;
                 }
 
@@ -58,8 +57,8 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
                 lastTime += elapsedTime;
 //                Log.d("wordcross", "elapsed time: " + elapsedTime);
 
-                g.update(elapsedTime);
-                g.draw(c);
+                game.update(elapsedTime);
+                game.draw(c);
 
                 screen = holder.lockCanvas();
                 synchronized (holder) {
@@ -88,7 +87,7 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 	public boolean onTouchEvent(MotionEvent event) {
 		Log.v("testcanvas","surface touched");	
 		
-		g.onTouch(event);
+		game.onTouch(event);
 		
 		return true;
 	}

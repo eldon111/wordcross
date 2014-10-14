@@ -1,4 +1,4 @@
-package com.emathias.wordcross.tools;
+package com.emathias.wordcross.data;
 
 import java.io.BufferedInputStream;
 import java.io.IOException;
@@ -67,7 +67,7 @@ public class Images {
 //	public static Animation animTimer;
 	private static final String[] imgResources = {
 		"a",
-		"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
+		"a", "b", "c", "d", "e", "f", "game", "h", "i", "j", "k", "l", "m",
 		"n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"};
 	
 	/*

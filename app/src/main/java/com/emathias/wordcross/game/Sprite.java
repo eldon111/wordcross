@@ -18,7 +18,7 @@ public class Sprite {
 	
 	public boolean animate = false;
 	
-	public RectF destRect; // = new RectF(0, 0, 0, 0);
+	public final RectF destRect;
 	
 	public Sprite(Bitmap image) {
 		this(new Animation(image), 0, 0);
@@ -47,18 +47,14 @@ public class Sprite {
 	}
 
     public void draw(Canvas c) {
-//        c.drawBitmap(anim.getImage(), null, destRect, p);
         c.drawBitmap(anim.getImage(), destRect.left, destRect.top, null);
     }
 
     public void draw(Canvas c, Paint p) {
-//        c.drawBitmap(anim.getImage(), null, destRect, p);
         c.drawBitmap(anim.getImage(), destRect.left, destRect.top, p);
     }
 
     public void draw(Canvas c, Matrix m, Paint p) {
-//        c.drawBitmap(anim.getImage(), null, destRect, p);
-//        c.drawBitmap(anim.getImage(), destRect.left, destRect.top, p);
         m.preTranslate(destRect.left, destRect.top);
         c.drawBitmap(anim.getImage(), m, p);
     }

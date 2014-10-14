@@ -9,13 +9,12 @@ import android.view.MotionEvent;
 
 import com.emathias.wordcross.activity.AboutActivity;
 import com.emathias.wordcross.App;
+import com.emathias.wordcross.data.FreeSettings;
 import com.emathias.wordcross.game.Sprite;
-import com.emathias.wordcross.tools.FreeSettings;
-import com.emathias.wordcross.tools.Images;
-import com.emathias.wordcross.tools.Keys;
-import com.emathias.wordcross.tools.Prefs;
-import com.emathias.wordcross.tools.Data;
-import com.emathias.wordcross.tools.Sounds;
+import com.emathias.wordcross.data.Images;
+import com.emathias.wordcross.data.Keys;
+import com.emathias.wordcross.data.Prefs;
+import com.emathias.wordcross.data.Sounds;
 
 public class StateMainMenu extends State implements Storable {
 	
@@ -211,9 +210,11 @@ public class StateMainMenu extends State implements Storable {
 //				Data.removePercent = FreeSettings.getRandomRemovePercent();
 //				Data.symmetric = FreeSettings.getRandomSymmetric();
                 final Bundle args = new Bundle();
-                args.putInt(Keys.CURRENT_PUZZLE_SIZE, Prefs.getInt(Keys.CURRENT_PUZZLE_SIZE));
-                args.putInt(Keys.CURRENT_PUZZLE_REMOVE_COUNT, Prefs.getInt(Keys.CURRENT_PUZZLE_REMOVE_COUNT));
-//                args.putInt(Keys.CUR, Prefs.getInt(Keys.CURRENT_PUZZLE_SIZE));
+                int puzzleSize = FreeSettings.getRandomPuzzleSize();
+                args.putInt(Keys.CURRENT_PUZZLE_SIZE, puzzleSize);
+                args.putInt(Keys.CURRENT_PUZZLE_REMOVE_COUNT, puzzleSize * puzzleSize *
+                        FreeSettings.getRandomRemovePercent() / 100);
+                args.putBoolean(Keys.CURRENT_PUZZLE_SYMMETRIC, FreeSettings.getRandomSymmetric());
 
 				/*
 				 * separate thread to keep prop turning until after

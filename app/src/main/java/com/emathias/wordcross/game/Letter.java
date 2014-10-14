@@ -1,20 +1,18 @@
 package com.emathias.wordcross.game;
 
-import android.graphics.Bitmap;
-
-import com.emathias.wordcross.tools.Images;
+import com.emathias.wordcross.data.Images;
 
 public class Letter { //extends Sprite {
 //	private static final long serialVersionUID = -1591350562780358546L;
 
     public Sprite sprite;
-    public static Sprite fixed;
+//    public static Sprite fixed;
 
 	public float targetX = -1;
 	public float targetY = -1;
     private float maxDistance;
 
-	public int letter = 0;
+	public int letterNum = 0;
 	public boolean selected = false;
 	public boolean movable = false;
 	public boolean isMoving = false;
@@ -24,15 +22,14 @@ public class Letter { //extends Sprite {
 	public boolean rowComplete = false;
 	public boolean colComplete = false;
 
-    public Letter(int letter) {
-        this.letter = letter;
+    public Letter(int letterNum) {
+        this.letterNum = letterNum;
     }
 	
-//	public Letter(Bitmap image, float x, float y) {
     public void loadLetterImage(int letterSize) {
-		this.sprite = new Sprite(Images.getLetterImage(letter, letterSize, letterSize), 0, 0);
+		this.sprite = new Sprite(Images.getLetterImage(letterNum, letterSize, letterSize), 0, 0);
 		
-		// set an initial speed (reach dest in 'speed' ms) for letter movement
+		// set an initial speed (reach dest in 'speed' ms) for letterNum movement
 		this.sprite.speed = 170f;
         maxDistance = letterSize * 12;
 //		this.sprite.speed = 150f / maxDistance;
@@ -57,8 +54,6 @@ public class Letter { //extends Sprite {
 	}
 	
 	public void update(long elapsedTime) {
-		//super.update(elapsedTime);
-		
 		if (targetY >= 0) {
 			if (Math.abs(targetX - sprite.destRect.left) <= Math.abs(sprite.dx * elapsedTime) &&
 					Math.abs(targetY - sprite.destRect.top) <= Math.abs(sprite.dy * elapsedTime)) {
@@ -68,8 +63,5 @@ public class Letter { //extends Sprite {
                 sprite.destRect.offset(sprite.dx * elapsedTime, sprite.dy * elapsedTime);
 			}
 		}
-        
-        //if (animate)
-        	//anim.update(elapsedTime);
     }
 }
