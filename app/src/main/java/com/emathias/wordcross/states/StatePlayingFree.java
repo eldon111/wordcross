@@ -1,6 +1,7 @@
 package com.emathias.wordcross.states;
 
 import android.graphics.Canvas;
+import android.os.Bundle;
 
 import com.emathias.wordcross.data.FreeSettings;
 
@@ -11,24 +12,26 @@ public class StatePlayingFree extends StatePlaying {
     }
 
     @Override
+    void loadPuzzleParams(Bundle args) {
+        generateRandomParams();
+    }
+
+    @Override
     String completeNextImageName() {
         return "winnext.png";
     }
 
     @Override
     void completeNextAction() {
-        currentPuzzleSize = FreeSettings.getRandomPuzzleSize();
-        currentPuzzleRemoveCount = currentPuzzleSize * currentPuzzleSize
-                * FreeSettings.getRandomRemovePercent() / 100;
-        currentPuzzleSymmetric = FreeSettings.getRandomSymmetric();
-
+        generateRandomParams();
         state = STATE_NEW;
         initialized = false;
     }
 
     @Override
     void completeMenuAction() {
-        state = STATE_COMPLETE;
+//        state = STATE_COMPLETE;
+        requestStateChange("backState", null);
     }
 
     @Override
@@ -40,5 +43,12 @@ public class StatePlayingFree extends StatePlaying {
     @Override
     public String getName() {
         return "StatePlayingFree";
+    }
+
+    private void generateRandomParams() {
+        currentPuzzleSize = FreeSettings.getRandomPuzzleSize();
+        currentPuzzleRemoveCount = currentPuzzleSize * currentPuzzleSize
+                * FreeSettings.getRandomRemovePercent() / 100;
+        currentPuzzleSymmetric = FreeSettings.getRandomSymmetric();
     }
 }

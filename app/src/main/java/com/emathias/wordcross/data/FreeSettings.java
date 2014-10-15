@@ -17,21 +17,18 @@ public class FreeSettings {
 	
 	// all sizes but 6 enabled by default
     private static final SparseBooleanArray puzzleSizes = new SparseBooleanArray() {{
-            put(3, Prefs.getBoolean(Keys.FREE_PUZZLE_SIZE_3, true));
-            put(4, Prefs.getBoolean(Keys.FREE_PUZZLE_SIZE_4, true));
-            put(5, Prefs.getBoolean(Keys.FREE_PUZZLE_SIZE_5, true));
-            put(6, Prefs.getBoolean(Keys.FREE_PUZZLE_SIZE_6, false));
+            put(3, Prefs.getBoolean(Keys.FREE_PUZZLE_SIZE.get(3), true));
+            put(4, Prefs.getBoolean(Keys.FREE_PUZZLE_SIZE.get(4), true));
+            put(5, Prefs.getBoolean(Keys.FREE_PUZZLE_SIZE.get(5), true));
+            put(6, Prefs.getBoolean(Keys.FREE_PUZZLE_SIZE.get(6), false));
     }};
 
 	// difficulties choices are simplified for users but will be
 	// converted to removePercent
-	public static final int EASY = 0;
-	public static final int MEDIUM = 1;
-	public static final int HARD = 2;
     private static final SparseBooleanArray difficulties = new SparseBooleanArray() {{
-        put(EASY, Prefs.getBoolean(Keys.FREE_PUZZLE_DIFFICULTY_EASY, true));
-        put(MEDIUM, Prefs.getBoolean(Keys.FREE_PUZZLE_DIFFICULTY_MEDIUM, true));
-        put(HARD, Prefs.getBoolean(Keys.FREE_PUZZLE_DIFFICULTY_HARD, true));
+        put(Keys.EASY, Prefs.getBoolean(Keys.FREE_PUZZLE_DIFFICULTY.get(Keys.EASY), true));
+        put(Keys.MEDIUM, Prefs.getBoolean(Keys.FREE_PUZZLE_DIFFICULTY.get(Keys.MEDIUM), true));
+        put(Keys.HARD, Prefs.getBoolean(Keys.FREE_PUZZLE_DIFFICULTY.get(Keys.HARD), true));
     }};
 		
 	// users can choose a mixture of puzzle types
@@ -41,12 +38,12 @@ public class FreeSettings {
 	
 	public static void setPuzzleSize(int puzzleSize, boolean setting) {
         puzzleSizes.put(puzzleSize, setting);
-        Prefs.putBoolean(Keys.FREE_PUZZLE_SIZE_3, setting);
+        Prefs.putBoolean(Keys.FREE_PUZZLE_SIZE.get(puzzleSize), setting);
 	}
 
 	public static void setDifficulty(int diff, boolean setting) {
         difficulties.put(diff, setting);
-        Prefs.putBoolean(Keys.FREE_PUZZLE_DIFFICULTY_HARD, setting);
+        Prefs.putBoolean(Keys.FREE_PUZZLE_DIFFICULTY.get(diff), setting);
 	}
 	
 	public static void setSymmetric(boolean setting) {
@@ -88,13 +85,13 @@ public class FreeSettings {
 	
 	public static int getRandomRemovePercent() {
 		List<Integer> removePercents = new LinkedList<>();
-        if (difficulties.get(EASY)) {
+        if (difficulties.get(Keys.EASY)) {
             removePercents.add(1200 / 25);
         }
-        if (difficulties.get(MEDIUM)) {
+        if (difficulties.get(Keys.MEDIUM)) {
             removePercents.add(1600 / 25);
         }
-        if (difficulties.get(HARD)) {
+        if (difficulties.get(Keys.HARD)) {
             removePercents.add(2000 / 25);
         }
 		return getRandomChoice(removePercents);

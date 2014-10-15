@@ -1,5 +1,7 @@
 package com.emathias.wordcross.data;
 
+import android.util.SparseArray;
+
 public class Keys {
 
     public static final String SOUND_ON = "com.emathias.wordcross.soundOn";
@@ -10,14 +12,21 @@ public class Keys {
     public static final String CURRENT_PUZZLE_SYMMETRIC = "com.emathias.wordcross.currentPuzzleSymmetric";
 
     // free play settings
-    public static final String FREE_PUZZLE_SIZE_3 = "com.emathias.wordcross.puzzleSize3";
-    public static final String FREE_PUZZLE_SIZE_4 = "com.emathias.wordcross.puzzleSize4";
-    public static final String FREE_PUZZLE_SIZE_5 = "com.emathias.wordcross.puzzleSize5";
-    public static final String FREE_PUZZLE_SIZE_6 = "com.emathias.wordcross.puzzleSize6";
+    public static final SparseArray<String> FREE_PUZZLE_SIZE = new SparseArray<String>() {{
+        put(3, "com.emathias.wordcross.puzzleSize3");
+        put(4, "com.emathias.wordcross.puzzleSize4");
+        put(5, "com.emathias.wordcross.puzzleSize5");
+        put(6, "com.emathias.wordcross.puzzleSize6");
+    }};
 
-    public static final String FREE_PUZZLE_DIFFICULTY_EASY = "com.emathias.wordcross.difficultyEasy";
-    public static final String FREE_PUZZLE_DIFFICULTY_MEDIUM = "com.emathias.wordcross.difficultyMedium";
-    public static final String FREE_PUZZLE_DIFFICULTY_HARD = "com.emathias.wordcross.difficultyHard";
+    public static final int EASY = 0;
+    public static final int MEDIUM = 1;
+    public static final int HARD = 2;
+    public static final SparseArray<String> FREE_PUZZLE_DIFFICULTY = new SparseArray<String>() {{
+        put(EASY, "com.emathias.wordcross.difficultyEasy");
+        put(MEDIUM, "com.emathias.wordcross.difficultyMedium");
+        put(HARD, "com.emathias.wordcross.difficultyHard");
+    }};
 
     public static final String FREE_PUZZLE_SYMMETRIC = "com.emathias.wordcross.symmetric";
     public static final String FREE_PUZZLE_ASYMMETRIC = "com.emathias.wordcross.asymmetric";

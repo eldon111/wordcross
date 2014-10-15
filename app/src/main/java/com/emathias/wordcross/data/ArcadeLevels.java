@@ -15,41 +15,52 @@ import java.io.Serializable;
 import java.util.List;
 
 public class ArcadeLevels {
+    private static ArcadeLevels arcadeLevels;
     private static Gson gson = new Gson();
     private static final String ARCADE_LEVELS_FILENAME = "arcadelevels.json";
 
-	public List<Category> categories; // = new Category[4];
+	public List<Category> categories;
 
-    public static ArcadeLevels loadArcadeLevels() {
-        InputStream is;
-        try {
-            is = App.getContext().openFileInput(ARCADE_LEVELS_FILENAME);
-            ArcadeLevels arcadeLevels = gson.fromJson(new InputStreamReader(is), ArcadeLevels.class);
-            if (arcadeLevels == null) {
-                return loadDefaultArcadeLevels();
-            }
-            return arcadeLevels;
-        } catch (FileNotFoundException e) {
-            return loadDefaultArcadeLevels();
+    public static ArcadeLevels getArcadeLevels() {
+        if (arcadeLevels == null) {
+            loadArcadeLevels();
         }
-    }
-
-    private static ArcadeLevels loadDefaultArcadeLevels() {
-        InputStream is = App.getContext().getResources().openRawResource(R.raw.arcadelevels);
-        ArcadeLevels arcadeLevels = gson.fromJson(new InputStreamReader(is), ArcadeLevels.class);
-        saveArcadeLevels(arcadeLevels);
         return arcadeLevels;
     }
 
-    public static void saveArcadeLevels(ArcadeLevels arcadeLevels) {
+    private static void loadArcadeLevels() {
+        InputStream is;
         try {
-            OutputStream os = App.getContext().openFileOutput(ARCADE_LEVELS_FILENAME, Context.MODE_PRIVATE);
-            OutputStreamWriter writer = new OutputStreamWriter(os);
-            gson.toJson(arcadeLevels, ArcadeLevels.class, writer);
-            writer.close();
-        } catch (java.io.IOException e) {
-            e.printStackTrace();
+            is = App.getContext().openFileInput(ARCADE_LEVELS_FILENAME);
+            arcadeLevels = gson.fromJson(new InputStreamReader(is), ArcadeLevels.class);
+            if (arcadeLevels == null) {
+                loadDefaultArcadeLevels();
+            }
+        } catch (FileNotFoundException e) {
+            loadDefaultArcadeLevels();
         }
+    }
+
+    private static void loadDefaultArcadeLevels() {
+        InputStream is = App.getContext().getResources().openRawResource(R.raw.arcadelevels);
+        arcadeLevels = gson.fromJson(new InputStreamReader(is), ArcadeLevels.class);
+        saveArcadeLevels();
+    }
+
+    public static void saveArcadeLevels() {
+        new Thread(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    OutputStream os = App.getContext().openFileOutput(ARCADE_LEVELS_FILENAME, Context.MODE_PRIVATE);
+                    OutputStreamWriter writer = new OutputStreamWriter(os);
+                    gson.toJson(arcadeLevels, ArcadeLevels.class, writer);
+                    writer.close();
+                } catch (java.io.IOException e) {
+                    e.printStackTrace();
+                }
+            }
+        }).start();
     }
 
 	public Category getCategory(int size) {
@@ -57,12 +68,21 @@ public class ArcadeLevels {
 	}
 	
 	public static class Category {
-        public int size;
-        public List<Level> levels;
+        int size;
+        List<Level> levels;
 
 		public int getNumOfLevels() {
 			return levels.size();
 		}
+
+        public Level getLevel(int levelNum) {
+            for (Level level : levels) {
+                if (level.levelNum == levelNum) {
+                    return level;
+                }
+            }
+            return null;
+        }
 	}
 	
 	public static class Level implements Serializable {

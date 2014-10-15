@@ -79,12 +79,13 @@ public class Puzzles {
 	
 	public static Letter[] loadPuzzle(int size, boolean symmetric) {
 //		int size = letters.length;
-        Letter[] letters = new Letter[size * size];
+        int letterCount = size * size;
+        Letter[] letters = new Letter[letterCount];
 		
 		InputStream is;
 		
 		if (symmetric) {
-			switch ((int) Math.sqrt(size)) {
+			switch (size) {
 				case 3 :
 					is = App.getContext().getResources().openRawResource(R.raw.size3);
 					break;
@@ -101,7 +102,7 @@ public class Puzzles {
 					return null; // can't find file
 			}
 		} else {
-			switch ((int) Math.sqrt(size)) {
+			switch (size) {
 				case 3 :
 					is = App.getContext().getResources().openRawResource(R.raw.size3asym);
 					break;
@@ -122,13 +123,13 @@ public class Puzzles {
 		BufferedInputStream bis = new BufferedInputStream(is);
 		
 		// this includes all the characters in each puzzle plus a pipe delimiter
-		int bytesPerPuzzle = size + 1;
+		int bytesPerPuzzle = letterCount + 1;
 		Log.v("puzzler","bytes per: " + bytesPerPuzzle);
 		
 		try {
 			int numOfPuzzles = bis.available() / bytesPerPuzzle;
 			bis.skip((long)(Math.random() * numOfPuzzles) * bytesPerPuzzle);
-			for (int i = 0; i < size; i++) {
+			for (int i = 0; i < letterCount; i++) {
 				int l = bis.read();
 //				letters[i] = new Letter(Images.getLetterImage(l, 0, 0), 0, 0);
 				letters[i] = new Letter(l);

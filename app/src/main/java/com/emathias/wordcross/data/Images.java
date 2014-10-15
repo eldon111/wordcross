@@ -67,7 +67,7 @@ public class Images {
 //	public static Animation animTimer;
 	private static final String[] imgResources = {
 		"a",
-		"a", "b", "c", "d", "e", "f", "game", "h", "i", "j", "k", "l", "m",
+		"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m",
 		"n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"};
 	
 	/*
@@ -153,8 +153,8 @@ public class Images {
         }
     }
 
-    public static Bitmap getLetterImage(int letter, int width, int height) {
-        return getAssetImage(imgResources[letter] + ".png", width, height);
+    public static Bitmap getLetterImage(int letter, int size) {
+        return getAssetImage(imgResources[letter] + ".png", size);
     }
 	
 	public static void loadImages() {

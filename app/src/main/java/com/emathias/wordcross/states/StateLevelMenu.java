@@ -1,13 +1,5 @@
 package com.emathias.wordcross.states;
 
-import com.emathias.wordcross.data.FreeSettings;
-import com.emathias.wordcross.game.Sprite;
-import com.emathias.wordcross.data.ArcadeLevels;
-import com.emathias.wordcross.data.Images;
-import com.emathias.wordcross.data.Keys;
-import com.emathias.wordcross.data.Prefs;
-import com.emathias.wordcross.data.Sounds;
-
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -15,6 +7,13 @@ import android.graphics.Paint;
 import android.graphics.Paint.Align;
 import android.os.Bundle;
 import android.view.MotionEvent;
+
+import com.emathias.wordcross.data.ArcadeLevels;
+import com.emathias.wordcross.data.Images;
+import com.emathias.wordcross.data.Keys;
+import com.emathias.wordcross.data.Prefs;
+import com.emathias.wordcross.data.Sounds;
+import com.emathias.wordcross.game.Sprite;
 
 public class StateLevelMenu extends State implements Storable {
 	
@@ -33,7 +32,7 @@ public class StateLevelMenu extends State implements Storable {
 	private boolean buttonPressed = false;
 
 //    private ArcadeLevels.Category category;
-    private ArcadeLevels arcadeLevels = ArcadeLevels.loadArcadeLevels();
+    private ArcadeLevels arcadeLevels = ArcadeLevels.getArcadeLevels();
     private int puzzleSize;
 
     public StateLevelMenu(StateChangeListener listener) {
@@ -53,9 +52,7 @@ public class StateLevelMenu extends State implements Storable {
 		float y;
 		
 		if (width > height) {
-//			bg = new Sprite(Images.gameBackground);
 			bg = new Sprite(Images.getAssetImage("menubackground.jpg", width, height), 0, 0);
-//			bg.destRect = new RectF(0, 0, width, height);
 
             title = new Sprite(Images.getAssetImage("chooselevel.png", width * 3 / 4), width / 8, 0);
 //			title.destRect = new RectF(width * .125f, 0, width * .875f,
@@ -109,15 +106,15 @@ public class StateLevelMenu extends State implements Storable {
                     float iconX = x + (j * iconWidth) + (2 * medalWidth);
                     float iconY = y + (i * iconWidth) + (2 * medalWidth);
 
-                    long t = arcadeLevels.getCategory(puzzleSize).levels.get(l).bestTime;
+                    long t = arcadeLevels.getCategory(puzzleSize).getLevel(l).bestTime;
 //					long t = Stats.getProgress(Data.puzzleSize).getLevel(l).getBestTime();
-					if (arcadeLevels.getCategory(puzzleSize).levels.get(l).locked) {
+					if (arcadeLevels.getCategory(puzzleSize).getLevel(l).locked) {
 						timeMedals[l] = new Sprite(imgLock, iconX, iconY);
 					} else if (t == 0) {
 						timeMedals[l] = new Sprite(imgBlank, iconX, iconY);
-					} else if (t <= arcadeLevels.getCategory(puzzleSize).levels.get(l).goldTimeLimit) {
+					} else if (t <= arcadeLevels.getCategory(puzzleSize).getLevel(l).goldTimeLimit) {
 						timeMedals[l] = new Sprite(imgMedalGold, iconX, iconY);
-					} else if (t <= arcadeLevels.getCategory(puzzleSize).levels.get(l).silverTimeLimit) {
+					} else if (t <= arcadeLevels.getCategory(puzzleSize).getLevel(l).silverTimeLimit) {
 						timeMedals[l] = new Sprite(imgMedalSilver, iconX, iconY);
 					} else {
 						timeMedals[l] = new Sprite(imgMedalBronze, iconX, iconY);
@@ -172,7 +169,7 @@ public class StateLevelMenu extends State implements Storable {
 //		Stats.Progress stat = Stats.getProgress(Data.puzzleSize);
 		
 		for (int i = 0; i < levels.length; i++) {
-			if (arcadeLevels.getCategory(puzzleSize).levels.get(i).locked) {
+			if (arcadeLevels.getCategory(puzzleSize).getLevel(i).locked) {
 //				c.drawBitmap(levels[i].getImage(), null, levels[i].destRect, translucentPaint);
                 levels[i].draw(c, translucentPaint);
 			} else {
@@ -180,7 +177,7 @@ public class StateLevelMenu extends State implements Storable {
                 levels[i].draw(c);
 				c.drawText("Best Time:", levels[i].destRect.left + (buttonWidth * 2 / 3),
 						levels[i].destRect.bottom - (buttonWidth / 4), textPaint);
-				long time = arcadeLevels.getCategory(puzzleSize).levels.get(i).bestTime;
+				long time = arcadeLevels.getCategory(puzzleSize).getLevel(i).bestTime;
 				c.drawText(""+(time / 60) + ":" + (time % 60 < 10 ? "0" + (time % 60) : (time % 60)),
 						levels[i].destRect.left + (buttonWidth * 2 / 3),
 						levels[i].destRect.bottom - (buttonWidth / 9), textPaint);
@@ -206,7 +203,7 @@ public class StateLevelMenu extends State implements Storable {
 		if (event.getAction() == MotionEvent.ACTION_DOWN) {
 			for (int i = 0; i < levels.length; i++) {
 				if (levels[i].contains(event.getX(), event.getY())) {
-					if (arcadeLevels.getCategory(puzzleSize).levels.get(i).locked) {
+					if (arcadeLevels.getCategory(puzzleSize).getLevel(i).locked) {
 						return;
 					}
 					
@@ -221,7 +218,7 @@ public class StateLevelMenu extends State implements Storable {
 //                    Prefs.putInt(Keys.CURRENT_ARCADE_LEVEL, i);
 
 
-					ArcadeLevels.Level level = arcadeLevels.getCategory(puzzleSize).levels.get(i);
+					ArcadeLevels.Level level = arcadeLevels.getCategory(puzzleSize).getLevel(i);
                     final Bundle args = new Bundle();
                     args.putInt(Keys.CURRENT_ARCADE_LEVEL, level.levelNum);
                     args.putInt(Keys.CURRENT_PUZZLE_SIZE, puzzleSize);

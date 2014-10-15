@@ -2,6 +2,7 @@ package com.emathias.wordcross.activity;
 
 import com.emathias.wordcross.R;
 import com.emathias.wordcross.data.FreeSettings;
+import com.emathias.wordcross.data.Keys;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -57,17 +58,17 @@ public class FreeSettingsActivity extends Activity {
 
     @OnClick(R.id.chkDiffEasy)
     public void onClickDiffEasy() {
-        FreeSettings.setDifficulty(FreeSettings.EASY, chkDiffEasy.isChecked());
+        FreeSettings.setDifficulty(Keys.EASY, chkDiffEasy.isChecked());
     }
 
     @OnClick(R.id.chkDiffMedium)
     public void onClickDiffMedium() {
-        FreeSettings.setDifficulty(FreeSettings.MEDIUM, chkDiffMedium.isChecked());
+        FreeSettings.setDifficulty(Keys.MEDIUM, chkDiffMedium.isChecked());
     }
 
     @OnClick(R.id.chkDiffHard)
     public void onClickDiffHard() {
-        FreeSettings.setDifficulty(FreeSettings.HARD, chkDiffHard.isChecked());
+        FreeSettings.setDifficulty(Keys.HARD, chkDiffHard.isChecked());
     }
 
     @OnClick(R.id.chkTypeSymmetric)
@@ -81,23 +82,6 @@ public class FreeSettingsActivity extends Activity {
     }
     
 	@Override
-	protected void onPause() {
-		super.onPause();
-		
-		Log.d("puzzler", "saving freeplay setings...");
-//		saveSettings();
-	}
-
-	@Override
-	protected void onResume() {
-		super.onResume();
-		
-		Log.d("puzzler", "reading freeplay setings...");
-//		readSettings();
-//		setCheckBoxes();
-	}
-
-	@Override
 	protected void onCreate(Bundle savedInstanceState) {
 		super.onCreate(savedInstanceState);
 		
@@ -109,9 +93,9 @@ public class FreeSettingsActivity extends Activity {
         chkSize5.setChecked(FreeSettings.getPuzzleSize(5));
         chkSize6.setChecked(FreeSettings.getPuzzleSize(6));
 
-        chkDiffEasy.setChecked(FreeSettings.getDifficulty(FreeSettings.EASY));
-        chkDiffMedium.setChecked(FreeSettings.getDifficulty(FreeSettings.MEDIUM));
-        chkDiffHard.setChecked(FreeSettings.getDifficulty(FreeSettings.HARD));
+        chkDiffEasy.setChecked(FreeSettings.getDifficulty(Keys.EASY));
+        chkDiffMedium.setChecked(FreeSettings.getDifficulty(Keys.MEDIUM));
+        chkDiffHard.setChecked(FreeSettings.getDifficulty(Keys.HARD));
 
         chkTypeSymmetric.setChecked(FreeSettings.getSymmetric());
         chkTypeAsymmetric.setChecked(FreeSettings.getAsymmetric());
