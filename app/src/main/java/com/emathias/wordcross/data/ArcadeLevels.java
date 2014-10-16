@@ -75,7 +75,11 @@ public class ArcadeLevels {
 			return levels.size();
 		}
 
-        public Level getLevel(int levelNum) {
+        public Level getLevelByIndex(int index) {
+            return levels.get(index);
+        }
+
+        public Level getLevelByNum(int levelNum) {
             for (Level level : levels) {
                 if (level.levelNum == levelNum) {
                     return level;

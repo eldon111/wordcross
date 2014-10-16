@@ -31,7 +31,6 @@ public class StateLevelMenu extends State implements Storable {
 	
 	private boolean buttonPressed = false;
 
-//    private ArcadeLevels.Category category;
     private ArcadeLevels arcadeLevels = ArcadeLevels.getArcadeLevels();
     private int puzzleSize;
 
@@ -55,9 +54,7 @@ public class StateLevelMenu extends State implements Storable {
 			bg = new Sprite(Images.getAssetImage("menubackground.jpg", width, height), 0, 0);
 
             title = new Sprite(Images.getAssetImage("chooselevel.png", width * 3 / 4), width / 8, 0);
-//			title.destRect = new RectF(width * .125f, 0, width * .875f,
-//					(float) (height * .48));
-			
+
 			numCols = (int) Math.ceil(Math.sqrt(levels.length * (width / (height * .48))));
 			numRows = (int) Math.ceil((double) levels.length / (double) numCols);
 			
@@ -67,14 +64,9 @@ public class StateLevelMenu extends State implements Storable {
 			x = ((width - (numCols * iconWidth)) / 2);
 			y = (height * .48f);
 		} else {
-//			bg = new Sprite(Images.gameBackgroundVert);
             bg = new Sprite(Images.getAssetImage("menubackgroundvert.jpg", width, height), 0, 0);
-//			bg.destRect = new RectF(0, 0, width, height);
 
             title = new Sprite(Images.getAssetImage("chooselevel.png", width), 0, height / 10);
-//			float ratio = (float) title.getImage().getHeight() / (float) title.getImage().getWidth();
-//			float h = width * ratio;
-//			title.destRect = new RectF(0, height * .1f, width, height * .1f + h);
 
 			int iconHeight = title.getImage().getHeight();
 			numRows = (int) Math.ceil(Math.sqrt(levels.length * ((height * .86f - iconHeight) / (width * .95f))));
@@ -94,45 +86,34 @@ public class StateLevelMenu extends State implements Storable {
 		
 		for (int i = 0; i < numRows; i++) {
 			for (int j = 0; j < numCols; j++) {
-				int l = i * numCols + j;
+				int levelIndex = i * numCols + j;
 				
-				if (l < levels.length) {
-                    levels[l] = new Sprite(Images.getAssetImage(Images.IMAGES_LEVELS[l], iconWidth),
+				if (levelIndex < levels.length) {
+                    levels[levelIndex] = new Sprite(Images.getAssetImage(Images.IMAGES_LEVELS[levelIndex], iconWidth),
                             x + (j * iconWidth), y + (i * iconWidth));
-//					levels[l] = new Sprite(Images.levelImages[l]);
-//					levels[l].destRect = new RectF(x + (j * iconWidth), y + (i * iconWidth),
-//							x + (j * iconWidth + iconWidth), y + (i * iconWidth + iconWidth));
-                    
+
                     float iconX = x + (j * iconWidth) + (2 * medalWidth);
                     float iconY = y + (i * iconWidth) + (2 * medalWidth);
 
-                    long t = arcadeLevels.getCategory(puzzleSize).getLevel(l).bestTime;
-//					long t = Stats.getProgress(Data.puzzleSize).getLevel(l).getBestTime();
-					if (arcadeLevels.getCategory(puzzleSize).getLevel(l).locked) {
-						timeMedals[l] = new Sprite(imgLock, iconX, iconY);
-					} else if (t == 0) {
-						timeMedals[l] = new Sprite(imgBlank, iconX, iconY);
-					} else if (t <= arcadeLevels.getCategory(puzzleSize).getLevel(l).goldTimeLimit) {
-						timeMedals[l] = new Sprite(imgMedalGold, iconX, iconY);
-					} else if (t <= arcadeLevels.getCategory(puzzleSize).getLevel(l).silverTimeLimit) {
-						timeMedals[l] = new Sprite(imgMedalSilver, iconX, iconY);
+                    ArcadeLevels.Level level = arcadeLevels.getCategory(puzzleSize).getLevelByIndex(levelIndex);
+					if (level.locked) {
+						timeMedals[levelIndex] = new Sprite(imgLock, iconX, iconY);
+					} else if (level.bestTime == 0) {
+						timeMedals[levelIndex] = new Sprite(imgBlank, iconX, iconY);
+					} else if (level.bestTime <= level.goldTimeLimit) {
+						timeMedals[levelIndex] = new Sprite(imgMedalGold, iconX, iconY);
+					} else if (level.bestTime <= level.silverTimeLimit) {
+						timeMedals[levelIndex] = new Sprite(imgMedalSilver, iconX, iconY);
 					} else {
-						timeMedals[l] = new Sprite(imgMedalBronze, iconX, iconY);
+						timeMedals[levelIndex] = new Sprite(imgMedalBronze, iconX, iconY);
 					}
-					
-//					timeMedals[l].destRect = new RectF(x + (j * iconWidth) + (2 * medalWidth), y + (i * iconWidth) + (2 * medalWidth),
-//							x + (j * iconWidth + iconWidth), y + (i * iconWidth + iconWidth));
 				}
 			}
 		}
 		
 		buttonWidth = iconWidth;
 		
-//		p = new Paint();
-//		p.setFilterBitmap(true);
-		
 		translucentPaint = new Paint();
-//		translucentPaint.setFilterBitmap(true);
 		translucentPaint.setAlpha(200);
 		
 		textPaint = new Paint();
@@ -160,31 +141,23 @@ public class StateLevelMenu extends State implements Storable {
 			init(c.getWidth(), c.getHeight());
 		}
 		
-//		c.drawBitmap(bg.getImage(), null, bg.destRect, null);
         bg.draw(c);
-		
-//		c.drawBitmap(title.getImage(), null, title.destRect, null);
         title.draw(c);
 		
-//		Stats.Progress stat = Stats.getProgress(Data.puzzleSize);
-		
 		for (int i = 0; i < levels.length; i++) {
-			if (arcadeLevels.getCategory(puzzleSize).getLevel(i).locked) {
-//				c.drawBitmap(levels[i].getImage(), null, levels[i].destRect, translucentPaint);
+			if (arcadeLevels.getCategory(puzzleSize).getLevelByIndex(i).locked) {
                 levels[i].draw(c, translucentPaint);
 			} else {
-//				c.drawBitmap(levels[i].getImage(), null, levels[i].destRect, p);
                 levels[i].draw(c);
 				c.drawText("Best Time:", levels[i].destRect.left + (buttonWidth * 2 / 3),
 						levels[i].destRect.bottom - (buttonWidth / 4), textPaint);
-				long time = arcadeLevels.getCategory(puzzleSize).getLevel(i).bestTime;
+				long time = arcadeLevels.getCategory(puzzleSize).getLevelByIndex(i).bestTime;
 				c.drawText(""+(time / 60) + ":" + (time % 60 < 10 ? "0" + (time % 60) : (time % 60)),
 						levels[i].destRect.left + (buttonWidth * 2 / 3),
 						levels[i].destRect.bottom - (buttonWidth / 9), textPaint);
 			}
 			
 			if (timeMedals[i].getImage() != null) {
-//				c.drawBitmap(timeMedals[i].getImage(), null, timeMedals[i].destRect, p);
                 timeMedals[i].draw(c);
 			}
 		}
@@ -203,38 +176,28 @@ public class StateLevelMenu extends State implements Storable {
 		if (event.getAction() == MotionEvent.ACTION_DOWN) {
 			for (int i = 0; i < levels.length; i++) {
 				if (levels[i].contains(event.getX(), event.getY())) {
-					if (arcadeLevels.getCategory(puzzleSize).getLevel(i).locked) {
+					ArcadeLevels.Level level = arcadeLevels.getCategory(puzzleSize).getLevelByIndex(i);
+
+					if (level.locked) {
 						return;
 					}
-					
+
 					buttonPressed = true;
 
 					if (Prefs.getBoolean(Keys.SOUND_ON)) {
 						Sounds.playButton();
 					}
 
-//					Data.removePercent = level.removeCount;
-//					Data.symmetric = level.symmetric;
-//                    Prefs.putInt(Keys.CURRENT_ARCADE_LEVEL, i);
-
-
-					ArcadeLevels.Level level = arcadeLevels.getCategory(puzzleSize).getLevel(i);
                     final Bundle args = new Bundle();
                     args.putInt(Keys.CURRENT_ARCADE_LEVEL, level.levelNum);
                     args.putInt(Keys.CURRENT_PUZZLE_SIZE, puzzleSize);
                     args.putInt(Keys.CURRENT_PUZZLE_REMOVE_COUNT, level.removeCount);
                     args.putBoolean(Keys.CURRENT_PUZZLE_SYMMETRIC, level.symmetric);
                     requestStateChange("StatePlayingArcade", args);
-//                    nextState = "StatePlayingArcade";
 				}
 			}
 		}
 	}
-	
-//	@Override
-//	public String checkForStateChange() {
-//		return nextState;
-//	}
 	
 	@Override
 	public String getName() {

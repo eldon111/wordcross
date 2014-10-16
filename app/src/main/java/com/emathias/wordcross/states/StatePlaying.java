@@ -424,7 +424,7 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 //            Stats.addGamePlayed();
 //            Data.saveArcadeLevels();
 
-//			bt = Stats.getProgress(currentPuzzleSize).getLevel(Data.currentLevel).getBestTime();
+//			bt = Stats.getProgress(currentPuzzleSize).getLevelByNum(Data.currentLevel).getBestTime();
 //			bt = arcadeLevels.getCategory(currentPuzzleSize).levels.get(Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL)).bestTime;
 
 			/*if (name.equals("StatePlayingArcade") && !adDisplayed) {
@@ -1082,17 +1082,17 @@ public abstract class StatePlaying extends State implements Serializable, Storab
 //				int l = Prefs.getInt(Keys.CURRENT_ARCADE_LEVEL);
 //				long t = minutes * 60 + seconds;
 //                ArcadeLevels.Level level = Data.arcadeLevels().getCategory(s).levels.get(l);
-////				Stats.getProgress(s).getLevel(l).completeNewPuzzle();
+////				Stats.getProgress(s).getLevelByNum(l).completeNewPuzzle();
 //                level.complete = true;
 //
 //				if (t < level.bestTime || level.bestTime == 0) {
 //                    level.bestTime = t;
 //				}
 //
-////				if (Stats.getProgress(s).getLevel(l).isLevelComplete()) {
+////				if (Stats.getProgress(s).getLevelByNum(l).isLevelComplete()) {
 //					if (l < Data.arcadeLevels().getCategory(s).getNumOfLevels()) {
 //                        Data.arcadeLevels().getCategory(s).levels.get(l + 1).locked = false;
-////						Stats.getProgress(s).getLevel(++l).setLocked(false);
+////						Stats.getProgress(s).getLevelByNum(++l).setLocked(false);
 //					}
 ////				}
 //			}

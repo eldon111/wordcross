@@ -36,14 +36,14 @@ public class StatePlayingArcade extends StatePlaying {
 
         ArcadeLevels.Category category = arcadeLevels.getCategory(currentPuzzleSize);
 
-        if (currentArcadeLevel >= category.getNumOfLevels()) {
+        if (category.getLevelByNum(currentArcadeLevel + 1) == null) {
             requestStateChange("backState", null);
             return;
         }
 
         currentArcadeLevel++;
-        currentPuzzleRemoveCount = category.getLevel(currentArcadeLevel).removeCount;
-        currentPuzzleSymmetric = category.getLevel(currentArcadeLevel).symmetric;
+        currentPuzzleRemoveCount = category.getLevelByNum(currentArcadeLevel).removeCount;
+        currentPuzzleSymmetric = category.getLevelByNum(currentArcadeLevel).symmetric;
         state = STATE_NEW;
         initialized = false;
     }
@@ -57,26 +57,25 @@ public class StatePlayingArcade extends StatePlaying {
 
     @Override
     void completeDraw(Canvas c) {
-        long bt = arcadeLevels.getCategory(currentPuzzleSize).getLevel(currentArcadeLevel).bestTime;
+        ArcadeLevels.Level level = arcadeLevels.getCategory(currentPuzzleSize).getLevelByNum(currentArcadeLevel);
+//        long bt = level.bestTime;
 
         String timeForString = "Best time:";
-        String timeString = "" + (bt / 60) + ":" + (bt % 60);
+        String timeString = "" + (level.bestTime / 60) + ":" + (level.bestTime % 60);
 
-        if ((seconds + (minutes * 60)) <= arcadeLevels.getCategory(currentPuzzleSize).getLevel(currentArcadeLevel).goldTimeLimit) {
+        if ((seconds + (minutes * 60)) <= level.goldTimeLimit) {
             medalGold.draw(c);
-        } else if ((seconds + (minutes * 60)) <= arcadeLevels.getCategory(currentPuzzleSize).getLevel(currentArcadeLevel).silverTimeLimit) {
+        } else if ((seconds + (minutes * 60)) <= level.silverTimeLimit) {
             medalSilver.draw(c);
-            long gt = arcadeLevels.getCategory(currentPuzzleSize).getLevel(currentArcadeLevel).goldTimeLimit;
             timeForString = "Time for";
-            timeString = "gold: " + (gt / 60) + ":" + (gt % 60);
+            timeString = "gold: " + (level.goldTimeLimit / 60) + ":" + (level.goldTimeLimit % 60);
         } else {
             medalBronze.draw(c);
-            long st = arcadeLevels.getCategory(currentPuzzleSize).getLevel(currentArcadeLevel).silverTimeLimit;
             timeForString = "Time for";
-            timeString = "silver: " + (st / 60) + ":" + (st % 60);
+            timeString = "silver: " + (level.silverTimeLimit / 60) + ":" + (level.silverTimeLimit % 60);
         }
 
-        if (seconds + (minutes * 60) < bt) {
+        if (seconds + (minutes * 60) < level.bestTime) {
             c.drawText("New Record!",
                     statsHolder.destRect.left + timerTextSize * 2,
                     statsHolder.destRect.top + timerTextSize * 33 / 4, finishPaint);
@@ -94,15 +93,15 @@ public class StatePlayingArcade extends StatePlaying {
     void recordLevelCompletion() {
         long levelTime = minutes * 60 + seconds;
         ArcadeLevels.Category category = arcadeLevels.getCategory(currentPuzzleSize);
-        ArcadeLevels.Level level = category.getLevel(currentArcadeLevel);
+        ArcadeLevels.Level level = category.getLevelByNum(currentArcadeLevel);
         level.complete = true;
 
         if (levelTime < level.bestTime || level.bestTime == 0) {
             level.bestTime = levelTime;
         }
 
-        if (currentArcadeLevel < category.getNumOfLevels() - 1) {
-            category.getLevel(currentArcadeLevel + 1).locked = false;
+        if (category.getLevelByNum(currentArcadeLevel + 1) != null) {
+            category.getLevelByNum(currentArcadeLevel + 1).locked = false;
         }
 
         ArcadeLevels.saveArcadeLevels();
