@@ -158,7 +158,6 @@ public class Game implements StateChangeListener, Serializable, Storable {
 			stateList.push(nextState);
 			state.start(args);
             this.state = state;
-
 		}
 	}
 	
@@ -197,8 +196,9 @@ public class Game implements StateChangeListener, Serializable, Storable {
 	@SuppressWarnings("unchecked")
 	@Override
 	public void restore(Bundle sis) {
-		if (sis == null)
-			return;
+		if (sis == null) {
+            return;
+        }
 		
 		try {
 			// first restore the state stack
@@ -209,8 +209,9 @@ public class Game implements StateChangeListener, Serializable, Storable {
 			
 			// then restore what's in the now current state
 			Storable s = (Storable) state;
-			if (s != null)
-				s.restore(sis);
+			if (s != null) {
+                s.restore(sis);
+            }
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

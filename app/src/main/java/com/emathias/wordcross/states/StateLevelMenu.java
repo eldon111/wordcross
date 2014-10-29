@@ -13,6 +13,7 @@ import com.emathias.wordcross.data.Images;
 import com.emathias.wordcross.data.Keys;
 import com.emathias.wordcross.data.Prefs;
 import com.emathias.wordcross.data.Sounds;
+import com.emathias.wordcross.data.Utils;
 import com.emathias.wordcross.game.Sprite;
 
 public class StateLevelMenu extends State implements Storable {
@@ -127,12 +128,14 @@ public class StateLevelMenu extends State implements Storable {
 	
 	@Override
 	public void store(Bundle sis) {
-		// do nothing
+        sis.putInt(Keys.CURRENT_PUZZLE_SIZE, puzzleSize);
 	}
 	
 	@Override
 	public void restore(Bundle sis) {
-		// do nothing
+        if (sis != null) {
+            puzzleSize = sis.getInt(Keys.CURRENT_PUZZLE_SIZE);
+        }
 	}
 	
 	@Override
@@ -151,8 +154,7 @@ public class StateLevelMenu extends State implements Storable {
                 levels[i].draw(c);
 				c.drawText("Best Time:", levels[i].destRect.left + (buttonWidth * 2 / 3),
 						levels[i].destRect.bottom - (buttonWidth / 4), textPaint);
-				long time = arcadeLevels.getCategory(puzzleSize).getLevelByIndex(i).bestTime;
-				c.drawText(""+(time / 60) + ":" + (time % 60 < 10 ? "0" + (time % 60) : (time % 60)),
+				c.drawText(Utils.formatTime(arcadeLevels.getCategory(puzzleSize).getLevelByIndex(i).bestTime),
 						levels[i].destRect.left + (buttonWidth * 2 / 3),
 						levels[i].destRect.bottom - (buttonWidth / 9), textPaint);
 			}
@@ -170,8 +172,9 @@ public class StateLevelMenu extends State implements Storable {
 	
 	@Override
 	public void onTouch(MotionEvent event) {
-		if (buttonPressed)
-			return;
+		if (buttonPressed) {
+            return;
+        }
 		
 		if (event.getAction() == MotionEvent.ACTION_DOWN) {
 			for (int i = 0; i < levels.length; i++) {

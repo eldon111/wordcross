@@ -2,15 +2,13 @@ package com.emathias.wordcross.game;
 
 import android.graphics.RectF;
 
-public class Socket {
+import java.io.Serializable;
+
+public class Socket implements Serializable {
 	
-    public RectF position;
+    private RectF position;
 
 	private Letter letter = null;
-
-    public Socket(RectF position) {
-        this.position = position;
-    }
 
     public Letter getLetter() {
         return letter;
@@ -18,24 +16,27 @@ public class Socket {
 
 	public void setLetter(Letter letter) {
 		this.letter = letter;
-		
-		if (this.letter != null) {
-//            letter.setPosition(new RectF(0, 0, position.width(), position.height()));
-            letter.setTarget(position.left, position.top);
-        }
+        setLetterTarget();
 	}
 
     public boolean hasLetter() {
         return letter != null;
     }
 
-//    public RectF getPosition() {
-//        return position;
-//    }
-//
-//    public void setPosition(RectF position) {
-//        this.position = position;
-//    }
+    public RectF getPosition() {
+        return position;
+    }
+
+    public void setPosition(RectF position) {
+        this.position = position;
+        setLetterTarget();
+    }
+
+    private void setLetterTarget() {
+        if (letter != null && position != null) {
+            letter.setTarget(position.left, position.top);
+        }
+    }
 	
 	public boolean contains(float x, float y) {
 		return position.contains(x, y);

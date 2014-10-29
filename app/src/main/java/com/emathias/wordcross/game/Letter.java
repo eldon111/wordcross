@@ -2,13 +2,14 @@ package com.emathias.wordcross.game;
 
 import android.graphics.RectF;
 
-public class Letter { //extends Sprite {
+import java.io.Serializable;
+
+public class Letter implements Serializable { //extends Sprite {
 //	private static final long serialVersionUID = -1591350562780358546L;
 
 //    public Sprite sprite;
 //    public static Sprite fixed;
     public RectF position = new RectF(0, 0, 0, 0);
-    public float speed = 0;
     private float dx;
     private float dy;
 
@@ -53,8 +54,7 @@ public class Letter { //extends Sprite {
 			return;
 		}
 
-        speed = 150f / (position.width() * 12) * distance + 100;
-//		sprite.speed = distance / 1.8f;
+        float speed = 150f / (position.width() * 12) * distance + 100;
         dx = x / speed;
         dy = y / speed;
 		

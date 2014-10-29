@@ -23,9 +23,11 @@ public class StatePlayingFree extends StatePlaying {
 
     @Override
     void completeNextAction() {
-        generateRandomParams();
-        state = STATE_NEW;
-        initialized = false;
+//        generateRandomParams();
+//        state = STATE_NEW;
+//        state = 0;
+//        initialized = false;
+        start(null);
     }
 
     @Override

@@ -59,40 +59,33 @@ public class StateMainMenu extends State implements Storable {
 		/*
 		 * set sizes for menu buttons and props
 		 */
-        Bitmap propImage = Images.getAssetImage("prop.png", propSize, propSize);
+        Bitmap propImage = Images.getAssetImage("prop.png", propSize);
 
         float arcadeLeft = 0 - (propSize * 6 / 100);
         float freeLeft = width - (propSize * 94 / 100);
         float top = height + (propSize * 6 / 100) - propSize;
 
-        arcadeGear = new Sprite(Images.getAssetImage("arcadegear.png", propSize, propSize),
-                arcadeLeft, top);
+        arcadeGear = new Sprite(Images.getAssetImage("arcadegear.png", propSize), arcadeLeft, top);
         arcadeProp = new Sprite(propImage, arcadeLeft, top);
 
-        freeGear = new Sprite(Images.getAssetImage("freegear.png", propSize, propSize),
-                freeLeft, top);
+        freeGear = new Sprite(Images.getAssetImage("freegear.png", propSize), freeLeft, top);
         freeProp = new Sprite(propImage, freeLeft, top);
 
-		// this will be used exclusively for sound buttons, so setup here
-		btnSoundOn = new Sprite(Images.btnSoundOn);
-		btnAbout = new Sprite(Images.btnAbout);
+        int btnSize = Math.max(height, width) * 7 / 50;
+        int soundLeft = (width * 49 / 50) - btnSize;
+        int aboutLeft = width / 50;
+        int btnTop = height / 40;
 
-        int btnSize = Math.max(height, width) * 7 / 40;
 		if (width > height) {
-            btnSoundOn = new Sprite(Images.getAssetImage("btnsoundon.png", btnSize, btnSize),
-                    width - (width * 24 / 100), height / 16);
-            btnAbout = new Sprite(Images.getAssetImage("btnsoundoff.png", btnSize, btnSize),
-                    (width * 22 / 100) - btnSize, height / 16);
-		} else {
-            btnSize = Math.max(height, width) * 7 / 50;
-            btnSoundOn = new Sprite(Images.getAssetImage("btnsoundon.png", btnSize, btnSize),
-                    (width * 49 / 50) - btnSize, height / 40);
-            btnAbout = new Sprite(Images.getAssetImage("btnabout.png", btnSize, btnSize),
-                    width / 50, height / 40);
-		}
-		
-        btnSoundOff = new Sprite(Images.getAssetImage("btnsoundoff.png", btnSize, btnSize),
-                btnSoundOn.destRect.left, btnSoundOn.destRect.top);
+            btnSize = Math.max(height, width) * 7 / 40;
+            soundLeft = width - (width * 24 / 100);
+            aboutLeft = (width * 22 / 100) - btnSize;
+            btnTop = height / 16;
+        }
+
+        btnSoundOn = new Sprite(Images.getAssetImage("btnsoundon.png", btnSize), soundLeft, btnTop);
+        btnSoundOff = new Sprite(Images.getAssetImage("btnsoundoff.png", btnSize), soundLeft, btnTop);
+        btnAbout = new Sprite(Images.getAssetImage("btnabout.png", btnSize), aboutLeft, btnTop);
 
 		initialized = true;
 	}
@@ -206,9 +199,6 @@ public class StateMainMenu extends State implements Storable {
 					Sounds.playStartButton();
 				}
 				
-//				Data.puzzleSize = FreeSettings.getRandomPuzzleSize();
-//				Data.removePercent = FreeSettings.getRandomRemovePercent();
-//				Data.symmetric = FreeSettings.getRandomSymmetric();
                 final Bundle args = new Bundle();
                 int puzzleSize = FreeSettings.getRandomPuzzleSize();
                 args.putInt(Keys.CURRENT_PUZZLE_SIZE, puzzleSize);

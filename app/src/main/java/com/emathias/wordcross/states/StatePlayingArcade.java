@@ -5,10 +5,11 @@ import android.os.Bundle;
 
 import com.emathias.wordcross.data.ArcadeLevels;
 import com.emathias.wordcross.data.Keys;
+import com.emathias.wordcross.data.Utils;
 
 public class StatePlayingArcade extends StatePlaying {
 
-    ArcadeLevels arcadeLevels = ArcadeLevels.getArcadeLevels();
+    private ArcadeLevels arcadeLevels = ArcadeLevels.getArcadeLevels();
     private int currentArcadeLevel;
 
     public StatePlayingArcade(StateChangeListener listener) {
@@ -32,7 +33,8 @@ public class StatePlayingArcade extends StatePlaying {
 
     @Override
     void completeNextAction() {
-        state = STATE_COMPLETE;
+//        state = STATE_COMPLETE;
+//        isComplete = true;
 
         ArcadeLevels.Category category = arcadeLevels.getCategory(currentPuzzleSize);
 
@@ -41,11 +43,19 @@ public class StatePlayingArcade extends StatePlaying {
             return;
         }
 
-        currentArcadeLevel++;
-        currentPuzzleRemoveCount = category.getLevelByNum(currentArcadeLevel).removeCount;
-        currentPuzzleSymmetric = category.getLevelByNum(currentArcadeLevel).symmetric;
-        state = STATE_NEW;
-        initialized = false;
+        Bundle args = new Bundle();
+        args.putInt(Keys.CURRENT_ARCADE_LEVEL, ++currentArcadeLevel);
+        args.putInt(Keys.CURRENT_PUZZLE_REMOVE_COUNT,
+                category.getLevelByNum(currentArcadeLevel).removeCount);
+        args.putBoolean(Keys.CURRENT_PUZZLE_SYMMETRIC,
+                category.getLevelByNum(currentArcadeLevel).symmetric);
+        args.putInt(Keys.CURRENT_PUZZLE_SIZE, currentPuzzleSize);
+//        currentPuzzleRemoveCount = category.getLevelByNum(currentArcadeLevel).removeCount;
+//        currentPuzzleSymmetric = category.getLevelByNum(currentArcadeLevel).symmetric;
+//        state = STATE_NEW;
+//        initialized = false;
+
+        start(args);
     }
 
     @Override
@@ -58,24 +68,28 @@ public class StatePlayingArcade extends StatePlaying {
     @Override
     void completeDraw(Canvas c) {
         ArcadeLevels.Level level = arcadeLevels.getCategory(currentPuzzleSize).getLevelByNum(currentArcadeLevel);
-//        long bt = level.bestTime;
 
         String timeForString = "Best time:";
-        String timeString = "" + (level.bestTime / 60) + ":" + (level.bestTime % 60);
+        String timeString = Utils.formatTime(level.bestTime);
+//                "" + (level.bestTime / 60) +
+//                (level.bestTime / 60 < 10 ? "0" : "") + (level.bestTime / 60) +
+//                (level.bestTime % 60 < 10 ? ":0" : ":") + (level.bestTime % 60);
 
-        if ((seconds + (minutes * 60)) <= level.goldTimeLimit) {
+        if (levelTime <= level.goldTimeLimit) {
             medalGold.draw(c);
-        } else if ((seconds + (minutes * 60)) <= level.silverTimeLimit) {
+        } else if (levelTime <= level.silverTimeLimit) {
             medalSilver.draw(c);
             timeForString = "Time for";
-            timeString = "gold: " + (level.goldTimeLimit / 60) + ":" + (level.goldTimeLimit % 60);
+            timeString = "gold: " + Utils.formatTime(level.goldTimeLimit);
+//                    (level.goldTimeLimit / 60) + ":" + (level.goldTimeLimit % 60);
         } else {
             medalBronze.draw(c);
             timeForString = "Time for";
-            timeString = "silver: " + (level.silverTimeLimit / 60) + ":" + (level.silverTimeLimit % 60);
+            timeString = "silver: " + Utils.formatTime(level.silverTimeLimit);
+//            (level.silverTimeLimit / 60) + ":" + (level.silverTimeLimit % 60);
         }
 
-        if (seconds + (minutes * 60) < level.bestTime) {
+        if (levelTime < level.bestTime) {
             c.drawText("New Record!",
                     statsHolder.destRect.left + timerTextSize * 2,
                     statsHolder.destRect.top + timerTextSize * 33 / 4, finishPaint);
@@ -91,7 +105,6 @@ public class StatePlayingArcade extends StatePlaying {
 
     @Override
     void recordLevelCompletion() {
-        long levelTime = minutes * 60 + seconds;
         ArcadeLevels.Category category = arcadeLevels.getCategory(currentPuzzleSize);
         ArcadeLevels.Level level = category.getLevelByNum(currentArcadeLevel);
         level.complete = true;
