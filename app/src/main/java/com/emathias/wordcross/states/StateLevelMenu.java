@@ -16,7 +16,7 @@ import com.emathias.wordcross.data.Sounds;
 import com.emathias.wordcross.data.Utils;
 import com.emathias.wordcross.game.Sprite;
 
-public class StateLevelMenu extends State implements Storable {
+public class StateLevelMenu extends State {
 	
 	private Sprite bg;
 	private Sprite title;

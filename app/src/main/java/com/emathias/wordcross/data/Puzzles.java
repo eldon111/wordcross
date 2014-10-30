@@ -16,8 +16,9 @@ public class Puzzles {
 	private static int loadedSize = 0;
 	
 	public static void loadDictionary(int size) {
-		if (size == loadedSize)
-			return;
+		if (size == loadedSize) {
+            return;
+        }
 		
 		InputStream is;
 		switch (size) {
@@ -78,7 +79,6 @@ public class Puzzles {
 	}
 	
 	public static Letter[] loadPuzzle(int size, boolean symmetric) {
-//		int size = letters.length;
         int letterCount = size * size;
         Letter[] letters = new Letter[letterCount];
 		
@@ -128,13 +128,17 @@ public class Puzzles {
 		
 		try {
 			int numOfPuzzles = bis.available() / bytesPerPuzzle;
-			bis.skip((long)(Math.random() * numOfPuzzles) * bytesPerPuzzle);
+            long bytesToSkip = (long) (Math.random() * numOfPuzzles) * bytesPerPuzzle;
+
+			if (bytesToSkip != bis.skip(bytesToSkip)) {
+                // we've probably overshot the end of the file
+                return null;
+            }
+
 			for (int i = 0; i < letterCount; i++) {
 				int l = bis.read();
-//				letters[i] = new Letter(Images.getLetterImage(l, 0, 0), 0, 0);
 				letters[i] = new Letter(l);
 				letters[i].letterNum = l;
-//				Log.v("puzzler", "" + letters[i]);
 			}
 			bis.close();
 			is.close();

@@ -67,7 +67,6 @@ public class Animation {
 		if (frames.size() == 0) {
 			return null;
 		} else {
-			//return frames.peek().image;
 			return frames.get(currFrameIndex).image;
 		}
 	}

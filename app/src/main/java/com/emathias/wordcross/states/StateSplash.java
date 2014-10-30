@@ -9,7 +9,7 @@ import android.view.MotionEvent;
 import com.emathias.wordcross.game.Sprite;
 import com.emathias.wordcross.data.Images;
 
-public class StateSplash extends State implements Storable {
+public class StateSplash extends State {
 	
 	private static final int SPLASH_TIME = 250;
 	private int elapsedTime = 0;

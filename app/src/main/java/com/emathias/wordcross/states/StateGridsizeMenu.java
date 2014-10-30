@@ -11,7 +11,7 @@ import com.emathias.wordcross.data.Keys;
 import com.emathias.wordcross.data.Prefs;
 import com.emathias.wordcross.data.Sounds;
 
-public class StateGridsizeMenu extends State implements Storable {
+public class StateGridsizeMenu extends State {
 	
 	private Sprite[] grids = new Sprite[4];
 	private Sprite title;

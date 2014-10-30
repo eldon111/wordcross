@@ -9,12 +9,8 @@ import android.graphics.RectF;
 public class Sprite {
 	protected Animation anim;
     	
-//	public float x;
-//	public float y;
 	public float dx;
 	public float dy;
-	
-	public float speed = 0;
 	
 	public boolean animate = false;
 	
@@ -65,8 +61,6 @@ public class Sprite {
 	
 	public void update(long elapsedTime) {
 		destRect.offset(dx * elapsedTime, dy * elapsedTime);
-//        x += dx * elapsedTime;
-//        y += dy * elapsedTime;
 
         if (animate) {
             anim.update(elapsedTime);

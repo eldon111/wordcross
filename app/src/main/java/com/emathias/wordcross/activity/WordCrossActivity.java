@@ -19,7 +19,7 @@ import android.view.MenuItem;
 public class WordCrossActivity extends Activity {
 	
 	WordCrossView view;
-    GLWordCrossView glView;
+//    GLWordCrossView glView;
 	
 	@Override
 	public void onCreate(Bundle sis) {
@@ -27,37 +27,11 @@ public class WordCrossActivity extends Activity {
 		
 		Log.d("puzzler", "begin loading");
 		
-//		if (!Images.loaded)
-//			Images.loadImages();
-		
 		if (!Sounds.loaded) {
 			Sounds.init();
 			Sounds.loadSounds();
 		}
 		
-//		Stats.loadProgress();
-//		Data.loadSettings();
-//        Settings.loadArcadeLevels();
-//		ArcadeSettings.loadSettings();
-//        JsonReader reader = new JsonReader(new InputStreamReader(getResources().openRawResource(R.raw.arcadelevels)));
-//        InputStreamReader reader = new InputStreamReader(getResources().openRawResource(R.raw.arcadelevels));
-//        BufferedReader reader = new BufferedReader(new InputStreamReader(getResources().openRawResource(R.raw.arcadelevels)));
-//        char[] json = new char[11000];
-//        CharBuffer buf = CharBuffer.wrap(json);
-//        try {
-//            reader.read(buf);
-//        } catch (IOException e) {
-//            e.printStackTrace();
-//        }
-//        buf.reset();
-//        ArcadeSettings settings = (new Gson()).fromJson(new InputStreamReader(getResources().openRawResource(R.raw.arcadelevels)), ArcadeSettings.class);
-//        buf.rewind();
-//        buf.flip();
-//        String str = buf.toString();
-//        Log.d("wordcross", buf.toString());
-//        Settings.arcadeLevels = (new Gson()).fromJson(new InputStreamReader(getResources().openRawResource(R.raw.arcadelevels)), ArcadeLevels.class);
-//		FreeSettings.loadSettings();
-
 		Log.d("puzzler", "done loading");
 		
 		view = new WordCrossView(this);
@@ -165,7 +139,6 @@ public class WordCrossActivity extends Activity {
 			s.store(outState);
 			Log.d("puzzler", "  back from storing state");
 		}
-			//outState.putSerializable("game", view.game);
 	}
 
 	@Override
@@ -195,8 +168,6 @@ public class WordCrossActivity extends Activity {
 //        glView.onPause();
 		
 		Log.d("puzzler", "onpause");
-		
-//		Data.saveArcadeLevels();
 		
 		Sounds.pauseMusic();
 	}

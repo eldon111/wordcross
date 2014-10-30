@@ -16,7 +16,7 @@ import com.emathias.wordcross.data.Keys;
 import com.emathias.wordcross.data.Prefs;
 import com.emathias.wordcross.data.Sounds;
 
-public class StateMainMenu extends State implements Storable {
+public class StateMainMenu extends State {
 	
 	boolean initialized = false;
 	

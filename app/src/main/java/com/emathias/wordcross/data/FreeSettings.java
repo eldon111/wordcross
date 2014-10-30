@@ -106,6 +106,5 @@ public class FreeSettings {
 	
 	private static <T> T getRandomChoice(List<T> choices) {
         return choices.get(random.nextInt(choices.size()));
-//		return choices.get((int) (Math.random() * choices.size()));
 	}
 }

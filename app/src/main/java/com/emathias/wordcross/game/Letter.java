@@ -4,11 +4,8 @@ import android.graphics.RectF;
 
 import java.io.Serializable;
 
-public class Letter implements Serializable { //extends Sprite {
-//	private static final long serialVersionUID = -1591350562780358546L;
+public class Letter implements Serializable {
 
-//    public Sprite sprite;
-//    public static Sprite fixed;
     public RectF position = new RectF(0, 0, 0, 0);
     private float dx;
     private float dy;
@@ -30,19 +27,8 @@ public class Letter implements Serializable { //extends Sprite {
         this.letterNum = letterNum;
     }
 	
-//    public void loadLetterImage(int letterSize) {
-//		this.sprite = new Sprite(Images.getLetterImage(letterNum, letterSize, letterSize), 0, 0);
-//
-//		// set an initial speed (reach dest in 'speed' ms) for letterNum movement
-//		this.sprite.speed = 170f;
-//        maxDistance = letterSize * 12;
-////		this.sprite.speed = 150f / maxDistance;
-//	}
-
     public void setPosition(RectF position) {
         this.position = position;
-//        speed = 170f;
-//        maxDistance = position.width() * 12;
     }
 	
 	public void setTarget(float destx, float desty) {

@@ -44,7 +44,7 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
 		Canvas c = new Canvas(buffer);
 		Canvas screen = null;
 
-		long lastTime = System.currentTimeMillis(); //SystemClock.elapsedRealtime();
+		long lastTime = System.currentTimeMillis();
 		long elapsedTime;
 
     	while (running) {
@@ -53,9 +53,8 @@ public class WordCrossView extends SurfaceView implements Runnable, SurfaceHolde
                     running = false;
                 }
 
-                elapsedTime = System.currentTimeMillis() - lastTime; //SystemClock.elapsedRealtime() - lastTime;
+                elapsedTime = System.currentTimeMillis() - lastTime;
                 lastTime += elapsedTime;
-//                Log.d("wordcross", "elapsed time: " + elapsedTime);
 
                 game.update(elapsedTime);
                 game.draw(c);

@@ -36,14 +36,14 @@ public class Game implements StateChangeListener, Serializable, Storable {
 	public boolean done = false;
 	
 	public Game() {
-		states.put("StateSplash", new StateSplash(this));
+//		states.put("StateSplash", new StateSplash(this));
 		states.put("StateMainMenu", new StateMainMenu(this));
 		states.put("StateGridsizeMenu", new StateGridsizeMenu(this));
 		states.put("StateLevelMenu", new StateLevelMenu(this));
 		states.put("StatePlayingFree", new StatePlayingFree(this));
 		states.put("StatePlayingArcade", new StatePlayingArcade(this));
 
-		setState("StateSplash", null);
+		setState("StateMainMenu", null);
 	}
 
     @Override
@@ -67,10 +67,6 @@ public class Game implements StateChangeListener, Serializable, Storable {
 		if (state.getName().equals("StatePlayingFree")) {
             StatePlayingFree sp = (StatePlayingFree)state;
 			
-//			Data.puzzleSize = FreeSettings.getRandomPuzzleSize();
-//			Data.removePercent = FreeSettings.getRandomRemovePercent();
-//			Data.symmetric = FreeSettings.getRandomSymmetric();
-
             final Bundle args = new Bundle();
             args.putInt(Keys.CURRENT_PUZZLE_SIZE, FreeSettings.getRandomPuzzleSize());
             args.putInt(Keys.CURRENT_PUZZLE_REMOVE_COUNT, FreeSettings.getRandomRemovePercent());
@@ -97,58 +93,50 @@ public class Game implements StateChangeListener, Serializable, Storable {
 		if (state == null) {
             Thread.sleep(100);
 		} else {
-//			String nextState = state.checkForStateChange(args);
-			
-//			if (nextState == null) {
-				state.update(elapsedTime);
-//			} else if (nextState.equals("backState")) {
-//				backState();
-//			} else {
-//				setState(nextState);
-//			}
+            state.update(elapsedTime);
 		}
 	}
 	
 	private void backState() {
 		Log.d("puzzler", "backState");
 		Log.d("puzzler", "  stack size: " + stateList.size());
-		if (stateList.size() > 1) {
+
+        if (stateList.isEmpty()) {
+            done = true;
+            return;
+        }
+
+//		if (stateList.size() > 1) {
 			Log.d("puzzler", "  state: " + state.getName());
 			if (state != null) {
 				state.stop();
 			}
 			
 			stateList.pop(); // pop current (now old) state
-			
-			Log.d("puzzler", "  new State: " + stateList.peek());
-			
+
 			// if backed to the splash screen, quit instead
-			if (stateList.peek().equals("StateSplash")) {
+//			if (stateList.peek().equals("StateSplash")) {
+			if (stateList.size() <= 1) {
 				Log.d("puzzler", "  game finishing");
-				done = true;
 				Sounds.stopLoopingMusic();
+				done = true;
 				return;
 			}
-			
+
 			Log.d("puzzler", "  setting new state: " + stateList.peek());
 			state = states.get(stateList.peek()); // set new state
 			
 			if (state != null) {
 				state.start(null);
 			}
-		}
+//		}
 	}
 
-//    public void setState(String nextState) {
-//        setState(nextState, null);
-//    }
-	
 	public void setState(String nextState, Bundle args) {
 		Log.d("puzzler", "setting new state...");
 		if (state != null) {
 			Log.d("puzzler", "stopping" + state + "...");
-			state.stop(); //cleanup after current state
-			//stateList.push(state.getName());
+			state.stop(); // cleanup after current state
 		}
 		
 		State state = states.get(nextState);
@@ -181,7 +169,7 @@ public class Game implements StateChangeListener, Serializable, Storable {
 
 	@Override
 	public void store(Bundle sis) {
-		Storable s = (Storable) state;
+		Storable s = state;
 		
 		Log.d("puzzler", "  " + state);
 		
@@ -208,7 +196,7 @@ public class Game implements StateChangeListener, Serializable, Storable {
 			setState(stateList.pop(), null);
 			
 			// then restore what's in the now current state
-			Storable s = (Storable) state;
+			Storable s = state;
 			if (s != null) {
                 s.restore(sis);
             }
